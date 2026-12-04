@@ -1,0 +1,6234 @@
+{
+  "generatedAt" : "2026-12-06T16:38:38.007938Z",
+  "tournament" : {
+    "name" : "LRBC S2I Badminton Tournament",
+    "startDate" : "2026-12-05",
+    "endDate" : "2026-12-06",
+    "venue" : "LRBC"
+  },
+  "stats" : {
+    "played" : 78,
+    "total" : 99,
+    "players" : 63,
+    "onCourt" : 2
+  },
+  "courts" : [
+    {
+      "court" : 1,
+      "off" : false,
+      "match" : {
+        "id" : 1097,
+        "event" : "MD",
+        "eventName" : "Open Men's Doubles",
+        "code" : "A4-1",
+        "stage" : "A",
+        "round" : 4,
+        "position" : 1,
+        "label" : "Flight A · Final",
+        "routeNote" : "",
+        "a" : {
+          "names" : "Hardy Xu / David Shiao",
+          "clubs" : "ANGRY / BADMITTENS"
+        },
+        "b" : {
+          "names" : "Collin Tan / Steven Page",
+          "clubs" : "LRVN / LRVN"
+        },
+        "aNote" : "",
+        "bNote" : "",
+        "status" : "OnCourt",
+        "games" : [
+        ],
+        "winner" : null,
+        "walkover" : false,
+        "court" : 1,
+        "calledAt" : "2026-12-06T16:10:45.480333Z",
+        "finishedAt" : null
+      }
+    },
+    {
+      "court" : 2,
+      "off" : false,
+      "match" : {
+        "id" : 1103,
+        "event" : "MD",
+        "eventName" : "Open Men's Doubles",
+        "code" : "C4-1",
+        "stage" : "C",
+        "round" : 4,
+        "position" : 1,
+        "label" : "Flight C · Final",
+        "routeNote" : "",
+        "a" : {
+          "names" : "Bilal Shabbir / Noman Pervez",
+          "clubs" : "CAT / CAT"
+        },
+        "b" : {
+          "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+          "clubs" : "CBA / CAT"
+        },
+        "aNote" : "",
+        "bNote" : "",
+        "status" : "OnCourt",
+        "games" : [
+        ],
+        "winner" : null,
+        "walkover" : false,
+        "court" : 2,
+        "calledAt" : "2026-12-06T16:04:57.264841Z",
+        "finishedAt" : null
+      }
+    },
+    {
+      "court" : 3,
+      "off" : false,
+      "match" : null
+    },
+    {
+      "court" : 4,
+      "off" : false,
+      "match" : null
+    },
+    {
+      "court" : 5,
+      "off" : false,
+      "match" : null
+    },
+    {
+      "court" : 6,
+      "off" : false,
+      "match" : null
+    }
+  ],
+  "upNext" : [
+    {
+      "id" : 969,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-1-3",
+      "stage" : "RR",
+      "round" : 1,
+      "position" : 3,
+      "label" : "Round robin · Round 1",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Cindy Guo / Andy Nguyen",
+        "clubs" : "LRVN / LRVN"
+      },
+      "b" : {
+        "names" : "Michelle Guo / Timmy Lin",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 973,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-3-1",
+      "stage" : "RR",
+      "round" : 3,
+      "position" : 1,
+      "label" : "Round robin · Round 3",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Hardy Xu / Claire Acalin",
+        "clubs" : "ANGRY / DC"
+      },
+      "b" : {
+        "names" : "Michelle Guo / Timmy Lin",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 976,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-4-1",
+      "stage" : "RR",
+      "round" : 4,
+      "position" : 1,
+      "label" : "Round robin · Round 4",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Hardy Xu / Claire Acalin",
+        "clubs" : "ANGRY / DC"
+      },
+      "b" : {
+        "names" : "Cindy Guo / Andy Nguyen",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 967,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-1-1",
+      "stage" : "RR",
+      "round" : 1,
+      "position" : 1,
+      "label" : "Round robin · Round 1",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Hardy Xu / Claire Acalin",
+        "clubs" : "ANGRY / DC"
+      },
+      "b" : {
+        "names" : "Kingston Thiyagarasan / Liyan Song",
+        "clubs" : "SASDAC / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 968,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-1-2",
+      "stage" : "RR",
+      "round" : 1,
+      "position" : 2,
+      "label" : "Round robin · Round 1",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Nulara Tennakone / Jayven Quedit",
+        "clubs" : "MARYLAND / UMBC"
+      },
+      "b" : {
+        "names" : "Chihiro Enowaki / Sagar Khanzode",
+        "clubs" : "MARYLAND / UMBC"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 970,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-2-1",
+      "stage" : "RR",
+      "round" : 2,
+      "position" : 1,
+      "label" : "Round robin · Round 2",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Hardy Xu / Claire Acalin",
+        "clubs" : "ANGRY / DC"
+      },
+      "b" : {
+        "names" : "Chihiro Enowaki / Sagar Khanzode",
+        "clubs" : "MARYLAND / UMBC"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 971,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-2-2",
+      "stage" : "RR",
+      "round" : 2,
+      "position" : 2,
+      "label" : "Round robin · Round 2",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Kingston Thiyagarasan / Liyan Song",
+        "clubs" : "SASDAC / LRVN"
+      },
+      "b" : {
+        "names" : "Michelle Guo / Timmy Lin",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    },
+    {
+      "id" : 972,
+      "event" : "XD",
+      "eventName" : "Open Mixed Doubles",
+      "code" : "RR-2-3",
+      "stage" : "RR",
+      "round" : 2,
+      "position" : 3,
+      "label" : "Round robin · Round 2",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Nulara Tennakone / Jayven Quedit",
+        "clubs" : "MARYLAND / UMBC"
+      },
+      "b" : {
+        "names" : "Cindy Guo / Andy Nguyen",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Ready",
+      "games" : [
+      ],
+      "winner" : null,
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : null,
+      "finishedAt" : null
+    }
+  ],
+  "screen" : {
+    "announceSeconds" : 30
+  },
+  "recent" : [
+    {
+      "id" : 1100,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "B4-1",
+      "stage" : "B",
+      "round" : 4,
+      "position" : 1,
+      "label" : "Flight B · Final",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+        "clubs" : "SASDAC / CHS"
+      },
+      "b" : {
+        "names" : "Jayven Quedit / Sagar Khanzode",
+        "clubs" : "UMBC / UMBC"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          17
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T16:11:46.237562Z",
+      "finishedAt" : "2026-12-06T16:38:31.705182Z"
+    },
+    {
+      "id" : 1104,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "D3-1",
+      "stage" : "D",
+      "round" : 3,
+      "position" : 1,
+      "label" : "Flight D · Semifinal",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Nulara Tennakone / Chihiro Enowaki",
+        "clubs" : "MARYLAND / MARYLAND"
+      },
+      "b" : {
+        "names" : "Alex Pruitt / Noah McNally",
+        "clubs" : "UNIVERSITY / UNIVERSITY"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          13
+        ],
+        [
+          21,
+          11
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:46:54.783621Z",
+      "finishedAt" : "2026-12-06T16:08:37.314278Z"
+    },
+    {
+      "id" : 1102,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "C3-2",
+      "stage" : "C",
+      "round" : 3,
+      "position" : 2,
+      "label" : "Flight C · Semifinal",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Zhewei Zhang / Ji Zhou",
+        "clubs" : "LRVN / LRVN"
+      },
+      "b" : {
+        "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+        "clubs" : "CBA / CAT"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          20,
+          22
+        ],
+        [
+          18,
+          21
+        ]
+      ],
+      "winner" : "B",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:37:05.541755Z",
+      "finishedAt" : "2026-12-06T16:02:34.956477Z"
+    },
+    {
+      "id" : 1095,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "A3-1",
+      "stage" : "A",
+      "round" : 3,
+      "position" : 1,
+      "label" : "Flight A · Semifinal",
+      "routeNote" : "Loser is out (Flight B if it was only their second real match)",
+      "a" : {
+        "names" : "Hardy Xu / David Shiao",
+        "clubs" : "ANGRY / BADMITTENS"
+      },
+      "b" : {
+        "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+        "clubs" : "SASDAC / CHS"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          8
+        ],
+        [
+          21,
+          13
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:33:14.686405Z",
+      "finishedAt" : "2026-12-06T15:54:52.732326Z"
+    },
+    {
+      "id" : 1096,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "A3-2",
+      "stage" : "A",
+      "round" : 3,
+      "position" : 2,
+      "label" : "Flight A · Semifinal",
+      "routeNote" : "Loser is out (Flight B if it was only their second real match)",
+      "a" : {
+        "names" : "Jayven Quedit / Sagar Khanzode",
+        "clubs" : "UMBC / UMBC"
+      },
+      "b" : {
+        "names" : "Collin Tan / Steven Page",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          19,
+          21
+        ],
+        [
+          19,
+          21
+        ]
+      ],
+      "winner" : "B",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:25:35.738992Z",
+      "finishedAt" : "2026-12-06T15:48:09.721923Z"
+    },
+    {
+      "id" : 1101,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "C3-1",
+      "stage" : "C",
+      "round" : 3,
+      "position" : 1,
+      "label" : "Flight C · Semifinal",
+      "routeNote" : "",
+      "a" : {
+        "names" : "Bilal Shabbir / Noman Pervez",
+        "clubs" : "CAT / CAT"
+      },
+      "b" : {
+        "names" : "Alex Pruitt / Noah McNally",
+        "clubs" : "UNIVERSITY / UNIVERSITY"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          12
+        ],
+        [
+          21,
+          15
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:41:17.442859Z",
+      "finishedAt" : "2026-12-06T15:42:19.089299Z"
+    },
+    {
+      "id" : 1094,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "C2-4",
+      "stage" : "C",
+      "round" : 2,
+      "position" : 4,
+      "label" : "Flight C · Round 2",
+      "routeNote" : "Winner stays in C · Loser → Flight D",
+      "a" : {
+        "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+        "clubs" : "CBA / CAT"
+      },
+      "b" : {
+        "names" : "Nulara Tennakone / Chihiro Enowaki",
+        "clubs" : "MARYLAND / MARYLAND"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          10
+        ],
+        [
+          21,
+          11
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:07:23.843133Z",
+      "finishedAt" : "2026-12-06T15:30:55.893030Z"
+    },
+    {
+      "id" : 1087,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "A2-1",
+      "stage" : "A",
+      "round" : 2,
+      "position" : 1,
+      "label" : "Flight A · Round 2",
+      "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+      "a" : {
+        "names" : "Hardy Xu / David Shiao",
+        "clubs" : "ANGRY / BADMITTENS"
+      },
+      "b" : {
+        "names" : "Zhewei Zhang / Ji Zhou",
+        "clubs" : "LRVN / LRVN"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          7
+        ],
+        [
+          21,
+          9
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T15:00:03.230526Z",
+      "finishedAt" : "2026-12-06T15:27:47.116192Z"
+    },
+    {
+      "id" : 1088,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "A2-2",
+      "stage" : "A",
+      "round" : 2,
+      "position" : 2,
+      "label" : "Flight A · Round 2",
+      "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+      "a" : {
+        "names" : "Alex Pruitt / Noah McNally",
+        "clubs" : "UNIVERSITY / UNIVERSITY"
+      },
+      "b" : {
+        "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+        "clubs" : "SASDAC / CHS"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          8,
+          21
+        ],
+        [
+          10,
+          21
+        ]
+      ],
+      "winner" : "B",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T14:55:15.613767Z",
+      "finishedAt" : "2026-12-06T15:20:30.163143Z"
+    },
+    {
+      "id" : 1089,
+      "event" : "MD",
+      "eventName" : "Open Men's Doubles",
+      "code" : "A2-3",
+      "stage" : "A",
+      "round" : 2,
+      "position" : 3,
+      "label" : "Flight A · Round 2",
+      "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+      "a" : {
+        "names" : "Jayven Quedit / Sagar Khanzode",
+        "clubs" : "UMBC / UMBC"
+      },
+      "b" : {
+        "names" : "Bilal Shabbir / Noman Pervez",
+        "clubs" : "CAT / CAT"
+      },
+      "aNote" : "",
+      "bNote" : "",
+      "status" : "Done",
+      "games" : [
+        [
+          21,
+          14
+        ],
+        [
+          21,
+          14
+        ]
+      ],
+      "winner" : "A",
+      "walkover" : false,
+      "court" : null,
+      "calledAt" : "2026-12-06T14:27:09.624271Z",
+      "finishedAt" : "2026-12-06T15:15:57.098104Z"
+    }
+  ],
+  "events" : [
+    {
+      "code" : "MD",
+      "name" : "Open Men's Doubles",
+      "ageGroup" : "Open",
+      "discipline" : "Doubles",
+      "format" : "Flights",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "In progress",
+      "day" : "2026-12-06",
+      "maxEntries" : 32,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+          "clubs" : "CBA / CAT",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Alex Pruitt / Noah McNally",
+          "clubs" : "UNIVERSITY / UNIVERSITY",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Bilal Shabbir / Noman Pervez",
+          "clubs" : "CAT / CAT",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Nulara Tennakone / Chihiro Enowaki",
+          "clubs" : "MARYLAND / MARYLAND",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Collin Tan / Steven Page",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 6,
+          "names" : "Hardy Xu / David Shiao",
+          "clubs" : "ANGRY / BADMITTENS",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 7,
+          "names" : "Jayven Quedit / Sagar Khanzode",
+          "clubs" : "UMBC / UMBC",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 8,
+          "names" : "Zhewei Zhang / Ji Zhou",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 9,
+          "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+          "clubs" : "SASDAC / CHS",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 1079,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-1",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round 1 · Match 1",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Hardy Xu / David Shiao",
+            "clubs" : "ANGRY / BADMITTENS"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1080,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-2",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round 1 · Match 2",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Nulara Tennakone / Chihiro Enowaki",
+            "clubs" : "MARYLAND / MARYLAND"
+          },
+          "b" : {
+            "names" : "Zhewei Zhang / Ji Zhou",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              16,
+              21
+            ],
+            [
+              18,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T14:18:58.516460Z",
+          "finishedAt" : "2026-12-06T14:47:08.646348Z"
+        },
+        {
+          "id" : 1081,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-3",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 3,
+          "label" : "Round 1 · Match 3",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Alex Pruitt / Noah McNally",
+            "clubs" : "UNIVERSITY / UNIVERSITY"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1082,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-4",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 4,
+          "label" : "Round 1 · Match 4",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1083,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-5",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 5,
+          "label" : "Round 1 · Match 5",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1084,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-6",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 6,
+          "label" : "Round 1 · Match 6",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Waiting",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1085,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-7",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 7,
+          "label" : "Round 1 · Match 7",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+            "clubs" : "CBA / CAT"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1086,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "R1-8",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 8,
+          "label" : "Round 1 · Match 8",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Collin Tan / Steven Page",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1087,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A2-1",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+          "a" : {
+            "names" : "Hardy Xu / David Shiao",
+            "clubs" : "ANGRY / BADMITTENS"
+          },
+          "b" : {
+            "names" : "Zhewei Zhang / Ji Zhou",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              9
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:00:03.230526Z",
+          "finishedAt" : "2026-12-06T15:27:47.116192Z"
+        },
+        {
+          "id" : 1088,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A2-2",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+          "a" : {
+            "names" : "Alex Pruitt / Noah McNally",
+            "clubs" : "UNIVERSITY / UNIVERSITY"
+          },
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              8,
+              21
+            ],
+            [
+              10,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T14:55:15.613767Z",
+          "finishedAt" : "2026-12-06T15:20:30.163143Z"
+        },
+        {
+          "id" : 1089,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A2-3",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+          "a" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "b" : {
+            "names" : "Bilal Shabbir / Noman Pervez",
+            "clubs" : "CAT / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              14
+            ],
+            [
+              21,
+              14
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T14:27:09.624271Z",
+          "finishedAt" : "2026-12-06T15:15:57.098104Z"
+        },
+        {
+          "id" : 1090,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A2-4",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)",
+          "a" : {
+            "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+            "clubs" : "CBA / CAT"
+          },
+          "b" : {
+            "names" : "Collin Tan / Steven Page",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              18,
+              21
+            ],
+            [
+              13,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T14:21:17.668879Z",
+          "finishedAt" : "2026-12-06T14:43:50.345366Z"
+        },
+        {
+          "id" : 1091,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C2-1",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : {
+            "names" : "Bilal Shabbir / Noman Pervez",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1092,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C2-2",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : {
+            "names" : "Alex Pruitt / Noah McNally",
+            "clubs" : "UNIVERSITY / UNIVERSITY"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : 1,
+          "calledAt" : "2026-12-06T15:24:09.930430Z",
+          "finishedAt" : null
+        },
+        {
+          "id" : 1093,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C2-3",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Waiting",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1094,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C2-4",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : {
+            "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+            "clubs" : "CBA / CAT"
+          },
+          "b" : {
+            "names" : "Nulara Tennakone / Chihiro Enowaki",
+            "clubs" : "MARYLAND / MARYLAND"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              10
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:07:23.843133Z",
+          "finishedAt" : "2026-12-06T15:30:55.893030Z"
+        },
+        {
+          "id" : 1095,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A3-1",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "Loser is out (Flight B if it was only their second real match)",
+          "a" : {
+            "names" : "Hardy Xu / David Shiao",
+            "clubs" : "ANGRY / BADMITTENS"
+          },
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              8
+            ],
+            [
+              21,
+              13
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:33:14.686405Z",
+          "finishedAt" : "2026-12-06T15:54:52.732326Z"
+        },
+        {
+          "id" : 1096,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A3-2",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "Loser is out (Flight B if it was only their second real match)",
+          "a" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "b" : {
+            "names" : "Collin Tan / Steven Page",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              19,
+              21
+            ],
+            [
+              19,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:25:35.738992Z",
+          "finishedAt" : "2026-12-06T15:48:09.721923Z"
+        },
+        {
+          "id" : 1098,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "B3-1",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1099,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "B3-2",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1101,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C3-1",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Bilal Shabbir / Noman Pervez",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : {
+            "names" : "Alex Pruitt / Noah McNally",
+            "clubs" : "UNIVERSITY / UNIVERSITY"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              12
+            ],
+            [
+              21,
+              15
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:41:17.442859Z",
+          "finishedAt" : "2026-12-06T15:42:19.089299Z"
+        },
+        {
+          "id" : 1102,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C3-2",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Zhewei Zhang / Ji Zhou",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+            "clubs" : "CBA / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              20,
+              22
+            ],
+            [
+              18,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:37:05.541755Z",
+          "finishedAt" : "2026-12-06T16:02:34.956477Z"
+        },
+        {
+          "id" : 1104,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "D3-1",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Nulara Tennakone / Chihiro Enowaki",
+            "clubs" : "MARYLAND / MARYLAND"
+          },
+          "b" : {
+            "names" : "Alex Pruitt / Noah McNally",
+            "clubs" : "UNIVERSITY / UNIVERSITY"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T15:46:54.783621Z",
+          "finishedAt" : "2026-12-06T16:08:37.314278Z"
+        },
+        {
+          "id" : 1105,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "D3-2",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Waiting",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1097,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "A4-1",
+          "stage" : "A",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight A · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / David Shiao",
+            "clubs" : "ANGRY / BADMITTENS"
+          },
+          "b" : {
+            "names" : "Collin Tan / Steven Page",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "OnCourt",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : 1,
+          "calledAt" : "2026-12-06T16:10:45.480333Z",
+          "finishedAt" : null
+        },
+        {
+          "id" : 1100,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "B4-1",
+          "stage" : "B",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight B · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "b" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              17
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-06T16:11:46.237562Z",
+          "finishedAt" : "2026-12-06T16:38:31.705182Z"
+        },
+        {
+          "id" : 1103,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "C4-1",
+          "stage" : "C",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight C · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Bilal Shabbir / Noman Pervez",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : {
+            "names" : "Afzal Ahmed Maqbool / Virender Aulakh",
+            "clubs" : "CBA / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "OnCourt",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : 2,
+          "calledAt" : "2026-12-06T16:04:57.264841Z",
+          "finishedAt" : null
+        },
+        {
+          "id" : 1106,
+          "event" : "MD",
+          "eventName" : "Open Men's Doubles",
+          "code" : "D4-1",
+          "stage" : "D",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight D · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Nulara Tennakone / Chihiro Enowaki",
+            "clubs" : "MARYLAND / MARYLAND"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Waiting",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        }
+      ],
+      "standings" : [
+      ],
+      "flights" : [
+        {
+          "flight" : "A",
+          "champion" : null,
+          "runnerUp" : null,
+          "third" : null
+        },
+        {
+          "flight" : "B",
+          "champion" : {
+            "names" : "Kingston Thiyagarasan / Sridhar Upputuri",
+            "clubs" : "SASDAC / CHS"
+          },
+          "runnerUp" : {
+            "names" : "Jayven Quedit / Sagar Khanzode",
+            "clubs" : "UMBC / UMBC"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "C",
+          "champion" : null,
+          "runnerUp" : null,
+          "third" : null
+        },
+        {
+          "flight" : "D",
+          "champion" : null,
+          "runnerUp" : null,
+          "third" : null
+        }
+      ]
+    },
+    {
+      "code" : "XD",
+      "name" : "Open Mixed Doubles",
+      "ageGroup" : "Open",
+      "discipline" : "Mixed",
+      "format" : "RoundRobin",
+      "scoring" : "1 game · 30 points · no extension",
+      "status" : "Draw ready",
+      "day" : "2026-12-06",
+      "maxEntries" : 32,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Cindy Guo / Andy Nguyen",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Chihiro Enowaki / Sagar Khanzode",
+          "clubs" : "MARYLAND / UMBC",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Hardy Xu / Claire Acalin",
+          "clubs" : "ANGRY / DC",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Nulara Tennakone / Jayven Quedit",
+          "clubs" : "MARYLAND / UMBC",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Kingston Thiyagarasan / Liyan Song",
+          "clubs" : "SASDAC / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 6,
+          "names" : "Michelle Guo / Timmy Lin",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 967,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-1-1",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / Claire Acalin",
+            "clubs" : "ANGRY / DC"
+          },
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Liyan Song",
+            "clubs" : "SASDAC / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 968,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-1-2",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Nulara Tennakone / Jayven Quedit",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "b" : {
+            "names" : "Chihiro Enowaki / Sagar Khanzode",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 969,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-1-3",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 3,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Cindy Guo / Andy Nguyen",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Michelle Guo / Timmy Lin",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 970,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-2-1",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / Claire Acalin",
+            "clubs" : "ANGRY / DC"
+          },
+          "b" : {
+            "names" : "Chihiro Enowaki / Sagar Khanzode",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 971,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-2-2",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Kingston Thiyagarasan / Liyan Song",
+            "clubs" : "SASDAC / LRVN"
+          },
+          "b" : {
+            "names" : "Michelle Guo / Timmy Lin",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 972,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-2-3",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Nulara Tennakone / Jayven Quedit",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "b" : {
+            "names" : "Cindy Guo / Andy Nguyen",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 973,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-3-1",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / Claire Acalin",
+            "clubs" : "ANGRY / DC"
+          },
+          "b" : {
+            "names" : "Michelle Guo / Timmy Lin",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 974,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-3-2",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Chihiro Enowaki / Sagar Khanzode",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "b" : {
+            "names" : "Cindy Guo / Andy Nguyen",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 975,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-3-3",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 3,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Kingston Thiyagarasan / Liyan Song",
+            "clubs" : "SASDAC / LRVN"
+          },
+          "b" : {
+            "names" : "Nulara Tennakone / Jayven Quedit",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 976,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-4-1",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / Claire Acalin",
+            "clubs" : "ANGRY / DC"
+          },
+          "b" : {
+            "names" : "Cindy Guo / Andy Nguyen",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 977,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-4-2",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 2,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Michelle Guo / Timmy Lin",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Nulara Tennakone / Jayven Quedit",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 978,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-4-3",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 3,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Chihiro Enowaki / Sagar Khanzode",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Liyan Song",
+            "clubs" : "SASDAC / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 979,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-5-1",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 1,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hardy Xu / Claire Acalin",
+            "clubs" : "ANGRY / DC"
+          },
+          "b" : {
+            "names" : "Nulara Tennakone / Jayven Quedit",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 980,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-5-2",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 2,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Cindy Guo / Andy Nguyen",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Kingston Thiyagarasan / Liyan Song",
+            "clubs" : "SASDAC / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 981,
+          "event" : "XD",
+          "eventName" : "Open Mixed Doubles",
+          "code" : "RR-5-3",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 3,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Michelle Guo / Timmy Lin",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Chihiro Enowaki / Sagar Khanzode",
+            "clubs" : "MARYLAND / UMBC"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Ready",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        }
+      ],
+      "standings" : [
+        {
+          "rank" : 1,
+          "names" : "Cindy Guo / Andy Nguyen",
+          "clubs" : "LRVN / LRVN",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        },
+        {
+          "rank" : 1,
+          "names" : "Hardy Xu / Claire Acalin",
+          "clubs" : "ANGRY / DC",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        },
+        {
+          "rank" : 1,
+          "names" : "Michelle Guo / Timmy Lin",
+          "clubs" : "LRVN / LRVN",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        },
+        {
+          "rank" : 1,
+          "names" : "Nulara Tennakone / Jayven Quedit",
+          "clubs" : "MARYLAND / UMBC",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        },
+        {
+          "rank" : 1,
+          "names" : "Chihiro Enowaki / Sagar Khanzode",
+          "clubs" : "MARYLAND / UMBC",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        },
+        {
+          "rank" : 1,
+          "names" : "Kingston Thiyagarasan / Liyan Song",
+          "clubs" : "SASDAC / LRVN",
+          "played" : 0,
+          "won" : 0,
+          "lost" : 0,
+          "pointsFor" : 0,
+          "pointsAgainst" : 0
+        }
+      ],
+      "flights" : [
+      ]
+    },
+    {
+      "code" : "C1",
+      "name" : "U13 Singles",
+      "ageGroup" : "Other",
+      "discipline" : "Singles",
+      "format" : "Flights",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 64,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Aahna Agarwal",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Aaron Guo",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Ellen Xie",
+          "clubs" : "TOWSON",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Hannah Vincent",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Marvin Tayag",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 6,
+          "names" : "Riya Jude",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 7,
+          "names" : "Steven Chen",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 8,
+          "names" : "Taksh Marada",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 9,
+          "names" : "Zachary Liu",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 982,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-1",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round 1 · Match 1",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Marvin Tayag",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 983,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-2",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round 1 · Match 2",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Taksh Marada",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Riya Jude",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              12,
+              21
+            ],
+            [
+              21,
+              19
+            ],
+            [
+              16,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:23:25.378774Z",
+          "finishedAt" : "2026-12-05T14:57:48.141368Z"
+        },
+        {
+          "id" : 984,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-3",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 3,
+          "label" : "Round 1 · Match 3",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Steven Chen",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 985,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-4",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 4,
+          "label" : "Round 1 · Match 4",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Aaron Guo",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 986,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-5",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 5,
+          "label" : "Round 1 · Match 5",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Zachary Liu",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 987,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-6",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 6,
+          "label" : "Round 1 · Match 6",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Aahna Agarwal",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 988,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-7",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 7,
+          "label" : "Round 1 · Match 7",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Hannah Vincent",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 989,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "R1-8",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 8,
+          "label" : "Round 1 · Match 8",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 990,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A2-1",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Marvin Tayag",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Riya Jude",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:01:44.977324Z",
+          "finishedAt" : "2026-12-05T15:17:57.700157Z"
+        },
+        {
+          "id" : 991,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A2-2",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Steven Chen",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Aaron Guo",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              8
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:24:50.130365Z",
+          "finishedAt" : "2026-12-05T14:55:22.386284Z"
+        },
+        {
+          "id" : 992,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A2-3",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Zachary Liu",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Aahna Agarwal",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              19,
+              21
+            ],
+            [
+              24,
+              26
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:28:24.222551Z",
+          "finishedAt" : "2026-12-05T15:07:33.353355Z"
+        },
+        {
+          "id" : 993,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A2-4",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Hannah Vincent",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+          ],
+          "winner" : "A",
+          "walkover" : true,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:29:46.337951Z",
+          "finishedAt" : "2026-12-05T15:00:03.845762Z"
+        },
+        {
+          "id" : 994,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C2-1",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 995,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C2-2",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 996,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C2-3",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 997,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C2-4",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 998,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A3-1",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Marvin Tayag",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Steven Chen",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              15,
+              21
+            ],
+            [
+              10,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:40:27.465378Z",
+          "finishedAt" : "2026-12-05T16:02:04.453764Z"
+        },
+        {
+          "id" : 999,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A3-2",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Aahna Agarwal",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Hannah Vincent",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              16,
+              21
+            ],
+            [
+              15,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:28:47.239212Z",
+          "finishedAt" : "2026-12-05T15:41:52.238388Z"
+        },
+        {
+          "id" : 1001,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "B3-1",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Riya Jude",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Aaron Guo",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              17,
+              21
+            ],
+            [
+              11,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:28:10.888015Z",
+          "finishedAt" : "2026-12-05T15:51:58.717044Z"
+        },
+        {
+          "id" : 1002,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "B3-2",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Zachary Liu",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Taksh Marada",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              8
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:49:22.932404Z",
+          "finishedAt" : "2026-12-05T16:06:30.882727Z"
+        },
+        {
+          "id" : 1004,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C3-1",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1005,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C3-2",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1007,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "D3-1",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1008,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "D3-2",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1000,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "A4-1",
+          "stage" : "A",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight A · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Steven Chen",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Hannah Vincent",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              16
+            ],
+            [
+              21,
+              14
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T16:15:24.711229Z",
+          "finishedAt" : "2026-12-05T16:29:00.090782Z"
+        },
+        {
+          "id" : 1003,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "B4-1",
+          "stage" : "B",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight B · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Aaron Guo",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Zachary Liu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              14,
+              21
+            ],
+            [
+              21,
+              18
+            ],
+            [
+              17,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T16:13:30.373802Z",
+          "finishedAt" : "2026-12-05T17:01:55.595374Z"
+        },
+        {
+          "id" : 1006,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "C4-1",
+          "stage" : "C",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight C · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1009,
+          "event" : "C1",
+          "eventName" : "U13 Singles",
+          "code" : "D4-1",
+          "stage" : "D",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight D · Final",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        }
+      ],
+      "standings" : [
+      ],
+      "flights" : [
+        {
+          "flight" : "A",
+          "champion" : {
+            "names" : "Steven Chen",
+            "clubs" : "LRVN"
+          },
+          "runnerUp" : {
+            "names" : "Hannah Vincent",
+            "clubs" : "LRVN"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "B",
+          "champion" : {
+            "names" : "Zachary Liu",
+            "clubs" : "LRVN"
+          },
+          "runnerUp" : {
+            "names" : "Aaron Guo",
+            "clubs" : "LRVN"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "C",
+          "champion" : {
+            "names" : "Ellen Xie",
+            "clubs" : "TOWSON"
+          },
+          "runnerUp" : null,
+          "third" : null
+        },
+        {
+          "flight" : "D",
+          "champion" : null,
+          "runnerUp" : null,
+          "third" : null
+        }
+      ]
+    },
+    {
+      "code" : "C2",
+      "name" : "U13 Doubles",
+      "ageGroup" : "Other",
+      "discipline" : "Doubles",
+      "format" : "RoundRobin",
+      "scoring" : "Best of 3 · 21 points · no extension",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 32,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Aahna Agarwal / Hannah Vincent",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Aaron Guo / Zachary Liu",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Steven Chen / Marvin Tayag",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 852,
+          "event" : "C2",
+          "eventName" : "U13 Doubles",
+          "code" : "RR-1-1",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Aahna Agarwal / Hannah Vincent",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Steven Chen / Marvin Tayag",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              19,
+              21
+            ],
+            [
+              11,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:49:34.303868Z",
+          "finishedAt" : "2026-12-05T18:12:57.638724Z"
+        },
+        {
+          "id" : 853,
+          "event" : "C2",
+          "eventName" : "U13 Doubles",
+          "code" : "RR-2-1",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Aaron Guo / Zachary Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Steven Chen / Marvin Tayag",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              11,
+              21
+            ],
+            [
+              15,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:22:29.892258Z",
+          "finishedAt" : "2026-12-05T17:48:16.815948Z"
+        },
+        {
+          "id" : 854,
+          "event" : "C2",
+          "eventName" : "U13 Doubles",
+          "code" : "RR-3-1",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Aaron Guo / Zachary Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Aahna Agarwal / Hannah Vincent",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              19
+            ],
+            [
+              11,
+              21
+            ],
+            [
+              19,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:20:21.127160Z",
+          "finishedAt" : "2026-12-05T18:55:23.679940Z"
+        }
+      ],
+      "standings" : [
+        {
+          "rank" : 1,
+          "names" : "Aahna Agarwal / Hannah Vincent",
+          "clubs" : "LRVN / LRVN",
+          "played" : 2,
+          "won" : 1,
+          "lost" : 1,
+          "pointsFor" : 91,
+          "pointsAgainst" : 93
+        },
+        {
+          "rank" : 2,
+          "names" : "Steven Chen / Marvin Tayag",
+          "clubs" : "LRVN / LRVN",
+          "played" : 2,
+          "won" : 2,
+          "lost" : 0,
+          "pointsFor" : 84,
+          "pointsAgainst" : 56
+        },
+        {
+          "rank" : 3,
+          "names" : "Aaron Guo / Zachary Liu",
+          "clubs" : "LRVN / LRVN",
+          "played" : 2,
+          "won" : 0,
+          "lost" : 2,
+          "pointsFor" : 77,
+          "pointsAgainst" : 103
+        }
+      ],
+      "flights" : [
+      ]
+    },
+    {
+      "code" : "C3",
+      "name" : "U19 Boys Singles",
+      "ageGroup" : "Other",
+      "discipline" : "Singles",
+      "format" : "Flights",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 64,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Asher Yang",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Benson Chang",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Calvin Dong",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Collin Tan",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Hussan Barkaat",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 6,
+          "names" : "Kyle Ji",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 7,
+          "names" : "Lucas Chen",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 8,
+          "names" : "Michael Wu",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 9,
+          "names" : "Oliver Bray",
+          "clubs" : "TOWSON",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 10,
+          "names" : "Troy Alexander",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 11,
+          "names" : "Zihan (Terry) Liu",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 855,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-1",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round 1 · Match 1",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Collin Tan",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 856,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-2",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round 1 · Match 2",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Zihan (Terry) Liu",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Benson Chang",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              19
+            ],
+            [
+              21,
+              14
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:34:31.407208Z",
+          "finishedAt" : "2026-12-05T15:04:12.446197Z"
+        },
+        {
+          "id" : 857,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-3",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 3,
+          "label" : "Round 1 · Match 3",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Asher Yang",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 858,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-4",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 4,
+          "label" : "Round 1 · Match 4",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Lucas Chen",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 859,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-5",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 5,
+          "label" : "Round 1 · Match 5",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Calvin Dong",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 860,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-6",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 6,
+          "label" : "Round 1 · Match 6",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Hussan Barkaat",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Oliver Bray",
+            "clubs" : "TOWSON"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              16
+            ],
+            [
+              21,
+              12
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:33:19.095132Z",
+          "finishedAt" : "2026-12-05T14:56:22.938381Z"
+        },
+        {
+          "id" : 861,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-7",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 7,
+          "label" : "Round 1 · Match 7",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : {
+            "names" : "Troy Alexander",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Kyle Ji",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              23,
+              21
+            ],
+            [
+              21,
+              14
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:32:24.371817Z",
+          "finishedAt" : "2026-12-05T15:03:14.762603Z"
+        },
+        {
+          "id" : 862,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "R1-8",
+          "stage" : "R1",
+          "round" : 1,
+          "position" : 8,
+          "label" : "Round 1 · Match 8",
+          "routeNote" : "Winner → Flight A · Loser → Flight C",
+          "a" : null,
+          "b" : {
+            "names" : "Michael Wu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 863,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A2-1",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Collin Tan",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Zihan (Terry) Liu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              2
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:06:28.549867Z",
+          "finishedAt" : "2026-12-05T15:24:58.959398Z"
+        },
+        {
+          "id" : 864,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A2-2",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Asher Yang",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Lucas Chen",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              8,
+              21
+            ],
+            [
+              14,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:35:51.839032Z",
+          "finishedAt" : "2026-12-05T14:58:14.119070Z"
+        },
+        {
+          "id" : 865,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A2-3",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Calvin Dong",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Hussan Barkaat",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              14,
+              21
+            ],
+            [
+              21,
+              14
+            ],
+            [
+              14,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:34:03.688373Z",
+          "finishedAt" : "2026-12-05T16:04:27.735826Z"
+        },
+        {
+          "id" : 866,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A2-4",
+          "stage" : "A",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight A · Round 2",
+          "routeNote" : "Winner stays in A · Loser → Flight B",
+          "a" : {
+            "names" : "Troy Alexander",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Michael Wu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              4,
+              21
+            ],
+            [
+              21,
+              23
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:16:04.749040Z",
+          "finishedAt" : "2026-12-05T15:39:08.735290Z"
+        },
+        {
+          "id" : 867,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C2-1",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : {
+            "names" : "Benson Chang",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 868,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C2-2",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 869,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C2-3",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : null,
+          "b" : {
+            "names" : "Oliver Bray",
+            "clubs" : "TOWSON"
+          },
+          "aNote" : "Bye",
+          "bNote" : "",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 870,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C2-4",
+          "stage" : "C",
+          "round" : 2,
+          "position" : 4,
+          "label" : "Flight C · Round 2",
+          "routeNote" : "Winner stays in C · Loser → Flight D",
+          "a" : {
+            "names" : "Kyle Ji",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 871,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A3-1",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Collin Tan",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Lucas Chen",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:30:16.077080Z",
+          "finishedAt" : "2026-12-05T15:32:05.567295Z"
+        },
+        {
+          "id" : 872,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A3-2",
+          "stage" : "A",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight A · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Hussan Barkaat",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Michael Wu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              10,
+              21
+            ],
+            [
+              12,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T16:14:54.316933Z",
+          "finishedAt" : "2026-12-05T16:34:56.265202Z"
+        },
+        {
+          "id" : 874,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "B3-1",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Zihan (Terry) Liu",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Asher Yang",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              16
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              17,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:37:19.367797Z",
+          "finishedAt" : "2026-12-05T16:10:33.238419Z"
+        },
+        {
+          "id" : 875,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "B3-2",
+          "stage" : "B",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight B · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Calvin Dong",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Troy Alexander",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              18
+            ],
+            [
+              21,
+              17
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T16:19:19.478992Z",
+          "finishedAt" : "2026-12-05T16:40:46.156568Z"
+        },
+        {
+          "id" : 877,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C3-1",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Benson Chang",
+            "clubs" : "LRVN"
+          },
+          "b" : null,
+          "aNote" : "",
+          "bNote" : "Bye",
+          "status" : "Bye",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 878,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C3-2",
+          "stage" : "C",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight C · Semifinal",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Oliver Bray",
+            "clubs" : "TOWSON"
+          },
+          "b" : {
+            "names" : "Kyle Ji",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              10,
+              21
+            ],
+            [
+              12,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:25:17.919372Z",
+          "finishedAt" : "2026-12-05T15:42:16.053021Z"
+        },
+        {
+          "id" : 880,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "D3-1",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 881,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "D3-2",
+          "stage" : "D",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Flight D · Semifinal",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 873,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "A4-1",
+          "stage" : "A",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight A · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Collin Tan",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Michael Wu",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              18
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T16:58:00.498242Z",
+          "finishedAt" : "2026-12-05T16:58:20.400688Z"
+        },
+        {
+          "id" : 876,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "B4-1",
+          "stage" : "B",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight B · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Asher Yang",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Calvin Dong",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              19
+            ],
+            [
+              21,
+              15
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:19:38.986701Z",
+          "finishedAt" : "2026-12-05T17:23:09.703532Z"
+        },
+        {
+          "id" : 879,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "C4-1",
+          "stage" : "C",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight C · Final",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Benson Chang",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Kyle Ji",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              19
+            ],
+            [
+              21,
+              19
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:50:45.354159Z",
+          "finishedAt" : "2026-12-05T16:17:07.391046Z"
+        },
+        {
+          "id" : 882,
+          "event" : "C3",
+          "eventName" : "U19 Boys Singles",
+          "code" : "D4-1",
+          "stage" : "D",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Flight D · Final",
+          "routeNote" : "",
+          "a" : null,
+          "b" : null,
+          "aNote" : "Bye",
+          "bNote" : "Bye",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        }
+      ],
+      "standings" : [
+      ],
+      "flights" : [
+        {
+          "flight" : "A",
+          "champion" : {
+            "names" : "Collin Tan",
+            "clubs" : "LRVN"
+          },
+          "runnerUp" : {
+            "names" : "Michael Wu",
+            "clubs" : "LRVN"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "B",
+          "champion" : {
+            "names" : "Asher Yang",
+            "clubs" : "LRVN"
+          },
+          "runnerUp" : {
+            "names" : "Calvin Dong",
+            "clubs" : "LRVN"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "C",
+          "champion" : {
+            "names" : "Benson Chang",
+            "clubs" : "LRVN"
+          },
+          "runnerUp" : {
+            "names" : "Kyle Ji",
+            "clubs" : "LRVN"
+          },
+          "third" : null
+        },
+        {
+          "flight" : "D",
+          "champion" : null,
+          "runnerUp" : null,
+          "third" : null
+        }
+      ]
+    },
+    {
+      "code" : "C4",
+      "name" : "U19 Boys Doubles",
+      "ageGroup" : "Other",
+      "discipline" : "Doubles",
+      "format" : "RoundRobin",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 32,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Andrei Tigas / Christian Ing",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Andy Yan / Collin Tan",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Anson Zhang / William Dong",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Summer Browning / Ashlyn Zhang",
+          "clubs" : "TOWSON / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Benson Chang / Hussan Barkaat",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 6,
+          "names" : "Jai Shandilya / Suchay Upputuri",
+          "clubs" : "CAT / CAT",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 7,
+          "names" : "Kyle Ji / Zihan (Terry) Liu",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 1030,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-1-1",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              9
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:31:46.951587Z",
+          "finishedAt" : "2026-12-05T17:50:41.499344Z"
+        },
+        {
+          "id" : 1031,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-1-2",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              9
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:56:27.668169Z",
+          "finishedAt" : "2026-12-05T19:17:30.623703Z"
+        },
+        {
+          "id" : 1032,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-1-3",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 3,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              10
+            ],
+            [
+              21,
+              12
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T20:25:44.303750Z",
+          "finishedAt" : "2026-12-05T20:43:32.507521Z"
+        },
+        {
+          "id" : 1033,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-2-1",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              14
+            ],
+            [
+              21,
+              8
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:10:16.773456Z",
+          "finishedAt" : "2026-12-05T19:14:59.381739Z"
+        },
+        {
+          "id" : 1034,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-2-2",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              5
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:15:15.829907Z",
+          "finishedAt" : "2026-12-05T19:37:12.836607Z"
+        },
+        {
+          "id" : 1035,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-2-3",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 3,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              12,
+              21
+            ],
+            [
+              9,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:20:08.077114Z",
+          "finishedAt" : "2026-12-05T20:31:26.926978Z"
+        },
+        {
+          "id" : 1036,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-3-1",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              3
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:21:41.664431Z",
+          "finishedAt" : "2026-12-05T18:38:20.368997Z"
+        },
+        {
+          "id" : 1037,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-3-2",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              10
+            ],
+            [
+              14,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:58:22.174083Z",
+          "finishedAt" : "2026-12-05T18:29:09.896350Z"
+        },
+        {
+          "id" : 1038,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-3-3",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 3,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              8
+            ],
+            [
+              21,
+              9
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T20:44:55.137560Z",
+          "finishedAt" : "2026-12-05T20:55:10.773204Z"
+        },
+        {
+          "id" : 1039,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-4-1",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:43:43.209399Z",
+          "finishedAt" : "2026-12-05T18:57:49.049523Z"
+        },
+        {
+          "id" : 1040,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-4-2",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 2,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "b" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              4,
+              21
+            ],
+            [
+              3,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:52:27.717944Z",
+          "finishedAt" : "2026-12-05T18:08:48.253391Z"
+        },
+        {
+          "id" : 1041,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-4-3",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 3,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              18
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:30:48.428931Z",
+          "finishedAt" : "2026-12-05T18:55:54.198902Z"
+        },
+        {
+          "id" : 1042,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-5-1",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 1,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              11
+            ],
+            [
+              21,
+              14
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:19:26.425683Z",
+          "finishedAt" : "2026-12-05T19:37:43.456617Z"
+        },
+        {
+          "id" : 1043,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-5-2",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 2,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              18,
+              21
+            ],
+            [
+              21,
+              17
+            ],
+            [
+              11,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:48:25.630298Z",
+          "finishedAt" : "2026-12-05T20:19:45.998978Z"
+        },
+        {
+          "id" : 1044,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-5-3",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 3,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "b" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              5,
+              21
+            ],
+            [
+              8,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:58:51.100438Z",
+          "finishedAt" : "2026-12-05T20:25:30.810787Z"
+        },
+        {
+          "id" : 1045,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-6-1",
+          "stage" : "RR",
+          "round" : 6,
+          "position" : 1,
+          "label" : "Round robin · Round 6",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Anson Zhang / William Dong",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              9
+            ],
+            [
+              21,
+              13
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:57:24.197338Z",
+          "finishedAt" : "2026-12-05T18:14:47.105464Z"
+        },
+        {
+          "id" : 1046,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-6-2",
+          "stage" : "RR",
+          "round" : 6,
+          "position" : 2,
+          "label" : "Round robin · Round 6",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              23,
+              25
+            ],
+            [
+              21,
+              19
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:20:43.972832Z",
+          "finishedAt" : "2026-12-05T19:02:24.170294Z"
+        },
+        {
+          "id" : 1047,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-6-3",
+          "stage" : "RR",
+          "round" : 6,
+          "position" : 3,
+          "label" : "Round robin · Round 6",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "b" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              10,
+              21
+            ],
+            [
+              6,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:20:28.162621Z",
+          "finishedAt" : "2026-12-05T19:36:53.057198Z"
+        },
+        {
+          "id" : 1048,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-7-1",
+          "stage" : "RR",
+          "round" : 7,
+          "position" : 1,
+          "label" : "Round robin · Round 7",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Andy Yan / Collin Tan",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Andrei Tigas / Christian Ing",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              18
+            ],
+            [
+              21,
+              8
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:46:44.440854Z",
+          "finishedAt" : "2026-12-05T19:54:02.876928Z"
+        },
+        {
+          "id" : 1049,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-7-2",
+          "stage" : "RR",
+          "round" : 7,
+          "position" : 2,
+          "label" : "Round robin · Round 7",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Jai Shandilya / Suchay Upputuri",
+            "clubs" : "CAT / CAT"
+          },
+          "b" : {
+            "names" : "Benson Chang / Hussan Barkaat",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              10
+            ],
+            [
+              21,
+              10
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:45:06.039817Z",
+          "finishedAt" : "2026-12-05T19:58:05.926411Z"
+        },
+        {
+          "id" : 1050,
+          "event" : "C4",
+          "eventName" : "U19 Boys Doubles",
+          "code" : "RR-7-3",
+          "stage" : "RR",
+          "round" : 7,
+          "position" : 3,
+          "label" : "Round robin · Round 7",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Kyle Ji / Zihan (Terry) Liu",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Summer Browning / Ashlyn Zhang",
+            "clubs" : "TOWSON / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              3
+            ],
+            [
+              21,
+              7
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:24:48.217518Z",
+          "finishedAt" : "2026-12-05T17:46:55.427802Z"
+        }
+      ],
+      "standings" : [
+        {
+          "rank" : 1,
+          "names" : "Jai Shandilya / Suchay Upputuri",
+          "clubs" : "CAT / CAT",
+          "played" : 6,
+          "won" : 5,
+          "lost" : 1,
+          "pointsFor" : 258,
+          "pointsAgainst" : 169
+        },
+        {
+          "rank" : 2,
+          "names" : "Andy Yan / Collin Tan",
+          "clubs" : "LRVN / LRVN",
+          "played" : 6,
+          "won" : 6,
+          "lost" : 0,
+          "pointsFor" : 252,
+          "pointsAgainst" : 124
+        },
+        {
+          "rank" : 3,
+          "names" : "Andrei Tigas / Christian Ing",
+          "clubs" : "LRVN / LRVN",
+          "played" : 6,
+          "won" : 4,
+          "lost" : 2,
+          "pointsFor" : 251,
+          "pointsAgainst" : 175
+        },
+        {
+          "rank" : 4,
+          "names" : "Kyle Ji / Zihan (Terry) Liu",
+          "clubs" : "LRVN / LRVN",
+          "played" : 6,
+          "won" : 2,
+          "lost" : 4,
+          "pointsFor" : 203,
+          "pointsAgainst" : 248
+        },
+        {
+          "rank" : 5,
+          "names" : "Benson Chang / Hussan Barkaat",
+          "clubs" : "LRVN / LRVN",
+          "played" : 6,
+          "won" : 2,
+          "lost" : 4,
+          "pointsFor" : 199,
+          "pointsAgainst" : 223
+        },
+        {
+          "rank" : 6,
+          "names" : "Anson Zhang / William Dong",
+          "clubs" : "LRVN / LRVN",
+          "played" : 6,
+          "won" : 2,
+          "lost" : 4,
+          "pointsFor" : 190,
+          "pointsAgainst" : 233
+        },
+        {
+          "rank" : 7,
+          "names" : "Summer Browning / Ashlyn Zhang",
+          "clubs" : "TOWSON / LRVN",
+          "played" : 6,
+          "won" : 0,
+          "lost" : 6,
+          "pointsFor" : 71,
+          "pointsAgainst" : 252
+        }
+      ],
+      "flights" : [
+      ]
+    },
+    {
+      "code" : "C5",
+      "name" : "U19 Girls Singles",
+      "ageGroup" : "Other",
+      "discipline" : "Singles",
+      "format" : "RoundRobin",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 64,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Fatima Ali",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Minaal Shiraz",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Sritha Yalamanchili",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Yashvi Padhya",
+          "clubs" : "LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 1010,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-1-1",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Fatima Ali",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1011,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-1-2",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Minaal Shiraz",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Sritha Yalamanchili",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              4,
+              21
+            ],
+            [
+              4,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:31:50.215704Z",
+          "finishedAt" : "2026-12-05T14:36:38.041290Z"
+        },
+        {
+          "id" : 1012,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-2-1",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Yashvi Padhya",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1013,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-2-2",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Fatima Ali",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Minaal Shiraz",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              10
+            ],
+            [
+              21,
+              6
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:44:54.935680Z",
+          "finishedAt" : "2026-12-05T16:09:00.670959Z"
+        },
+        {
+          "id" : 1014,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-3-1",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Yashvi Padhya",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Sritha Yalamanchili",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              4
+            ],
+            [
+              21,
+              5
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:43:15.656725Z",
+          "finishedAt" : "2026-12-05T16:11:30.991034Z"
+        },
+        {
+          "id" : 1015,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-3-2",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Pramisha Gautam",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Minaal Shiraz",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        },
+        {
+          "id" : 1016,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-4-1",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Yashvi Padhya",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Minaal Shiraz",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              2
+            ],
+            [
+              21,
+              1
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:26:57.970261Z",
+          "finishedAt" : "2026-12-05T15:27:58.115684Z"
+        },
+        {
+          "id" : 1017,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-4-2",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 2,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Sritha Yalamanchili",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Fatima Ali",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              13
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T15:29:28.203228Z",
+          "finishedAt" : "2026-12-05T15:39:35.317512Z"
+        },
+        {
+          "id" : 1018,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-5-1",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 1,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Yashvi Padhya",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Fatima Ali",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              3
+            ],
+            [
+              21,
+              3
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T14:39:50.043871Z",
+          "finishedAt" : "2026-12-05T15:04:35.273640Z"
+        },
+        {
+          "id" : 1019,
+          "event" : "C5",
+          "eventName" : "U19 Girls Singles",
+          "code" : "RR-5-2",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 2,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Sritha Yalamanchili",
+            "clubs" : "LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam",
+            "clubs" : "LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Void",
+          "games" : [
+          ],
+          "winner" : null,
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : null,
+          "finishedAt" : null
+        }
+      ],
+      "standings" : [
+        {
+          "rank" : 1,
+          "names" : "Yashvi Padhya",
+          "clubs" : "LRVN",
+          "played" : 3,
+          "won" : 3,
+          "lost" : 0,
+          "pointsFor" : 126,
+          "pointsAgainst" : 18
+        },
+        {
+          "rank" : 2,
+          "names" : "Sritha Yalamanchili",
+          "clubs" : "LRVN",
+          "played" : 3,
+          "won" : 2,
+          "lost" : 1,
+          "pointsFor" : 93,
+          "pointsAgainst" : 76
+        },
+        {
+          "rank" : 3,
+          "names" : "Fatima Ali",
+          "clubs" : "LRVN",
+          "played" : 3,
+          "won" : 1,
+          "lost" : 2,
+          "pointsFor" : 74,
+          "pointsAgainst" : 100
+        },
+        {
+          "rank" : 4,
+          "names" : "Minaal Shiraz",
+          "clubs" : "LRVN",
+          "played" : 3,
+          "won" : 0,
+          "lost" : 3,
+          "pointsFor" : 27,
+          "pointsAgainst" : 126
+        }
+      ],
+      "flights" : [
+      ]
+    },
+    {
+      "code" : "C6",
+      "name" : "U19 Girls Doubles",
+      "ageGroup" : "Other",
+      "discipline" : "Doubles",
+      "format" : "RoundRobin",
+      "scoring" : "Best of 3 · 21 points · win by 2, max 30",
+      "status" : "Finished",
+      "day" : "2026-12-05",
+      "maxEntries" : 32,
+      "entries" : [
+        {
+          "order" : 1,
+          "names" : "Jessie Lin / Alicia Jiang",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 2,
+          "names" : "Pramisha Gautam / Angela Jomy",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 3,
+          "names" : "Ava Wong / Sritha Yalamanchili",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 4,
+          "names" : "Selina Z / Cindy Guo",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        },
+        {
+          "order" : 5,
+          "names" : "Julie Cao / Yashvi Padhya",
+          "clubs" : "LRVN / LRVN",
+          "partner" : "confirmed",
+          "waitList" : false
+        }
+      ],
+      "matches" : [
+        {
+          "id" : 1020,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-1-1",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 1,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Julie Cao / Yashvi Padhya",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam / Angela Jomy",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              13
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:25:15.469845Z",
+          "finishedAt" : "2026-12-05T17:52:55.425676Z"
+        },
+        {
+          "id" : 1021,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-1-2",
+          "stage" : "RR",
+          "round" : 1,
+          "position" : 2,
+          "label" : "Round robin · Round 1",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Jessie Lin / Alicia Jiang",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Selina Z / Cindy Guo",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              9,
+              21
+            ],
+            [
+              15,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:26:28.026999Z",
+          "finishedAt" : "2026-12-05T17:49:58.960846Z"
+        },
+        {
+          "id" : 1022,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-2-1",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 1,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ava Wong / Sritha Yalamanchili",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam / Angela Jomy",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              15,
+              21
+            ],
+            [
+              21,
+              17
+            ],
+            [
+              18,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:23:21.645831Z",
+          "finishedAt" : "2026-12-05T19:00:50.330169Z"
+        },
+        {
+          "id" : 1023,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-2-2",
+          "stage" : "RR",
+          "round" : 2,
+          "position" : 2,
+          "label" : "Round robin · Round 2",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Julie Cao / Yashvi Padhya",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Jessie Lin / Alicia Jiang",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              17
+            ],
+            [
+              21,
+              11
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:59:38.004321Z",
+          "finishedAt" : "2026-12-05T18:42:10.020086Z"
+        },
+        {
+          "id" : 1024,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-3-1",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 1,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ava Wong / Sritha Yalamanchili",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Selina Z / Cindy Guo",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              9,
+              21
+            ],
+            [
+              10,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T17:55:35.193589Z",
+          "finishedAt" : "2026-12-05T18:16:30.838470Z"
+        },
+        {
+          "id" : 1025,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-3-2",
+          "stage" : "RR",
+          "round" : 3,
+          "position" : 2,
+          "label" : "Round robin · Round 3",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Pramisha Gautam / Angela Jomy",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Jessie Lin / Alicia Jiang",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              11,
+              21
+            ],
+            [
+              17,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:18:10.095008Z",
+          "finishedAt" : "2026-12-05T19:40:01.761631Z"
+        },
+        {
+          "id" : 1026,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-4-1",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 1,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ava Wong / Sritha Yalamanchili",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Jessie Lin / Alicia Jiang",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              14,
+              21
+            ],
+            [
+              15,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:50:05.492624Z",
+          "finishedAt" : "2026-12-05T20:05:30.347756Z"
+        },
+        {
+          "id" : 1027,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-4-2",
+          "stage" : "RR",
+          "round" : 4,
+          "position" : 2,
+          "label" : "Round robin · Round 4",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Selina Z / Cindy Guo",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Julie Cao / Yashvi Padhya",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              16,
+              21
+            ],
+            [
+              19,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T18:42:35.204276Z",
+          "finishedAt" : "2026-12-05T19:07:52.939646Z"
+        },
+        {
+          "id" : 1028,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-5-1",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 1,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Ava Wong / Sritha Yalamanchili",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Julie Cao / Yashvi Padhya",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              10,
+              21
+            ],
+            [
+              10,
+              21
+            ]
+          ],
+          "winner" : "B",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:18:56.103396Z",
+          "finishedAt" : "2026-12-05T19:40:37.842016Z"
+        },
+        {
+          "id" : 1029,
+          "event" : "C6",
+          "eventName" : "U19 Girls Doubles",
+          "code" : "RR-5-2",
+          "stage" : "RR",
+          "round" : 5,
+          "position" : 2,
+          "label" : "Round robin · Round 5",
+          "routeNote" : "",
+          "a" : {
+            "names" : "Selina Z / Cindy Guo",
+            "clubs" : "LRVN / LRVN"
+          },
+          "b" : {
+            "names" : "Pramisha Gautam / Angela Jomy",
+            "clubs" : "LRVN / LRVN"
+          },
+          "aNote" : "",
+          "bNote" : "",
+          "status" : "Done",
+          "games" : [
+            [
+              21,
+              8
+            ],
+            [
+              21,
+              8
+            ]
+          ],
+          "winner" : "A",
+          "walkover" : false,
+          "court" : null,
+          "calledAt" : "2026-12-05T19:46:27.430004Z",
+          "finishedAt" : "2026-12-05T20:11:01.113460Z"
+        }
+      ],
+      "standings" : [
+        {
+          "rank" : 1,
+          "names" : "Julie Cao / Yashvi Padhya",
+          "clubs" : "LRVN / LRVN",
+          "played" : 4,
+          "won" : 4,
+          "lost" : 0,
+          "pointsFor" : 168,
+          "pointsAgainst" : 107
+        },
+        {
+          "rank" : 2,
+          "names" : "Selina Z / Cindy Guo",
+          "clubs" : "LRVN / LRVN",
+          "played" : 4,
+          "won" : 3,
+          "lost" : 1,
+          "pointsFor" : 161,
+          "pointsAgainst" : 101
+        },
+        {
+          "rank" : 3,
+          "names" : "Jessie Lin / Alicia Jiang",
+          "clubs" : "LRVN / LRVN",
+          "played" : 4,
+          "won" : 2,
+          "lost" : 2,
+          "pointsFor" : 136,
+          "pointsAgainst" : 141
+        },
+        {
+          "rank" : 4,
+          "names" : "Pramisha Gautam / Angela Jomy",
+          "clubs" : "LRVN / LRVN",
+          "played" : 4,
+          "won" : 1,
+          "lost" : 3,
+          "pointsFor" : 127,
+          "pointsAgainst" : 180
+        },
+        {
+          "rank" : 5,
+          "names" : "Ava Wong / Sritha Yalamanchili",
+          "clubs" : "LRVN / LRVN",
+          "played" : 4,
+          "won" : 0,
+          "lost" : 4,
+          "pointsFor" : 122,
+          "pointsAgainst" : 185
+        }
+      ],
+      "flights" : [
+      ]
+    }
+  ]
+}
