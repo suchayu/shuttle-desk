@@ -155,6 +155,10 @@ Key design points:
   robins; shared `lib-draw-sheets` component) and **List**. Seeds show on the admin sheets only. In Edit
   draw the sheet is interactive: click a match (or a round-robin grid cell) to edit it, a correction marks
   the matches it would change in orange, and "Pick on bracket" chooses a swap player by clicking.
+- **Up next by day** (`draw/PlayDay.scala`): the queue marks matches of events played on a later day than today
+  (`QueueItem.later`; before the tournament "today" is the first day, after it every day counts; no day = the
+  first day). The public "Up next" and court screen leave them out; the desk shows "Today" by default (today's
+  matches plus earlier days' leftovers) and "All days" to start a later event early.
 - Scoring desk: the admin picks the court when calling (default first free), can **move** a match on
   court to another court (card reprinted), **recall** an unplayed match from its court back to the queue
   (court freed, logged), and mark courts **Not in action** (`courts_off`). **Rest time**

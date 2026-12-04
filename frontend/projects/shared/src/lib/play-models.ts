@@ -144,6 +144,8 @@ export interface QueueItem {
   busy: string[];
   /** Players still resting: the match can't be called until they are ready or marked "Ready now". */
   resting: RestNote[];
+  /** Its event is played on a later day: not up next yet (hidden on the public site); the desk can still call it. */
+  later?: boolean;
 }
 
 export interface DeskView {

@@ -530,3 +530,43 @@ class DrawServiceSuite extends PostgresSuite:
         assertEquals((settings.restAdultMinutes, settings.announceSeconds), (0, 45))
         assert(settings.queue.forall(_.resting.isEmpty), "no adult rest any more")
     }
+
+  test("up next is today's matches: a later day's event waits (still callable from the desk)"):
+    withXa { xa =>
+      val start = LocalDate.now().plusDays(10) // before the tournament: the first day is "today"
+      val tournaments = TournamentService(xa)
+      val imports = ImportService(xa)
+      val draws = DrawService(xa)
+      val events = EventService(xa, imports, IO.pure(start.minusDays(5)))
+      for
+        tid <- tournaments
+          .create(NewTournament("Three days", start, start.plusDays(2)))
+          .map(_.toOption.get.id)
+        _ <- imports.importCsv(tid, "test.csv", csv)
+        page <- events.page(tid).map(_.get)
+        ms = page.events.find(_.event.code == "MS").get.event
+        _ <- events
+          .update(ms.id, EventChange(ms.maxEntries, Some(start.plusDays(1))))
+          .map(r => assert(r.isRight, r.toString))
+        other = page.events
+          .find(e => e.event.code != "MS" && e.entries >= 2)
+          .get
+          .event // no day: the first day
+        _ <- draws.lock(ms.id).map(r => assert(r.isRight, r.toString))
+        _ <- draws.lock(other.id).map(r => assert(r.isRight, r.toString))
+        desk <- draws.desk(tid).map(_.get)
+        snapshot <- SnapshotService(tournaments, imports, draws).build(tid).map(_.get)
+      yield
+        val (later, now) = desk.queue.partition(_.later)
+        assert(now.nonEmpty && later.nonEmpty, desk.queue.size.toString)
+        assert(now.forall(_.matchView.eventId == other.id))
+        assert(later.forall(_.matchView.eventId == ms.id))
+        assertEquals(
+          desk.queue.map(_.later),
+          now.map(_ => false) ++ later.map(_ => true),
+          "later days come last"
+        )
+        val upNext = snapshot.hcursor.downField("upNext").focus.flatMap(_.asArray).get
+        assert(upNext.nonEmpty)
+        assert(upNext.forall(_.hcursor.get[String]("event").toOption.exists(_ != "MS")), upNext.toString)
+    }

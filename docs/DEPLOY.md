@@ -72,6 +72,7 @@ In the admin app:
 | Check the lists | Entries |
 | Re-seed or reorder, set byes, set round-robin scoring, then **Lock draw** | Seeding & draws |
 | Call matches to courts (prints the 3 × 5 match card), type in returned cards | Scoring desk |
+| Multi-day tournaments: the queue and the website's "Up next" show today's matches (plus any left over from earlier days). To start a later day's event early, choose **All days** on the Scoring desk | Scoring desk |
 | Fix anything later: corrected scores, swaps, walkovers, withdrawals — each needs a reason | Edit draw |
 | **Show on website** (off until you switch it on), see what is published, **Publish now**, pause publishing | Publish (click the status in the top-right corner) |
 

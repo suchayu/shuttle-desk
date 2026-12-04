@@ -24,7 +24,12 @@ object DrawJson:
   given Encoder[RestNote] = deriveEncoder
   given Encoder[QueueItem] =
     Encoder.instance(q =>
-      Json.obj("match" -> q.matchView.asJson, "busy" -> q.busy.asJson, "resting" -> q.resting.asJson)
+      Json.obj(
+        "match" -> q.matchView.asJson,
+        "busy" -> q.busy.asJson,
+        "resting" -> q.resting.asJson,
+        "later" -> q.later.asJson
+      )
     )
   given Encoder[DeskView] = deriveEncoder
   given Encoder[ChangeView] = deriveEncoder

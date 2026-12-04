@@ -42,16 +42,23 @@ export class DeskPage {
   protected readonly announce = signal(30);
   protected readonly settingsSaved = signal(false);
 
-  /** Multi-day tournaments: show the queue for one day ('' = events without a day, i.e. the first day). */
-  protected readonly day = signal<string | 'all'>('all');
+  /**
+   * Multi-day tournaments: 'today' (default) is today's matches and earlier days' leftovers, as on the public
+   * "Up next"; 'all' adds later days' matches (to start one early); or one day ('' = events without a day).
+   */
+  protected readonly day = signal<string | 'all' | 'today'>('today');
   protected readonly queueDays = computed(() => {
     const days = [...new Set((this.desk()?.queue ?? []).map((q) => q.match.eventDay ?? ''))].sort();
     return days.map((d) => ({ value: d, label: d === '' ? 'First day' : dayLabel(d) }));
   });
+  /** Matches of later days, not shown under "Today". */
+  protected readonly laterCount = computed(() => (this.desk()?.queue ?? []).filter((q) => q.later).length);
   protected readonly queue = computed(() => {
     const all = this.desk()?.queue ?? [];
     const d = this.day();
-    return d === 'all' ? all : all.filter((q) => (q.match.eventDay ?? '') === d);
+    if (d === 'all') return all;
+    if (d === 'today') return all.filter((q) => !q.later);
+    return all.filter((q) => (q.match.eventDay ?? '') === d);
   });
 
   protected readonly selectedCourt = computed(() => this.desk()?.courts.find((c) => c.court === this.court()) ?? null);

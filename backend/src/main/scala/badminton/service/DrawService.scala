@@ -8,7 +8,7 @@ import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
 
-import java.time.{Instant, ZoneId}
+import java.time.{Instant, LocalDate, ZoneId}
 
 final case class SeedEntry(id: Long, names: String, clubs: String, teamLevel: Int, seed: Int, bye: Boolean)
 final case class PreviewPair(label: String, a: Option[String], b: Option[String], clash: Boolean)
@@ -53,7 +53,13 @@ final case class CourtView(court: Int, current: Option[MatchView], off: Boolean 
 final case class RestNote(playerId: Long, name: String, readyAt: Instant)
 
 /** A match ready to play. `resting` players block calling it until they are ready (or the admin says so). */
-final case class QueueItem(matchView: MatchView, busy: List[String], resting: List[RestNote] = Nil)
+final case class QueueItem(
+    matchView: MatchView,
+    busy: List[String],
+    resting: List[RestNote] = Nil,
+    /** Its event is played on a later day (`PlayDay`): not "up next" yet; the desk can still call it. */
+    later: Boolean = false
+)
 final case class DeskView(
     courtCount: Int,
     courts: List[CourtView],
@@ -462,10 +468,12 @@ object DrawService:
         off <- MatchRepo.courtsOff(tid)
         overrides <- MatchRepo.restOverrides(tid)
         events <- TournamentRepo.events(tid)
-      yield t.map(_ => (n, all, settings, off, overrides, events))).transact(xa).flatMap {
+      yield t.map(tour => (tour, n, all, settings, off, overrides, events))).transact(xa).flatMap {
         case None => IO.pure(None)
-        case Some((n, all, (restAdult, restJunior, announce), off, overrides, events)) =>
+        case Some((tour, n, all, (restAdult, restJunior, announce), off, overrides, events)) =>
           (allMatches(tid), IO.realTimeInstant).tupled.map { (ms, now) =>
+            val today = LocalDate.ofInstant(now, ZoneId.systemDefault())
+            def later(v: MatchView) = PlayDay.isLater(v.eventDay, tour.startDate, tour.endDate, today)
             val onCourt = ms.filter(_.status == "OnCourt")
             def players(v: MatchView) = v.entryIds.flatMap(id => all.get(id).toList.flatMap(_.playerIds))
             val busyPlayers = onCourt.flatMap(v => players(v).map(_ -> v)).toMap
@@ -493,11 +501,14 @@ object DrawService:
                   .flatMap(busyPlayers.get)
                   .distinct
                   .map(c => s"A player is on court ${c.court.getOrElse(0)} (${c.eventName})")
-                QueueItem(v, busy, resting(v))
+                QueueItem(v, busy, resting(v), later(v))
               }
-              // Matches ready to call first (in draw order), then resting ones by when they are ready.
+              // Today's matches (and earlier days' leftovers) first: ready to call (in draw order), then resting
+              // ones by when they are ready. Later days' matches after them, by day.
               .sortBy(q =>
                 (
+                  q.later,
+                  q.matchView.eventDay.map(_.toEpochDay).getOrElse(0L),
                   q.resting.nonEmpty,
                   q.resting.map(_.readyAt.toEpochMilli).maxOption.getOrElse(0L),
                   q.matchView.round,

@@ -166,7 +166,13 @@ final class SnapshotService(tournaments: TournamentService, imports: ImportServi
                   )
                 )
                 .asJson,
-              "upNext" -> desk.map(_.queue).getOrElse(Nil).take(8).map(q => matchJson(q.matchView)).asJson,
+              "upNext" -> desk
+                .map(_.queue)
+                .getOrElse(Nil)
+                .filterNot(_.later)
+                .take(8)
+                .map(q => matchJson(q.matchView))
+                .asJson,
               // The venue court screen shows each new call this long.
               "screen" -> Json.obj("announceSeconds" -> desk.map(_.announceSeconds).getOrElse(30).asJson),
               "recent" -> desk.map(_.recent).getOrElse(Nil).take(10).map(matchJson).asJson,

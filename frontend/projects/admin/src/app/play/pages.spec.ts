@@ -186,6 +186,27 @@ describe('DeskPage', () => {
     announceSeconds: 30,
   };
 
+  it("shows today's matches by default; later days' matches only under All days", async () => {
+    const { fixture, http, el } = await setup(DeskPage, { id: '1' });
+    const tomorrow = match({ id: 7, code: 'R1-1', eventName: 'U13 Singles', eventDay: '2026-12-06',
+      a: { entryId: 8, names: 'Ann Lee', clubs: 'CBA' }, b: { entryId: 9, names: 'Bo Park', clubs: 'CAT' } });
+    http.expectOne('/api/tournaments/1/desk').flush({
+      ...desk,
+      queue: [...desk.queue, { match: tomorrow, busy: [], resting: [], later: true }],
+    });
+    await fixture.whenStable();
+    const shown = () => Array.from(el.querySelectorAll('.q .names')).map((n) => n.textContent?.trim());
+    expect(shown()).toEqual(['Wei Chen vs Paul Nair']);
+    expect(button(el, 'Print cards for all').textContent).toContain('shown');
+    button(el, 'All days').click();
+    await fixture.whenStable();
+    expect(button(el, 'All days').textContent).toContain('+1 later');
+    expect(shown()).toEqual(['Wei Chen vs Paul Nair', 'Ann Lee vs Bo Park']);
+    button(el, 'Today').click();
+    await fixture.whenStable();
+    expect(shown()).toEqual(['Wei Chen vs Paul Nair']);
+  });
+
   it('shows the selected court and saves a result only when the score is valid', async () => {
     const { fixture, http, el } = await setup(DeskPage, { id: '1' });
     http.expectOne('/api/tournaments/1/desk').flush(desk);
