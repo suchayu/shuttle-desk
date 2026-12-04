@@ -10,6 +10,12 @@
         </a>
       }
     }
+    <div class="export">
+      <button type="button" (click)="downloadSeeding()" [disabled]="exporting() || summaries().length === 0">
+        ⬇ Download seeding (CSV)
+      </button>
+      <span class="muted small">Every event's seeding order, to compare after re-importing registrations. Admin only: keep it on this laptop.</span>
+    </div>
   </nav>
 
   <section class="main">
@@ -97,7 +103,12 @@
             </p>
             <ol class="seed-list">
               @for (e of d.entries; track e.id; let i = $index) {
-                <li [class.bye]="e.bye">
+                <li [class.bye]="e.bye" [attr.draggable]="!busy()" [class.dragging]="dragFrom() === i"
+                  [class.drop-above]="dropAt() === i && dragFrom() !== null && dragFrom()! > i"
+                  [class.drop-below]="dropAt() === i && dragFrom() !== null && dragFrom()! < i"
+                  (dragstart)="dragStart($event, i)" (dragover)="dragOver($event, i)" (drop)="drop($event, i)"
+                  (dragend)="dragEnd()">
+                  <span class="grip" aria-hidden="true" title="Drag to move">⠿</span>
                   <span class="n">{{ i + 1 }}</span>
                   <span class="who">
                     <span class="names">{{ e.names }}</span>

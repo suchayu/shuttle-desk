@@ -12,6 +12,8 @@ import {
   scoreText,
 } from 'shared';
 import { PlayApi } from '../api/play-api';
+import { forkJoin } from 'rxjs';
+import { seedingCsv } from './seeding-csv';
 import { openDrawPrint } from '../print/open-draw-print';
 import { errorMessage } from '../api/error-message';
 
@@ -154,6 +156,48 @@ export class DrawsPage {
     this.run(this.api.saveSeeding(d.eventId, ids, d.entries.filter((e) => e.bye).map((e) => e.id)));
   }
 
+  /** Drag and drop in the seeding list: the row being dragged, and the row it would land on. */
+  protected readonly dragFrom = signal<number | null>(null);
+  protected readonly dropAt = signal<number | null>(null);
+
+  protected dragStart(e: DragEvent, index: number): void {
+    if (this.busy()) {
+      e.preventDefault();
+      return;
+    }
+    this.dragFrom.set(index);
+    e.dataTransfer?.setData('text/plain', String(index)); // Firefox only starts a drag with data set
+    if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+  }
+
+  protected dragOver(e: DragEvent, index: number): void {
+    if (this.dragFrom() === null) return;
+    e.preventDefault(); // allows the drop
+    this.dropAt.set(index);
+  }
+
+  protected dragEnd(): void {
+    this.dragFrom.set(null);
+    this.dropAt.set(null);
+  }
+
+  /** Drops the dragged row into place `to` (the rows in between shift by one) and saves the order. */
+  protected drop(e: DragEvent, to: number): void {
+    e.preventDefault();
+    const from = this.dragFrom();
+    this.dragEnd();
+    this.moveTo(from, to);
+  }
+
+  protected moveTo(from: number | null, to: number): void {
+    const d = this.draw();
+    if (!d || from === null || from === to || to < 0 || to >= d.entries.length) return;
+    const ids = d.entries.map((e) => e.id);
+    const [moved] = ids.splice(from, 1);
+    ids.splice(to, 0, moved);
+    this.run(this.api.saveSeeding(d.eventId, ids, d.entries.filter((e) => e.bye).map((e) => e.id)));
+  }
+
   protected toggleBye(entryId: number): void {
     const d = this.draw();
     if (!d) return;
@@ -207,6 +251,31 @@ export class DrawsPage {
     } catch {
       return 'sheet';
     }
+  }
+
+  protected readonly exporting = signal(false);
+
+  /** Saves every event's seeding (in the event list's order, events with entries) as a CSV file. */
+  protected downloadSeeding(): void {
+    const events = this.groups().flatMap((g) => g.events).filter((s) => s.entries > 0);
+    if (events.length === 0) return;
+    this.exporting.set(true);
+    forkJoin(events.map((s) => this.api.eventDraw(s.eventId))).subscribe({
+      next: (draws) => {
+        this.exporting.set(false);
+        const blob = new Blob([seedingCsv(draws)], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `seeding-${new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-')}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      },
+      error: (e: unknown) => {
+        this.exporting.set(false);
+        this.error.set(errorMessage(e));
+      },
+    });
   }
 
   /** Opens the A4 landscape print page: one flight, or (null) every flight / the round-robin grid. */

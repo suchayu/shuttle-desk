@@ -179,6 +179,10 @@ Key design points:
   A4 landscape, one page per flight (`?flight=A` for one) or the round-robin grid on one page, title line only.
   Undecided places print blank; round-robin cells and totals with no result print blank. Seeds only with
   "Print seeds" (`?seeds=1`, warned first, page marked "ADMIN COPY").
+- Seeding & byes: the order can be dragged or moved with arrows (saved per event as `entries.seed`). A saved order
+  survives a re-import; entries without a saved seed (new ones) go at the bottom in level order
+  (`DrawService.seeded`). "Download seeding (CSV)" saves every event's order (admin only: seeds and level points)
+  to compare after a re-import; it is built in the admin app from each event's draw view.
 - Flight matches are all created at lock time with sources ("W:R1-3", "L:A2-1");
   `Progression.resolve` fills in players from results. A played match whose players change is
   reset and marked "needs replay".

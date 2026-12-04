@@ -254,6 +254,33 @@ class DrawServiceSuite extends PostgresSuite:
         assert(log.exists(_.contains("bye undone")), log.toString)
     }
 
+  test("a saved seeding order survives a re-import; a new entry goes at the bottom"):
+    withXa { xa =>
+      val draws = DrawService(xa)
+      // The test file plus one new Men's Open Singles registration.
+      val lines = csv.linesIterator.toList
+      val singles =
+        lines.drop(1).find(l => !l.contains("\"") && l.split(",", -1)(14) == "Yes").get.split(",", -1)
+      val newcomer = singles
+        .updated(0, "2026-04-30 10:00:00")
+        .updated(1, "Newcomer")
+        .updated(2, "Player")
+        .updated(3, "newcomer@example.com")
+      val updated = (lines :+ newcomer.mkString(",")).mkString("\n")
+      for
+        (tid, ev) <- setup(xa)
+        before <- draws.eventDraw(ev("MS")).map(_.get)
+        custom = before.entries.map(_.id).reverse // the admin's own order
+        _ <- draws.saveSeeding(ev("MS"), custom, Set.empty).map(r => assert(r.isRight, r.toString))
+        _ <- ImportService(xa).importCsv(tid, "updated.csv", updated).map(r => assert(r.isRight, r.toString))
+        after <- draws.eventDraw(ev("MS")).map(_.get)
+      yield
+        assertEquals(after.entries.size, before.entries.size + 1)
+        assertEquals(after.entries.dropRight(1).map(_.id), custom, "the saved order is kept")
+        assert(after.entries.last.names.contains("Newcomer"), after.entries.last.toString)
+        assertEquals(after.entries.map(_.seed), (1 to after.entries.size).toList)
+    }
+
   test("round-1 preview shows the bye on whichever line it is (Excel order: match 8 is bye v seed 2)"):
     withXa { xa =>
       val draws = DrawService(xa)

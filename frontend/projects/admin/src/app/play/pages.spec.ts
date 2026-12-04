@@ -96,6 +96,55 @@ describe('DrawsPage', () => {
     ask.mockRestore();
   });
 
+  it('seeding can be reordered by drag and drop; the dragged entry lands in place and the order is saved', async () => {
+    const { fixture, http, el } = await setup(DrawsPage, { id: '1', eventId: '10' });
+    http.expectOne('/api/tournaments/1/draws').flush([]);
+    http.expectOne('/api/events/10/draw').flush(draw({
+      entries: [
+        { id: 1, names: 'Rahul Kim', clubs: 'CBA', teamLevel: 8, seed: 1, bye: true },
+        { id: 2, names: 'Vikram Das', clubs: 'CBA', teamLevel: 7, seed: 2, bye: false },
+        { id: 3, names: 'Wei Chen', clubs: 'COLUMBIA', teamLevel: 6, seed: 3, bye: false },
+      ],
+    }));
+    await fixture.whenStable();
+    const rows = el.querySelectorAll<HTMLLIElement>('.seed-list li');
+    expect(rows[2].getAttribute('draggable')).toBe('true');
+    rows[2].dispatchEvent(new Event('dragstart'));
+    rows[0].dispatchEvent(new Event('dragover', { cancelable: true }));
+    fixture.detectChanges();
+    expect(rows[0].classList).toContain('drop-above');
+    rows[0].dispatchEvent(new Event('drop', { cancelable: true }));
+    const save = http.expectOne({ method: 'PUT', url: '/api/events/10/seeding' });
+    expect(save.request.body).toEqual({ order: [3, 1, 2], byes: [1] });
+    // Dropping a row on itself changes nothing.
+    rows[1].dispatchEvent(new Event('dragstart'));
+    rows[1].dispatchEvent(new Event('drop', { cancelable: true }));
+    http.expectNone({ method: 'PUT', url: '/api/events/10/seeding' });
+  });
+
+  it('downloads the seeding of every event with entries as one CSV file', async () => {
+    const created: Blob[] = [];
+    URL.createObjectURL = vi.fn((b: Blob) => (created.push(b), 'blob:seeding'));
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+    const { fixture, http, el } = await setup(DrawsPage, { id: '1' });
+    const summary = (eventId: number, name: string, entries: number) => ({
+      eventId, code: name, name, ageGroup: 'Open', discipline: 'Singles', entries, plannedFormat: 'Flights',
+      locked: false, played: 0, total: 0,
+    });
+    http.expectOne('/api/tournaments/1/draws').flush([summary(10, "Open Men's Singles", 2), summary(11, 'Empty', 0)]);
+    await fixture.whenStable();
+    button(el, 'Download seeding (CSV)').click();
+    http.expectOne('/api/events/10/draw').flush(draw());
+    http.expectNone('/api/events/11/draw');
+    await fixture.whenStable();
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(created.length).toBe(1);
+    const text = await created[0].text();
+    expect(text).toContain("Open Men's Singles,Flights,No,1,,Rahul Kim,CBA,8");
+    click.mockRestore();
+  });
+
   it('cannot lock while the bye count is wrong', async () => {
     const { fixture, http, el } = await setup(DrawsPage, { id: '1', eventId: '10' });
     http.expectOne('/api/tournaments/1/draws').flush([]);

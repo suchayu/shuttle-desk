@@ -156,14 +156,18 @@ object DrawService:
         .filter(v => !v.waitList && !v.row.hidden && !v.row.withdrawn)
         .map(_.row)
 
+    /** The seeding order: the saved order (Seeding & byes) when there is one, else automatic by level.
+      * Entries without a saved seed (new since the order was saved, e.g. after a re-import) go at the bottom
+      * in level order, so a saved order is never thrown away.
+      */
     private def seeded(active: List[EntryRow]): List[EntryRow] =
-      val seeds = active.flatMap(_.seed)
-      if active.nonEmpty && seeds.size == active.size && seeds.distinct.size == seeds.size then
-        active.sortBy(_.seed)
-      else
-        val order =
-          Seeding.byLevel(active.map(e => Seeding.Seedable(e.id, e.teamLevel, e.regOrder, clubsOf(e))))
-        order.map(s => active.find(_.id == s.id).get)
+      def byLevel(es: List[EntryRow]) =
+        Seeding
+          .byLevel(es.map(e => Seeding.Seedable(e.id, e.teamLevel, e.regOrder, clubsOf(e))))
+          .map(s => es.find(_.id == s.id).get)
+      val (saved, fresh) = active.partition(_.seed.isDefined)
+      if saved.isEmpty then byLevel(active)
+      else saved.sortBy(e => (e.seed, e.regOrder)) ++ byLevel(fresh)
 
     private def view(eventId: Long): CIO[Option[EventDrawView]] =
       MatchRepo.event(eventId).flatMap {
