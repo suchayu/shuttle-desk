@@ -156,7 +156,8 @@ Key design points:
   draw the sheet is interactive: click a match (or a round-robin grid cell) to edit it, a correction marks
   the matches it would change in orange, and "Pick on bracket" chooses a swap player by clicking.
 - Scoring desk: the admin picks the court when calling (default first free), can **move** a match on
-  court to another court (card reprinted), and mark courts **Not in action** (`courts_off`). **Rest time**
+  court to another court (card reprinted), **recall** an unplayed match from its court back to the queue
+  (court freed, logged), and mark courts **Not in action** (`courts_off`). **Rest time**
   between a player's matches: 10 min adults, 20 min U13/U17 (`tournaments.rest_*_minutes`, pure rules in
   `draw/Rest.scala`); a resting player's match is blocked from being called until rested or the admin
   presses "Ready now" (or "+10 min" for later; `rest_overrides`).

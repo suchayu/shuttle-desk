@@ -616,8 +616,22 @@ object DrawService:
         MatchRepo.setDeskSettings(tid, adult, junior, announce).transact(xa) *>
           desk(tid).map(_.toRight("Tournament not found"))
 
+    /** Recall: takes an unplayed match off its court; the court is free and the match is back in the queue.
+      */
     def uncall(matchId: Long): IO[Either[String, MatchView]] =
-      withMatch(matchId)((m, _) => MatchRepo.call(m.id, None) *> matchView(m.id)).transact(xa)
+      withMatch(matchId) { (m, ev) =>
+        m.court match
+          case _ if m.finished => fail("This match has been played, so it can't be recalled.")
+          case None            => fail("This match is not on a court.")
+          case Some(court) =>
+            MatchRepo.call(m.id, None) *>
+              MatchRepo.log(
+                ev.tournamentId,
+                s"${ev.name} ${m.code}: recalled from court $court to the queue",
+                "Recalled"
+              ) *>
+              matchView(m.id)
+      }.transact(xa)
 
     private def saveResult(
         m: MatchRow,

@@ -432,6 +432,36 @@ class DrawServiceSuite extends PostgresSuite:
         assert(!back.courts.find(_.court == 2).exists(_.off))
     }
 
+  test("recall: a match on court goes back to the queue and frees its court; played or uncalled ones can't"):
+    withXa { xa =>
+      val draws = DrawService(xa)
+      for
+        (tid, ev) <- setup(xa)
+        _ <- draws.lock(ev("MS"))
+        desk <- draws.desk(tid).map(_.get)
+        first = desk.queue.head.matchView
+        second = desk.queue(1).matchView
+        third = desk.queue(2).matchView
+        _ <- draws.call(first.id, 2)
+        recalled <- draws.uncall(first.id)
+        after <- draws.desk(tid).map(_.get)
+        notCalled <- draws.uncall(second.id)
+        _ <- draws.call(third.id, 3)
+        _ <- win(draws, third)
+        played <- draws.uncall(third.id)
+        again <- draws.call(first.id, 1)
+        log <- draws.changes(tid).map(_.get)
+      yield
+        assertEquals(recalled.map(_.status), Right("Ready"))
+        assertEquals(recalled.map(_.court), Right(None))
+        assertEquals(after.courts.find(_.court == 2).flatMap(_.current), None, "court 2 is free")
+        assert(after.queue.exists(_.matchView.id == first.id), "back in the queue")
+        assert(notCalled.left.exists(_.contains("not on a court")), notCalled.toString)
+        assert(played.left.exists(_.contains("played")), played.toString)
+        assertEquals(again.map(_.court), Right(Some(1)), "can be called again")
+        assert(log.exists(c => c.why == "Recalled" && c.what.contains("recalled from court 2")), log.toString)
+    }
+
   test("rest time: a player who just played can't be called until rested or marked ready now"):
     withXa { xa =>
       val draws = DrawService(xa)

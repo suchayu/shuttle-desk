@@ -64,6 +64,7 @@
         </button>
         <button type="button" class="big" (click)="walkoverOpen.set(!walkoverOpen())">Walkover / retired…</button>
         <button type="button" class="big" (click)="print([m.id])">Reprint match card</button>
+        <button type="button" class="big" (click)="recall()" [disabled]="busy()">Recall to queue</button>
       </div>
       <div class="row move">
         <label for="mv" class="inline">Move to court</label>

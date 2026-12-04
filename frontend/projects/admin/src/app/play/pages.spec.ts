@@ -221,6 +221,26 @@ describe('DeskPage', () => {
     expect(el.querySelector('.court-btn.off')?.textContent).toContain('NOT IN ACTION');
     expect(el.querySelector<HTMLSelectElement>('select.court-pick')!.value).toBe('3'); // court 2 can't be picked
   });
+
+  it('recalls a match on court to the queue after asking; cancelling sends nothing; free courts have no button', async () => {
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const { fixture, http, el } = await setup(DeskPage, { id: '1' });
+    http.expectOne('/api/tournaments/1/desk').flush(desk);
+    await fixture.whenStable();
+    button(el, 'Recall to queue').click();
+    expect(ask.mock.calls[0][0]).toContain('from court 1');
+    http.expectNone({ method: 'POST', url: '/api/matches/1/uncall' });
+
+    ask.mockReturnValue(true);
+    button(el, 'Recall to queue').click();
+    http.expectOne({ method: 'POST', url: '/api/matches/1/uncall' }).flush(match({ status: 'Ready', court: null }));
+    const freed = { ...desk, courts: desk.courts.map((c) => (c.court === 1 ? { ...c, current: null } : c)) };
+    http.expectOne('/api/tournaments/1/desk').flush(freed);
+    await fixture.whenStable();
+    expect(el.querySelector('h1')?.textContent).toContain('Court 1');
+    expect(Array.from(el.querySelectorAll('button')).some((b) => b.textContent?.includes('Recall to queue'))).toBe(false);
+    ask.mockRestore();
+  });
 });
 
 describe('MatchCardsPage', () => {

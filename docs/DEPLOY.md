@@ -81,6 +81,8 @@ itself and sends everything when the connection is back.
 
 **Courts and rest time (Scoring desk).** Pick the court in the queue before pressing **Call** (it suggests
 the first free court); **Move to court** moves a match that is already on court and reprints its card.
+**Recall to queue** takes a match that was called by mistake (or whose players aren't there) off its court:
+the court is free again and the match goes back to the queue; throw away its printed card.
 Select a free court to mark it **Not in action** (broken net, etc.). A player who has just played rests
 before their next match — 10 minutes for adults, 20 for U13/U17 (change both under **Rest time & court
 screen**). A resting player's match can't be called until they are ready: press **Ready now** if they

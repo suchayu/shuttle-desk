@@ -202,6 +202,26 @@ export class DeskPage {
     });
   }
 
+  /** Takes the match off its court: the court is free and the match goes back to the queue (asks first). */
+  protected recall(): void {
+    const m = this.current();
+    if (!m) return;
+    const ok = confirm(
+      `Recall ${m.eventName} ${m.label} from court ${m.court}?\n\n` +
+        'The court becomes free and the match goes back to the queue. Throw away its printed card; ' +
+        'a new one prints when it is called again.',
+    );
+    if (!ok) return;
+    this.busy.set(true);
+    this.api.uncall(m.id).subscribe({
+      next: () => {
+        this.busy.set(false);
+        this.load();
+      },
+      error: (e: unknown) => this.fail(e),
+    });
+  }
+
   /** "Not in action" on/off for the selected court. */
   protected toggleOff(court: number, off: boolean): void {
     this.api.setCourtOff(this.tid(), court, off).subscribe({
