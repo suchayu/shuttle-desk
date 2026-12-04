@@ -14,9 +14,32 @@ Write a short plan in the chat: what files change, what new files appear,
 and how it will be tested. Wait for the user to approve it. This catches
 misunderstandings before they turn into large diffs.
 
-## 2. Branch
-Create a branch named `feat/<short-name>` or `fix/<short-name>`.
-Keeping work off `main` makes it easy to throw away a bad attempt.
+## 2. Branch (every change, no exceptions except live-data)
+Create a branch from an up-to-date `main` named `feat/<short-name>`,
+`fix/<short-name>`, `docs/<short-name>` or `chore/<short-name>`, before
+the first edit. This applies to every change: code, docs, CLAUDE.md, skills,
+scripts, workflows, even a one-line fix.
+
+- **Never commit directly to `main`.** `main` is what runs on tournament day
+  and what the public website is built from: a push to `main` rebuilds the
+  website on GitHub Pages.
+- **Merge into `main` only when the user explicitly says so** for that branch
+  (approval for one branch does not cover the next). Before merging, the full
+  test suite and linter must pass on the branch. Then merge, push `main`, and
+  delete the branch.
+- Pushing the branch itself to GitHub is fine (it starts no website build);
+  ask before the first push of a branch.
+- During a **code freeze** (e.g. the days around a tournament) the work still
+  goes on a branch but is not merged until the user lifts the freeze.
+
+**The only exception is the `live-data` branch** (published results):
+- The laptop's backend commits and force-pushes results there by itself
+  (`PublishService`); that is not a code change and needs no branch.
+- Keeping the copy of `.github/workflows/pages.yml` on `live-data` in step
+  with `main` (docs/DEPLOY.md) is done on `live-data` directly, after the
+  workflow change itself has been merged to `main` through a branch.
+- Never commit code, docs or anything other than `data/` and that workflow
+  copy to `live-data`.
 
 ## 3. Build in small steps
 Make one logical change at a time. After each one, run the relevant tests.
@@ -34,3 +57,6 @@ propose a commit message in this format:
     feat(scope): what changed in the imperative mood
 
 Example: `feat(auth): add password reset via email`
+
+Commit on the branch, then ask the user whether to merge it into `main`
+(see step 2). Do not merge on your own.

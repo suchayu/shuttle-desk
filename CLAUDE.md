@@ -244,3 +244,9 @@ Frontend (run from `frontend/`):
 For any new feature, fix, or change, follow the `feature-workflow` skill
 (`.claude/skills/feature-workflow/SKILL.md`): plan first and wait for approval,
 work on a `feat/` or `fix/` branch, test, then propose a commit message.
+
+**Every change goes through a branch** (`feat/`, `fix/`, `docs/`, `chore/`), including docs and
+one-line fixes. Never commit directly to `main` (it is what runs on tournament day, and a push to it
+rebuilds the public website); merge a branch into `main` only when the user explicitly says so. The one
+exception is the `live-data` branch: the backend pushes published results there itself, and the copy of
+the website workflow on it is kept in step with `main` (docs/DEPLOY.md).
