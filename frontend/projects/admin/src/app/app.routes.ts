@@ -7,12 +7,14 @@ import { DeskPage } from './desk/desk-page';
 import { EditDrawPage } from './edit/edit-draw-page';
 import { PublishPage } from './publish/publish-page';
 import { MatchCardsPage } from './print/match-cards-page';
+import { DrawSheetsPrintPage } from './print/draw-sheets-print-page';
 import { CheckInPage } from './print/checkin-page';
 import { EventsPage } from './events/events-page';
 import { AnnouncePage } from './announce/announce-page';
 
 export const routes: Routes = [
   { path: '', component: TournamentsPage, title: 'Tournaments · Tournament desk' },
+  { path: 'print/draw/:tid/:eventId', component: DrawSheetsPrintPage, title: 'Draw sheets' },
   { path: 'print/:tid', component: MatchCardsPage, title: 'Match cards' },
   { path: 'checkin/:tid', component: CheckInPage, title: 'Check-in list' },
   {

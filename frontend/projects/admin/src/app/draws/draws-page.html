@@ -159,10 +159,16 @@
             </button>
             <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">List</button>
           </div>
+          @if (view() === 'sheet' && d.plannedFormat !== 'RoundRobin') {
+            <label class="seeds-opt" [class.on]="printSeeds()">
+              <input type="checkbox" [ngModel]="printSeeds()" (ngModelChange)="printSeeds.set($event)" />
+              Print seeds (admin copy, not for the boards)
+            </label>
+          }
         </div>
         @if (view() === 'sheet') {
           <lib-draw-sheets [matches]="d.matches" [roundRobin]="d.plannedFormat === 'RoundRobin'"
-            [standings]="sheetStandings()" [seedOf]="seedOf()" />
+            [standings]="sheetStandings()" [seedOf]="seedOf()" [printable]="true" (print)="printSheets($event)" />
         } @else {
         @if (d.standings.length > 0) {
           <section class="card" aria-label="Standings">

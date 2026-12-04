@@ -12,6 +12,7 @@ import {
   scoreText,
 } from 'shared';
 import { PlayApi } from '../api/play-api';
+import { openDrawPrint } from '../print/open-draw-print';
 import { errorMessage } from '../api/error-message';
 
 @Component({
@@ -41,6 +42,8 @@ export class DrawsPage {
     (this.draw()?.standings ?? []).map((s) => ({ rank: s.rank, names: s.entry.names })),
   );
   protected readonly busy = signal(false);
+  /** Print the sheets with seeds (admin copy). Off by default: printed sheets go on the boards. */
+  protected readonly printSeeds = signal(false);
   protected readonly score = scoreText;
   protected readonly fmt = signal({ games: 3, points: 21, extension: true });
 
@@ -204,6 +207,12 @@ export class DrawsPage {
     } catch {
       return 'sheet';
     }
+  }
+
+  /** Opens the A4 landscape print page: one flight, or (null) every flight / the round-robin grid. */
+  protected printSheets(flight: string | null): void {
+    const d = this.draw();
+    if (d) openDrawPrint(this.id(), d.eventId, flight, this.printSeeds());
   }
 
   protected setView(v: 'sheet' | 'list'): void {

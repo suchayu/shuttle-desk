@@ -3,6 +3,8 @@ import { SheetColumn } from './sheets';
 
 const GAP = 26;
 const TOP = 18;
+/** Print: the page area a fitted sheet fills (A4 landscape less the title line), in CSS px; only its shape matters. */
+const FIT_BOX = { w: 1047, h: 670 };
 
 interface Line { x1: number; x2: number; y: number; champ: boolean }
 interface Label {
@@ -17,6 +19,8 @@ interface Label {
   code?: string;
   side?: 'A' | 'B';
   pickable: boolean;
+  /** Print: the club on its own small line under the name (long doubles names), so columns stay narrow. */
+  clubBelow: boolean;
 }
 interface Note { x: number; y: number; text: string; live: boolean; end: boolean }
 interface Pair {
@@ -52,8 +56,10 @@ const TAGS: Record<string, [string, string]> = {
 @Component({
   selector: 'lib-bracket-sheet',
   template: `
-    <div class="scroll">
-      <svg class="sheet" [attr.width]="layout().w" [attr.height]="layout().h" [attr.viewBox]="'0 0 ' + layout().w + ' ' + layout().h"
+    <div class="scroll" [class.fit]="fit()">
+      <svg class="sheet" [attr.width]="fit() ? null : layout().w" [attr.height]="fit() ? null : layout().h"
+        [attr.viewBox]="'0 0 ' + layout().w + ' ' + layout().h" preserveAspectRatio="xMinYMin meet"
+        [style.max-width.px]="fit() ? layout().w * maxGrow : null" [style.max-height.px]="fit() ? layout().h * maxGrow : null"
         role="img" [attr.aria-label]="label()">
         @for (h of layout().heads; track $index) {
           <text class="head" [attr.x]="h.x" y="11">{{ h.text }}</text>
@@ -76,10 +82,13 @@ const TAGS: Record<string, [string, string]> = {
             (click)="onName($event, t)">
             @if (t.seed) {
               <tspan class="seed">{{ t.seed }}&#160;</tspan>
-            }{{ t.name }}@if (t.club) {
+            }{{ t.name }}@if (t.club && !t.clubBelow) {
               <tspan class="club">&#160;{{ t.club }}</tspan>
             }
           </text>
+          @if (t.club && t.clubBelow) {
+            <text class="club" [attr.x]="t.x" [attr.y]="t.y + 13">{{ t.club }}</text>
+          }
         }
         @for (n of layout().notes; track $index) {
           <text class="note" [class.live]="n.live" [attr.x]="n.x" [attr.y]="n.y" [attr.text-anchor]="n.end ? 'end' : null">{{ n.text }}</text>
@@ -117,6 +126,11 @@ const TAGS: Record<string, [string, string]> = {
     .tag.court, .tag.changes { fill: #9a3412; }
     .caption { font-size: 10.5px; fill: var(--muted, #5a6660); pointer-events: none; }
     text { user-select: none; }
+    /* Print: the whole sheet scales to fill its box (one page), with darker lines and text for paper. */
+    .scroll.fit { overflow: visible; width: 100%; height: 100%; }
+    .scroll.fit .sheet { width: 100%; height: 100%; }
+    .scroll.fit .slot, .scroll.fit .join { stroke: #444; }
+    .scroll.fit .name, .scroll.fit .name.quiet { fill: #000; }
   `,
 })
 export class BracketSheet {
@@ -131,6 +145,10 @@ export class BracketSheet {
   readonly highlight = input<string[]>([]);
   /** Admin pick mode: player names can be clicked to choose them. */
   readonly picking = input(false);
+  /** Print: no fixed size; the sheet scales to fill its container (one A4 page). Rows are a little tighter. */
+  readonly fit = input(false);
+  /** In fit mode a small bracket (e.g. 4 players) grows at most this much, so its text stays a normal size. */
+  protected readonly maxGrow = 2;
 
   readonly matchClick = output<string>();
   readonly playerClick = output<{ code: string; side: 'A' | 'B' }>();
@@ -144,13 +162,31 @@ export class BracketSheet {
   protected readonly layout = computed(() => {
     const cols = this.columns();
     const interactive = this.interactive();
-    const rowH = interactive ? 46 : 38;
+    const fit = this.fit() && !interactive;
     const picking = interactive && this.picking();
     const marked = new Set(this.highlight());
-    // Column width from the longest name, so doubles pairs fit on their line.
-    const longest = Math.max(10, ...cols.flatMap((c) => c.slots.map((s) => s.name.length + s.club.length + 1)));
-    const colW = Math.min(320, Math.max(interactive ? 205 : 190, Math.round(longest * 7) + GAP + 14));
     const n0 = cols[0]?.slots.length ?? 0;
+    const slots = cols.flatMap((c) => c.slots);
+    // Column width from the longest name, so doubles pairs fit on their line.
+    const inlineLen = Math.max(10, ...slots.map((s) => s.name.length + s.club.length + 1));
+    let colW = Math.min(320, Math.max(interactive ? 205 : 190, Math.round(inlineLen * 7) + GAP + 14));
+    let rowH = interactive ? 46 : fit ? 32 : 38;
+    let clubBelow = false;
+    if (fit) {
+      // Print: try the club after the name (one line) and under it (two lines, narrower columns); keep the
+      // layout that prints larger on the page, then spread the rows to use the page height.
+      const inline = { colW: Math.max(170, Math.round(inlineLen * 7) + GAP + 14), rowH: 32, below: false };
+      const belowLen = Math.max(10, ...slots.map((s) => Math.max(s.name.length, s.club.length * 0.85)));
+      const below = { colW: Math.max(170, Math.round(belowLen * 7) + GAP + 14), rowH: 46, below: true };
+      const scale = (o: { colW: number; rowH: number }) =>
+        Math.min(FIT_BOX.w / (cols.length * o.colW + 20), FIT_BOX.h / (n0 * o.rowH + TOP + 10));
+      const best = slots.some((s) => s.club) && scale(below) > scale(inline) ? below : inline;
+      colW = best.colW;
+      clubBelow = best.below;
+      const w = cols.length * colW + 20;
+      const fillRow = ((w * FIT_BOX.h) / FIT_BOX.w - TOP - 10) / Math.max(1, n0);
+      rowH = Math.max(best.rowH, fillRow);
+    }
     const ys: number[][] = [Array.from({ length: n0 }, (_, i) => TOP + (i + 0.5) * rowH)];
     for (let c = 1; c < cols.length; c++) {
       const prev = ys[c - 1];
@@ -174,7 +210,7 @@ export class BracketSheet {
         if (s.name) {
           labels.push({
             x: x + 2,
-            y: y - 6,
+            y: clubBelow && s.club ? y - 19 : y - 6,
             name: s.name,
             club: s.club,
             seed: s.seed,
@@ -183,6 +219,7 @@ export class BracketSheet {
             code: info?.code,
             side: i % 2 === 0 ? 'A' : 'B',
             pickable: picking && !!info && s.kind === 'player' && info.status !== 'Done' && info.code !== this.selected(),
+            clubBelow,
           });
         }
         // In the interactive sheet the match caption carries the score, so the note under names is left out.

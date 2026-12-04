@@ -9,7 +9,7 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
   selector: 'lib-round-robin-grid',
   template: `
     <div class="scroll">
-      <table class="rr-table">
+      <table class="rr-table" [class.print]="forPrint()">
         <thead>
           <tr>
             <th>#</th>
@@ -39,7 +39,7 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
                   <td>{{ cell(r, j, p) }}</td>
                 }
               }
-              <td class="tot">{{ r.total }}</td>
+              <td class="tot">{{ forPrint() && !hasResult(r) ? '' : r.total }}</td>
               <td>{{ r.withdrawn ? '—' : played() ? r.place : '' }}</td>
             </tr>
           }
@@ -59,6 +59,9 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
     .left { text-align: left; }
     .club { color: var(--muted, #5a6660); font-size: 12px; }
     .self { background: repeating-linear-gradient(45deg, var(--border, #dde3e0) 0 2px, transparent 2px 7px); }
+    /* Printed even when the print dialog's "Background graphics" is off. */
+    .print .club { display: block; }
+    .print .self { background: repeating-linear-gradient(45deg, #9aa5a0 0 1.5px, transparent 1.5px 7px); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     .tot { font-weight: 700; }
     .lead td { background: var(--primary-tint, #e3f1eb); }
     .out td { color: var(--muted, #5a6660); }
@@ -81,6 +84,8 @@ export class RoundRobinGrid {
 
   /** Admin Edit draw: withdrawn players by name (elsewhere they are worked out from the standings). */
   readonly withdrawn = input<string[]>([]);
+  /** Printed sheet: unplayed cells and a total with no results yet are blank boxes to write in (no "–" or 0). */
+  readonly forPrint = input(false);
 
   protected readonly rows = computed(() => roundRobinGrid(this.matches(), this.standings(), this.withdrawn()));
   protected readonly played = computed(() => this.matches().some((m) => m.status === 'Done'));
@@ -90,7 +95,12 @@ export class RoundRobinGrid {
   /** Points, '–' not played yet, or '×' when the match does not count (a player withdrew). */
   protected cell(r: GridRow, j: number, p: number | null): string {
     if (r.withdrawn || this.rows()[j]?.withdrawn) return '×';
-    return p === null ? '–' : String(p);
+    if (p === null) return this.forPrint() ? '' : '–';
+    return String(p);
+  }
+
+  protected hasResult(r: GridRow): boolean {
+    return r.points.some((p) => p !== null && !Number.isNaN(p));
   }
 
   protected isSelf(p: number | null): boolean {

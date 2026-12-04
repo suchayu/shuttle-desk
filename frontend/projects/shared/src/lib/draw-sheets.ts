@@ -13,7 +13,11 @@ export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8
   template: `
     @if (roundRobin()) {
       <section class="box">
-        <div class="box-head"><h2>Round robin</h2><span class="sub">Everyone plays everyone</span></div>
+        <div class="box-head"><h2>Round robin</h2><span class="sub">Everyone plays everyone</span>
+          @if (printable()) {
+            <button type="button" class="print-btn" (click)="print.emit(null)">🖨 Print grid</button>
+          }
+        </div>
         <div class="pad"><lib-round-robin-grid [matches]="matches()" [standings]="standings()" [interactive]="interactive()"
           [selected]="selected()" [withdrawn]="withdrawn()" (cellClick)="matchClick.emit($event)" /></div>
       </section>
@@ -27,12 +31,18 @@ export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8
             <span class="dot">{{ s.flight }}</span>{{ s.title }}
           </button>
         }
+        @if (printable()) {
+          <button type="button" class="print-btn all" (click)="print.emit(null)">🖨 Print all flights</button>
+        }
       </div>
       @if (current(); as s) {
         <section class="box">
           <div class="box-head">
             <h2 [style.color]="colors[s.flight]">{{ s.title }}</h2>
             <span class="sub">{{ s.sub }}</span>
+            @if (printable()) {
+              <button type="button" class="print-btn" (click)="print.emit(s.flight)">🖨 Print {{ s.title }}</button>
+            }
           </div>
           <lib-bracket-sheet [columns]="s.columns" [color]="colors[s.flight]" [label]="s.title + ' bracket'"
             [interactive]="interactive()" [selected]="selected()" [highlight]="highlight()" [picking]="picking()"
@@ -85,6 +95,10 @@ export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8
     .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
     .sw.sel { background: #dbeafe; box-shadow: inset 0 0 0 1.5px #1d4ed8; }
     .sw.imp { background: #ffedd5; box-shadow: inset 0 0 0 1.5px #9a3412; }
+    .print-btn { font: 600 13px Inter, system-ui, sans-serif; min-height: 34px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--border, #dde3e0); background: var(--surface, #fff); color: var(--ink, #15201b); margin-left: auto; }
+    .print-btn.all { min-height: 40px; border-radius: 999px; }
+    .print-btn:hover { border-color: var(--ink, #15201b); }
   `,
 })
 export class DrawSheets {
@@ -102,6 +116,10 @@ export class DrawSheets {
   readonly playerClick = output<{ code: string; side: 'A' | 'B' }>();
   /** Admin only: seed by names, shown in Flight A's first column. Never set on the public site. */
   readonly seedOf = input<((names: string) => number | undefined) | undefined>(undefined);
+  /** Admin Edit draw: show print buttons (one per flight, all flights, or the round-robin grid). */
+  readonly printable = input(false);
+  /** A flight to print ('A'–'D'), or null for all flights / the whole grid. */
+  readonly print = output<string | null>();
 
   protected readonly colors = FLIGHT_COLORS;
   protected readonly flight = signal<string>('A');

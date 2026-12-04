@@ -23,6 +23,12 @@
       </button>
       <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">List</button>
     </div>
+    @if (view() === 'sheet' && !isRoundRobin()) {
+      <label class="seeds-opt" [class.on]="printSeeds()">
+        <input type="checkbox" [ngModel]="printSeeds()" (ngModelChange)="printSeeds.set($event)" />
+        Print seeds (admin copy, not for the boards)
+      </label>
+    }
   </div>
 
   <div class="layout top" [class.sheet-mode]="view() === 'sheet'">
@@ -30,7 +36,7 @@
       <section class="sheet-col" aria-label="Draw">
         <lib-draw-sheets [matches]="sheetMatches()" [roundRobin]="isRoundRobin()" [interactive]="true"
           [selected]="selected()?.code ?? null" [highlight]="impactCodes()" [picking]="picking()" [withdrawn]="withdrawnPlayers()"
-          (matchClick)="pickCode($event)" (playerClick)="pickPlayer($event)" />
+          (matchClick)="pickCode($event)" (playerClick)="pickPlayer($event)" [printable]="true" (print)="printSheets($event)" />
       </section>
     } @else {
     <section class="list" aria-labelledby="ml">

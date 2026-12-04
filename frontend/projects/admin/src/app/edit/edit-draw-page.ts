@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ChangeView, DrawSheets, DrawSummary, EventEntries, MatchView, SideName, scoreText } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { TournamentApi } from '../api/tournament-api';
+import { openDrawPrint } from '../print/open-draw-print';
 import { errorMessage } from '../api/error-message';
 import { ScoreForm } from '../play/score-form';
 import { checkScores, rowsFrom } from '../play/score';
@@ -56,6 +57,8 @@ export class EditDrawPage {
   protected readonly error = signal<string | null>(null);
   protected readonly done = signal<string | null>(null);
   protected readonly busy = signal(false);
+  /** Printed sheets go on the boards, so seeds are left off unless the admin asks (and is warned). */
+  protected readonly printSeeds = signal(false);
   protected readonly score = scoreText;
   protected readonly tags = TAGS;
   /** Bracket sheets (default, like the Excel brackets) or the match list. Remembered on this laptop. */
@@ -469,6 +472,12 @@ export class EditDrawPage {
   private fail(e: unknown): void {
     this.busy.set(false);
     this.error.set(errorMessage(e));
+  }
+
+  /** Opens the A4 landscape print page: one flight, or (null) every flight / the round-robin grid. */
+  protected printSheets(flight: string | null): void {
+    const eventId = this.eventId();
+    if (eventId !== null) openDrawPrint(this.tid(), eventId, flight, this.printSeeds());
   }
 
   protected setView(v: 'sheet' | 'list'): void {

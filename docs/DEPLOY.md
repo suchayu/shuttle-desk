@@ -63,6 +63,7 @@ In the admin app:
 | **Before the start date:** pick the events (remove, add back, add custom ones), set each event's day and entry limit | Events |
 | Upload the registration CSV, decide every "must fix" problem (ages are checked on each event's day) | Import & fix |
 | Print each day's check-in list (players by last name, with their events that day) | Events → Print check-in list |
+| Print the draw sheets for the boards (A4 landscape, one page per flight or the grid; no seeds unless "Print seeds" is ticked). In the print dialog set Margins to Default and untick Headers and footers once | Seeding & byes or Edit draw → 🖨 Print |
 | Check the lists | Entries |
 | Re-seed or reorder, set byes, set round-robin scoring, then **Lock draw** | Seeding & draws |
 | Call matches to courts (prints the 3 × 5 match card), type in returned cards | Scoring desk |

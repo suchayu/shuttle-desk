@@ -69,6 +69,33 @@ describe('DrawsPage', () => {
     localStorage.removeItem('adminDrawView');
   });
 
+  it('prints the bracket sheets: one flight or all, seeds only after a warning', async () => {
+    localStorage.removeItem('adminDrawView');
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const { fixture, http, el } = await setup(DrawsPage, { id: '1', eventId: '10' });
+    http.expectOne('/api/tournaments/1/draws').flush([]);
+    const a2 = match({ id: 3, code: 'A2-1', stage: 'A', round: 2, a: null, b: null, status: 'Waiting' });
+    http.expectOne('/api/events/10/draw').flush(draw({ locked: true, matches: [match(), a2] }));
+    await fixture.whenStable();
+    button(el, 'Print Flight A').click();
+    expect(open).toHaveBeenCalledWith('/print/draw/1/10?flight=A', '_blank');
+    button(el, 'Print all flights').click();
+    expect(open).toHaveBeenLastCalledWith('/print/draw/1/10', '_blank');
+    // With seeds: the admin is warned first; cancelling opens nothing.
+    const seeds = el.querySelector<HTMLInputElement>('.seeds-opt input')!;
+    seeds.click();
+    await fixture.whenStable();
+    button(el, 'Print all flights').click();
+    expect(ask).toHaveBeenCalled();
+    expect(open).toHaveBeenCalledTimes(2);
+    ask.mockReturnValue(true);
+    button(el, 'Print all flights').click();
+    expect(open).toHaveBeenLastCalledWith('/print/draw/1/10?seeds=1', '_blank');
+    open.mockRestore();
+    ask.mockRestore();
+  });
+
   it('cannot lock while the bye count is wrong', async () => {
     const { fixture, http, el } = await setup(DrawsPage, { id: '1', eventId: '10' });
     http.expectOne('/api/tournaments/1/draws').flush([]);

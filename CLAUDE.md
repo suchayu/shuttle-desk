@@ -175,6 +175,10 @@ Key design points:
   only while the match is on court, by place in the call); never in published snapshots.
 - Printable check-in list per day (`/checkin/<tid>` in the admin app): players alphabetical by last
   name with their events that day.
+- Printable draw sheets for the boards (`/print/draw/<tid>/<eventId>`, opened from Seeding & byes and Edit draw):
+  A4 landscape, one page per flight (`?flight=A` for one) or the round-robin grid on one page, title line only.
+  Undecided places print blank; round-robin cells and totals with no result print blank. Seeds only with
+  "Print seeds" (`?seeds=1`, warned first, page marked "ADMIN COPY").
 - Flight matches are all created at lock time with sources ("W:R1-3", "L:A2-1");
   `Progression.resolve` fills in players from results. A played match whose players change is
   reset and marked "needs replay".

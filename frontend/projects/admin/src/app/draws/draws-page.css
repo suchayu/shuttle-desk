@@ -235,3 +235,25 @@ button.on {
   background: var(--ink);
   color: #fff;
 }
+/* "Print seeds": off by default; shown in warning colours when ticked. */
+.seeds-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted, #5a6660);
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.seeds-opt input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+}
+.seeds-opt.on {
+  color: #9a3412;
+  background: #ffedd5;
+  font-weight: 600;
+}
