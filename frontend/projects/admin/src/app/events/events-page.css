@@ -1,0 +1,135 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.head h1 {
+  margin-bottom: 4px;
+}
+.head p {
+  margin: 0;
+}
+.checkin-link {
+  font-weight: 600;
+}
+.ok-box,
+.warn-box {
+  margin: 0;
+}
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+}
+.day {
+  display: flex;
+  gap: 8px;
+}
+.days .hint {
+  flex-basis: 100%;
+}
+.events {
+  width: 100%;
+  border-collapse: collapse;
+}
+.events th,
+.events td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #f1f4f2;
+  vertical-align: middle;
+}
+.events thead th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.events tr.group th {
+  font-family: var(--display);
+  font-size: 15px;
+  padding-top: 16px;
+  color: var(--ink-2);
+}
+.limit {
+  width: 80px;
+}
+.name-input {
+  width: 100%;
+  min-width: 180px;
+}
+.ages {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ages label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ages input {
+  width: 64px;
+}
+.available {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.available li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f4f2;
+}
+.custom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.custom button {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@media (max-width: 700px) {
+  .events thead {
+    display: none;
+  }
+  .events td {
+    display: block;
+    border: none;
+    padding: 4px 8px;
+  }
+  .events tr {
+    display: block;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 0;
+  }
+}
+.link-btn {
+  margin-left: 8px;
+}
+.dates-card h2 {
+  margin: 0;
+}
+.dates-card {
+  max-width: 560px;
+}

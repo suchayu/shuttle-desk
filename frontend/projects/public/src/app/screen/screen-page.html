@@ -1,0 +1,63 @@
+<div class="screen">
+  <header class="bar">
+    <span class="title">{{ store.data()?.tournament?.name ?? 'Courts' }}</span>
+    @if (speech()?.speak && !soundOn()) {
+      <button type="button" class="sound" (click)="enableSound()">🔊 Turn on sound</button>
+    }
+    <span class="clock">{{ now() | date: 'h:mm' }}<span class="ampm">{{ now() | date: 'a' }}</span></span>
+  </header>
+
+  @if (store.data()) {
+    <section class="grid" [style.--cols]="columns()" aria-label="Courts">
+      @for (c of courts(); track c.court) {
+        <article class="court" [class.free]="!c.match && !c.off" [class.off]="c.off" [class.new]="showing()?.court === c.court">
+          <span class="num"><span class="lbl">Court</span>{{ c.court }}</span>
+          @if (c.match; as m) {
+            @if (hidden(m.id)) {
+            <span class="players" appFitText><span class="p">Players called</span></span>
+            } @else {
+            <span class="players" appFitText>
+              <span class="p">{{ m.a?.names }}</span>
+              <span class="vs">vs</span>
+              <span class="p">{{ m.b?.names }}</span>
+            </span>
+            }
+            <span class="ev" appFitText>{{ m.eventName }} · {{ round(m) }}</span>
+          } @else if (c.off) {
+            <span class="state">Not in use</span>
+          } @else {
+            <span class="state">Free</span>
+          }
+        </article>
+      }
+    </section>
+
+    <section class="next" aria-label="Up next" appFitText>
+      <span class="next-h">Up next</span>
+      @for (m of upNext(); track m.id) {
+        <span class="next-item"><b>{{ m.a?.names }}</b> vs <b>{{ m.b?.names }}</b> <span class="ev-s">{{ m.eventName }}</span></span>
+      } @empty {
+        <span class="next-item muted">No matches waiting</span>
+      }
+    </section>
+  } @else {
+    <p class="loading">Waiting for the tournament data…</p>
+  }
+
+  @if (showing(); as a) {
+    <div class="announce" role="alert" aria-live="assertive">
+      <span class="a-court">Now on <b>Court {{ a.court }}</b></span>
+      @if (hidden(a.match.id)) {
+        <span class="a-players" appFitText><span>Players, please go to the court</span></span>
+      } @else {
+        <span class="a-players" appFitText>
+          <span>{{ a.match.a?.names }}</span>
+          <span class="a-vs">vs</span>
+          <span>{{ a.match.b?.names }}</span>
+        </span>
+      }
+      <span class="a-ev">{{ a.match.eventName }} · {{ round(a.match) }}</span>
+      <span class="a-bar"><span class="a-fill" [style.width.%]="progress() * 100"></span></span>
+    </div>
+  }
+</div>

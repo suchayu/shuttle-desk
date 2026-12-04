@@ -1,0 +1,202 @@
+<div class="layout">
+  <nav class="events card" aria-label="Events">
+    @for (g of groups(); track g.label) {
+      <div class="group">{{ g.label }}</div>
+      @for (s of g.events; track s.eventId) {
+        <a [routerLink]="['/tournaments', id(), 'draws', s.eventId]" class="ev" [class.active]="eventId() === '' + s.eventId">
+          <span class="ev-name">{{ s.name }}</span>
+          <span class="muted small">{{ s.entries }}</span>
+          <span class="tag" [class.ok]="s.locked" [class.warn]="!s.locked && s.entries >= 2">{{ statusText(s) }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  <section class="main">
+    @if (error(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+    @if (!draw()) {
+      <p class="muted">Choose an event on the left. Lock its draw when the entries are final.</p>
+    }
+    @if (draw(); as d) {
+      <div class="head">
+        <div>
+          <h1>{{ d.name }}</h1>
+          <p class="sub">
+            {{ d.entries.length }} {{ unit() }} →
+            <strong>{{ d.plannedFormat === 'Flights' ? 'A/B/C/D flights' : 'round robin' }}</strong>
+            ({{ d.plannedFormat === 'Flights' ? '8 or more entries' : 'fewer than 8 entries' }})
+            @if (d.locked) { · <span class="tag ok">Draw locked</span> }
+          </p>
+        </div>
+        <div class="row">
+          @if (!d.locked) {
+            <button type="button" (click)="autoSeed()" [disabled]="busy()">Re-seed by skill level</button>
+          }
+          <button type="button" (click)="printCards(roundOneIds())" [disabled]="roundOneIds().length === 0"
+            [title]="d.locked ? '' : 'Lock the draw first'">Print round 1 match cards</button>
+          @if (!d.locked) {
+            <button type="button" class="btn-primary" (click)="lock()"
+              [disabled]="busy() || (d.warnings.length > 0 && d.preview.length === 0)">Lock draw &amp; publish</button>
+          } @else {
+            <button type="button" (click)="printCards(readyIds())" [disabled]="readyIds().length === 0">
+              Print cards for ready matches ({{ readyIds().length }})
+            </button>
+            @if (!d.hasResults) {
+              <button type="button" (click)="unlock()" [disabled]="busy()">Unlock draw</button>
+            }
+          }
+        </div>
+      </div>
+
+      @if (d.warnings.length > 0) {
+        <div class="warn-box" role="status">
+          @for (w of d.warnings; track w) {
+            <p class="w">⚠ {{ w }}</p>
+          }
+        </div>
+      }
+
+      @if (activeFormat(d); as af) {
+        <section class="card fmt" aria-label="Scoring format">
+          <h3>Scoring format · {{ d.plannedFormat === 'RoundRobin' ? 'round robin' : 'flights' }}</h3>
+          @if (d.hasResults) {
+            <p>{{ af.description }} <span class="muted">(fixed once results are entered)</span></p>
+          } @else {
+            <div class="row">
+              <label for="games">Games per match</label>
+              <select id="games" [ngModel]="fmt().games" (ngModelChange)="setFmt('games', +$event)">
+                <option [ngValue]="1">1 game</option>
+                <option [ngValue]="3">Best of 3</option>
+              </select>
+              <label for="points">Points per game</label>
+              <input id="points" type="number" min="5" max="50" class="pts" [ngModel]="fmt().points"
+                (ngModelChange)="setFmt('points', +$event)" />
+              <label class="check">
+                <input type="checkbox" [ngModel]="fmt().extension" (ngModelChange)="setFmt('extension', $event)" />
+                Extension (win by 2)
+              </label>
+              <button type="button" (click)="saveFormat()" [disabled]="busy()">Save format</button>
+            </div>
+            <p class="muted small">
+              Now: {{ af.description }} · {{ af.changeEnds }}.
+              {{ d.plannedFormat === 'RoundRobin' ? 'Standings rank by total points scored.' : 'Used for every flight match, on the score form and the match cards.' }}
+            </p>
+          }
+        </section>
+      }
+
+      @if (!d.locked) {
+        <div class="cols">
+          <section class="card seeds" aria-labelledby="seeds-h">
+            <h3 id="seeds-h">Seeding order</h3>
+            <p class="muted small">
+              Strongest first. Level points are private and never shown publicly.
+              @if (d.byesNeeded > 0) { This bracket needs {{ d.byesNeeded }} byes — none marked means the top seeds get them. }
+            </p>
+            <ol class="seed-list">
+              @for (e of d.entries; track e.id; let i = $index) {
+                <li [class.bye]="e.bye">
+                  <span class="n">{{ i + 1 }}</span>
+                  <span class="who">
+                    <span class="names">{{ e.names }}</span>
+                    <span class="muted small">{{ e.teamLevel }} pts · {{ e.clubs }}</span>
+                  </span>
+                  @if (d.plannedFormat === 'Flights') {
+                    <button type="button" class="btn-small" [class.on]="e.bye" [attr.aria-pressed]="e.bye"
+                      (click)="toggleBye(e.id)" [disabled]="busy()">Bye</button>
+                  }
+                  <button type="button" class="icon-btn" [attr.aria-label]="'Move ' + e.names + ' up'"
+                    (click)="move(i, -1)" [disabled]="busy() || i === 0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+                  </button>
+                  <button type="button" class="icon-btn" [attr.aria-label]="'Move ' + e.names + ' down'"
+                    (click)="move(i, 1)" [disabled]="busy() || i === d.entries.length - 1">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                  </button>
+                </li>
+              }
+            </ol>
+          </section>
+          @if (d.preview.length > 0) {
+            <section class="preview" aria-labelledby="pv-h">
+              <h3 id="pv-h">Round 1 preview</h3>
+              <p class="muted small">Seeds sit in standard bracket positions. A bye goes straight to Flight A.</p>
+              @for (p of d.preview; track p.label) {
+                <div class="pair" [class.clash]="p.clash">
+                  <span class="muted small">{{ p.label }}{{ seedLabel(p) }}</span>
+                  <span class="pair-names">{{ p.a }} <span class="muted">vs</span> {{ p.b }}</span>
+                  @if (p.clash) {
+                    <span class="clash-note">Same club in round 1</span>
+                  }
+                </div>
+              }
+            </section>
+          }
+        </div>
+      } @else {
+        @if (d.flights.length > 0) {
+          <div class="flights">
+            @for (f of d.flights; track f.flight) {
+              <div class="flight card">
+                <span class="letter" [attr.data-f]="f.flight">{{ f.flight }}</span>
+                <span>Champion: <strong>{{ f.champion?.names ?? 'to be decided' }}</strong></span>
+                @if (f.third; as third) {
+                  <span>3rd place: <strong>{{ third.names }}</strong></span>
+                }
+              </div>
+            }
+          </div>
+        }
+        <div class="view-row">
+          <span class="muted small" id="aview-l">View</span>
+          <div class="seg" role="group" aria-labelledby="aview-l">
+            <button type="button" [attr.aria-pressed]="view() === 'sheet'" (click)="setView('sheet')">
+              {{ d.plannedFormat === 'RoundRobin' ? 'Grid sheet' : 'Bracket sheets' }}
+            </button>
+            <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">List</button>
+          </div>
+        </div>
+        @if (view() === 'sheet') {
+          <lib-draw-sheets [matches]="d.matches" [roundRobin]="d.plannedFormat === 'RoundRobin'"
+            [standings]="sheetStandings()" [seedOf]="seedOf()" />
+        } @else {
+        @if (d.standings.length > 0) {
+          <section class="card" aria-label="Standings">
+            <h3>Standings (total points scored)</h3>
+            <table class="tbl">
+              <thead><tr><th>#</th><th>Player / team</th><th>Played</th><th>Won</th><th>Points</th></tr></thead>
+              <tbody>
+                @for (s of d.standings; track s.entry.entryId) {
+                  <tr><td>{{ s.rank }}</td><td>{{ s.entry.names }}</td><td>{{ s.played }}</td><td>{{ s.won }}</td><td><strong>{{ s.pointsFor }}</strong></td></tr>
+                }
+              </tbody>
+            </table>
+          </section>
+        }
+        @for (g of matchGroups(); track g.title) {
+          <section class="card matches" [attr.aria-label]="g.title">
+            <h3>{{ g.title }}</h3>
+            @for (m of g.matches; track m.id) {
+              <div class="match-line">
+                <span class="code">{{ m.code }}</span>
+                <span class="who">
+                  {{ m.a?.names ?? m.aNote }} <span class="muted">vs</span> {{ m.b?.names ?? m.bNote }}
+                </span>
+                <span class="muted small">{{ score(m.games, m.walkover) }}</span>
+                <span class="tag" [class]="'tag ' + m.status">{{ m.status === 'OnCourt' ? 'Court ' + m.court : m.status }}</span>
+                @if (m.needsReplay) {
+                  <span class="tag warn">Needs replay</span>
+                }
+              </div>
+            }
+          </section>
+        }
+        }
+      }
+    }
+  </section>
+</div>

@@ -1,0 +1,162 @@
+.lead {
+  margin: -8px 0 16px;
+  max-width: 75ch;
+}
+.side {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.small {
+  font-size: 13px;
+  margin: 0;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 500;
+}
+/* The global input rule gives every input a 44px height; a checkbox stays its own size beside its text. */
+.check input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+.check {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 18px;
+}
+.notice {
+  background: var(--warn-tint);
+  border: 1px solid #fdba74;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.notice h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--warn-ink);
+}
+.notice p,
+.notice ul {
+  margin: 0;
+}
+.notice ul {
+  padding-left: 18px;
+}
+.notice li {
+  margin: 4px 0;
+}
+.between {
+  justify-content: space-between;
+}
+.search {
+  flex: 0 1 260px;
+}
+.players {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.player {
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.player:first-child {
+  border-top: 0;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mode {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+.mode.on {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+.say {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.say-as {
+  flex: 1 1 240px;
+}
+.rec-actions {
+  gap: 14px;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: auto;
+  color: var(--primary);
+  text-decoration: underline;
+  font-size: 13px;
+  cursor: pointer;
+}
+.recorder {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recorder .row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.danger {
+  color: #fff;
+  background: #b42318;
+  border-color: #b42318;
+}
+.rec-dot {
+  color: #b42318;
+  font-weight: 700;
+  font-size: 13px;
+}
+.rec-dot::before {
+  content: '●';
+  margin-right: 6px;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot::before {
+    animation: none;
+  }
+}

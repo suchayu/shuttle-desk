@@ -1,0 +1,176 @@
+<h1>Announcements</h1>
+<p class="hint lead">The court screen says each call out loud when a match is called: chime, court, event and round, then the players. Set how each name is said below. Nothing on this page goes on the public website.</p>
+
+@if (error(); as e) {
+  <p class="error" role="alert">{{ e }}</p>
+}
+@if (saved(); as s) {
+  <p class="ok-box" role="status">{{ s }}</p>
+}
+
+@if (view(); as v) {
+  <div class="layout">
+    <div class="side">
+      <section class="card stack" aria-labelledby="calls-h">
+        <h2 id="calls-h">Spoken calls</h2>
+        <label class="check"><input type="checkbox" [ngModel]="speakOn()" (ngModelChange)="speakOn.set($event)" /> Say calls out loud on the court screen</label>
+        <label for="chime">Chime before each call</label>
+        <span class="row">
+          <select id="chime" [ngModel]="chime()" (ngModelChange)="chime.set($event)">
+            @for (c of chimes; track c.value) {
+              <option [ngValue]="c.value">{{ c.label }}</option>
+            }
+          </select>
+          <button type="button" class="btn-small" (click)="previewChime()" [disabled]="chime() === 'none'">▶ Chime</button>
+        </span>
+        <label class="check"><input type="checkbox" [ngModel]="twice()" (ngModelChange)="twice.set($event)" /> Say each call twice</label>
+        <label class="check"><input type="checkbox" [ngModel]="clubs()" (ngModelChange)="clubs.set($event)" /> Include club names</label>
+        <span class="row">
+          <button type="button" class="primary" (click)="saveSettings()" [disabled]="busy()">Save settings</button>
+          <button type="button" class="btn-small" (click)="previewCall()">▶ Hear a sample call</button>
+        </span>
+        <p class="hint">The TV needs one click on “Turn on sound” when the court screen opens (a browser rule).</p>
+      </section>
+
+      <section class="card stack" aria-labelledby="rec-h">
+        <h2 id="rec-h">Voice recordings</h2>
+        @if (!v.settings.recordingsAllowed) {
+          <p class="muted small">Off. Names use the computer voice and “Say it as”.</p>
+          @if (!noticeOpen()) {
+            <button type="button" (click)="noticeOpen.set(true)">Allow voice recordings…</button>
+          } @else {
+            <div class="notice" role="region" aria-labelledby="notice-h">
+              <h3 id="notice-h">Before you switch on recordings: check the local rules</h3>
+              <p>A recording of someone's voice is personal data, and some laws treat voiceprints as biometric data. The rules depend on where the tournament is held. Check them first, for example:</p>
+              <ul>
+                <li><b>USA:</b> Illinois (BIPA), Texas and Washington have biometric privacy laws that require notice and written consent for voiceprints. Some other states have similar laws.</li>
+                <li><b>EU and UK (GDPR):</b> you need a lawful basis (consent), a clear purpose, and deletion when no longer needed. Children's data needs extra care.</li>
+                <li><b>Canada:</b> PIPEDA, and Quebec's Law 25, require meaningful consent for the stated purpose only.</li>
+                <li><b>Children:</b> a parent or guardian agrees for anyone under 17. Your club, school or badminton association may have its own safeguarding policy on recording children.</li>
+              </ul>
+              <p>This app records only after consent, uses recordings only for court calls, never publishes them, and deletes them after the tournament ({{ v.recordingsDeletedAfter | date: 'd MMM y' }}). This is not legal advice. If unsure, ask your organisation's privacy or safeguarding contact.</p>
+              <label for="ack-by">Your name</label>
+              <input id="ack-by" type="text" [ngModel]="ackBy()" (ngModelChange)="ackBy.set($event)" autocomplete="name" />
+              <label class="check"><input type="checkbox" [ngModel]="ackChecked()" (ngModelChange)="ackChecked.set($event)" /> I have checked the rules that apply where this tournament is held. Players, or a parent or guardian for under-17s, will be asked before recording.</label>
+              <span class="row">
+                <button type="button" class="primary" (click)="switchOn()" [disabled]="busy() || !ackChecked() || !ackBy().trim()">Switch on recordings</button>
+                <button type="button" class="btn-small" (click)="noticeOpen.set(false)">Cancel</button>
+              </span>
+            </div>
+          }
+        } @else {
+          <p class="small">On. Rules checked by <b>{{ v.settings.recordingsAckBy }}</b> on {{ v.settings.recordingsAckAt | date: 'd MMM y, h:mm a' }}.</p>
+          <p class="small">{{ counts().recording }} recording(s). They are deleted automatically after <b>{{ v.recordingsDeletedAfter | date: 'd MMM y' }}</b>.</p>
+          <span class="row">
+            @if (!confirmDeleteAll()) {
+              <button type="button" class="btn-small" (click)="confirmDeleteAll.set(true)" [disabled]="counts().recording === 0">Delete all recordings now</button>
+            } @else {
+              <button type="button" class="btn-small danger" (click)="deleteAll()">Yes, delete {{ counts().recording }}</button>
+              <button type="button" class="btn-small" (click)="confirmDeleteAll.set(false)">Keep</button>
+            }
+          </span>
+          <span class="row">
+            @if (!confirmOff()) {
+              <button type="button" class="btn-small" (click)="confirmOff.set(true)">Switch off recordings</button>
+            } @else {
+              <button type="button" class="btn-small danger" (click)="switchOff()">Switch off and delete all</button>
+              <button type="button" class="btn-small" (click)="confirmOff.set(false)">Keep on</button>
+            }
+          </span>
+        }
+      </section>
+    </div>
+
+    <section class="card grow stack" aria-labelledby="players-h">
+      <div class="row between">
+        <h2 id="players-h">How each name is said</h2>
+        <input type="search" class="search" placeholder="Find a player or club" aria-label="Find a player or club" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+      </div>
+      <div class="pills" role="group" aria-label="Show">
+        <button type="button" [class.on]="filter() === 'all'" (click)="filter.set('all')">All {{ counts().all }}</button>
+        <button type="button" [class.on]="filter() === 'sayAs'" (click)="filter.set('sayAs')">With “Say it as” {{ counts().sayAs }}</button>
+        <button type="button" [class.on]="filter() === 'none'" (click)="filter.set('none')">Not said {{ counts().none }}</button>
+        <button type="button" [class.on]="filter() === 'recording'" (click)="filter.set('recording')">Recorded {{ counts().recording }}</button>
+      </div>
+      <p class="hint">Type a sound-alike spelling only when the voice gets a name wrong, e.g. Siobhán → “shi-VAWN”. Press ▶ to hear it.</p>
+
+      <ul class="players">
+        @for (p of players(); track p.key) {
+          <li class="player">
+            <div class="who">
+              <b>{{ p.name }}</b>
+              <span class="muted small">{{ p.club }}</span>
+              @if (p.minor) {
+                <span class="tag info">Under 17</span>
+              }
+            </div>
+            <div class="modes" role="group" [attr.aria-label]="'How to say ' + p.name">
+              @for (m of modes; track m.value) {
+                <button type="button" class="mode" [class.on]="p.mode === m.value" [disabled]="busy() || (m.value === 'recording' && !p.hasRecording && !recordingsAllowed())" (click)="setMode(p, m.value)">{{ modeLabel(p, m) }}</button>
+              }
+            </div>
+            @if (p.mode === 'voice') {
+              <span class="row say">
+                <input type="text" class="say-as" [attr.aria-label]="'Say it as, for ' + p.name" placeholder="Say it as… (only if the voice gets it wrong)" maxlength="200" [ngModel]="draft(p)" (ngModelChange)="setDraft(p, $event)" (keydown.enter)="saveSayAs(p)" />
+                <button type="button" class="btn-small" (click)="hear(p)" [attr.aria-label]="'Hear ' + p.name">▶ Hear</button>
+                @if (changed(p)) {
+                  <button type="button" class="btn-small primary" (click)="saveSayAs(p)" [disabled]="busy()">Save</button>
+                }
+              </span>
+            } @else if (p.mode === 'none') {
+              <p class="hint">The call says only the event and court, and the court screen hides the names.</p>
+            } @else {
+              <span class="row say">
+                <button type="button" class="btn-small" (click)="hear(p)">▶ Hear recording</button>
+                <span class="muted small">Agreed by {{ p.consentBy }}{{ p.consentRole === 'guardian' ? ' (parent/guardian)' : '' }}, {{ p.recordedAt | date: 'd MMM, h:mm a' }}</span>
+              </span>
+            }
+            @if (recordingsAllowed()) {
+              <span class="row rec-actions">
+                @if (openRecorder() !== p.key) {
+                  <button type="button" class="link" (click)="startRecorderFor(p)">{{ p.hasRecording ? 'Record again' : 'Record name…' }}</button>
+                }
+                @if (p.hasRecording) {
+                  <button type="button" class="link" (click)="deleteRecording(p)">Delete recording</button>
+                }
+              </span>
+            }
+            @if (openRecorder() === p.key) {
+              <div class="recorder" role="region" [attr.aria-label]="'Record ' + p.name">
+                <label [for]="'cb-' + p.key">Who agreed to the recording?</label>
+                <span class="row">
+                  <input type="text" [id]="'cb-' + p.key" placeholder="Their name" [ngModel]="consentBy()" (ngModelChange)="consentBy.set($event)" />
+                  <select [ngModel]="consentRole()" (ngModelChange)="consentRole.set($event)" aria-label="Who they are">
+                    <option value="self" [disabled]="p.minor">The player</option>
+                    <option value="guardian">Parent or guardian</option>
+                  </select>
+                </span>
+                <label class="check"><input type="checkbox" [ngModel]="consentChecked()" (ngModelChange)="consentChecked.set($event)" /> They agreed to this recording being used for court calls at this tournament. It is deleted after {{ v.recordingsDeletedAfter | date: 'd MMM' }}.</label>
+                @if (p.minor) {
+                  <p class="hint">{{ p.name }} is under 17: a parent or guardian must agree.</p>
+                }
+                <span class="row">
+                  @if (!recording()) {
+                    <button type="button" class="primary" (click)="record()" [disabled]="!canRecord(p)">● Record (5 s)</button>
+                  } @else {
+                    <button type="button" class="danger" (click)="stopRecording()">■ Stop</button>
+                    <span class="rec-dot" aria-live="polite">Recording… say the name</span>
+                  }
+                  @if (recorded()) {
+                    <button type="button" class="btn-small" (click)="playTake()">▶ Play back</button>
+                    <button type="button" class="btn-small primary" (click)="saveTake(p)" [disabled]="busy()">Save recording</button>
+                  }
+                  <button type="button" class="btn-small" (click)="closeRecorder()">Cancel</button>
+                </span>
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="muted">No players match. Import the registrations first (Import & fix).</li>
+        }
+      </ul>
+    </section>
+  </div>
+} @else if (!error()) {
+  <p class="muted">Loading…</p>
+}

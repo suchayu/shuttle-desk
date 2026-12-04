@@ -1,0 +1,181 @@
+<div class="layout">
+  <section class="col courts" aria-labelledby="courts-h">
+    <h2 id="courts-h">Courts</h2>
+    @for (c of desk()?.courts ?? []; track c.court) {
+      <button type="button" class="court-btn" [class.sel]="court() === c.court" [class.off]="c.off" [attr.aria-pressed]="court() === c.court"
+        (click)="pickCourt(c.court)">
+        <span class="court-top">
+          <span class="court-name">Court {{ c.court }}</span>
+          @if (c.off) {
+            <span class="tag">NOT IN ACTION</span>
+          } @else {
+            <span class="tag" [class.warn]="c.current !== null" [class.ok]="c.current === null">{{ c.current ? 'ON COURT' : 'FREE' }}</span>
+          }
+        </span>
+        <span class="summary">
+          {{ c.current ? c.current.a?.names + ' vs ' + c.current.b?.names : c.off ? 'Can’t be used for play' : 'Waiting for next match' }}
+        </span>
+      </button>
+    }
+    <div class="row count">
+      <label for="cc" class="inline">Courts</label>
+      <input id="cc" type="number" min="1" max="40" class="cc" [ngModel]="courtCount()" (ngModelChange)="courtCount.set($event)" />
+      <button type="button" class="btn-small" (click)="saveCourts()">Set</button>
+    </div>
+    <details class="settings card">
+      <summary>Rest time &amp; court screen</summary>
+      <div class="set-grid">
+        <label for="ra">Rest, adults (min)</label>
+        <input id="ra" type="number" min="0" max="120" [ngModel]="restAdult()" (ngModelChange)="restAdult.set($event); settingsSaved.set(false)" />
+        <label for="rj">Rest, U13 / U17 (min)</label>
+        <input id="rj" type="number" min="0" max="120" [ngModel]="restJunior()" (ngModelChange)="restJunior.set($event); settingsSaved.set(false)" />
+        <label for="an">Screen shows a new call (s)</label>
+        <input id="an" type="number" min="5" max="300" [ngModel]="announce()" (ngModelChange)="announce.set($event); settingsSaved.set(false)" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn-small" (click)="saveSettings()">Save</button>
+        @if (settingsSaved()) {
+          <span class="muted small">Saved.</span>
+        }
+      </div>
+      <span class="muted small">Rest is the time between a player's matches. A resting player's match can't be called until they are ready or you press “Ready now”.</span>
+    </details>
+  </section>
+
+  <section class="col main card" aria-labelledby="sc">
+    @if (error(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+    @if (current(); as m) {
+      <div class="titles">
+        <span class="muted small">Court {{ m.court }} · {{ m.eventName }} · {{ m.label }}</span>
+        <h1 id="sc">{{ m.a?.names }} <span class="vs">vs</span> {{ m.b?.names }}</h1>
+        <span class="muted small">On court since {{ m.calledAt | date: 'h:mm a' }}</span>
+      </div>
+      <p class="hint-line">When the players hand in their match card, copy the score of each game.</p>
+      <app-score-form [format]="m.format" [nameA]="m.a?.names ?? 'Side A'" [nameB]="m.b?.names ?? 'Side B'" [(rows)]="rows" />
+      <div class="result">
+        <span class="result-title">{{ resultTitle() }}</span>
+        <span>{{ resultBody() }}</span>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-primary big" (click)="save()" [disabled]="busy() || !check()?.winner">
+          Save result &amp; publish
+        </button>
+        <button type="button" class="big" (click)="walkoverOpen.set(!walkoverOpen())">Walkover / retired…</button>
+        <button type="button" class="big" (click)="print([m.id])">Reprint match card</button>
+      </div>
+      <div class="row move">
+        <label for="mv" class="inline">Move to court</label>
+        <select id="mv" [ngModel]="moveTo()" (ngModelChange)="moveTo.set($event === null ? null : +$event)">
+          <option [ngValue]="null">Choose…</option>
+          @for (c of freeCourts(); track c) {
+            <option [ngValue]="c">Court {{ c }}</option>
+          }
+        </select>
+        <button type="button" (click)="move()" [disabled]="busy() || moveTo() === null">Move &amp; reprint card</button>
+        @if (freeCourts().length === 0) {
+          <span class="muted small">No other court is free.</span>
+        }
+      </div>
+      @if (walkoverOpen()) {
+        <div class="wo stack">
+          <label for="wr">Reason (required)</label>
+          <input id="wr" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)" placeholder="e.g. Injured in game 2" />
+          <div class="row">
+            <button type="button" (click)="walkover('B')" [disabled]="busy() || !reason().trim()">{{ m.a?.names }} withdrew / retired</button>
+            <button type="button" (click)="walkover('A')" [disabled]="busy() || !reason().trim()">{{ m.b?.names }} withdrew / retired</button>
+          </div>
+        </div>
+      }
+    } @else if (selectedCourt(); as sc) {
+      <h1 id="sc">Court {{ sc.court }}</h1>
+      @if (sc.off) {
+        <div class="warn-box">Court {{ sc.court }} is not in action: no match can be called to it.</div>
+      } @else if (savedCourt() === sc.court) {
+        <div class="ok-box">Result saved and published. This court is free — send the next match from the queue.</div>
+      } @else {
+        <p class="muted">This court is free. Call the next match from the queue on the right.</p>
+      }
+      <div class="row">
+        <button type="button" (click)="toggleOff(sc.court, !sc.off)">
+          {{ sc.off ? 'Back in action' : 'Mark “Not in action”' }}
+        </button>
+      </div>
+    }
+
+    <h2 class="recent-h">Latest results</h2>
+    @for (m of desk()?.recent ?? []; track m.id) {
+      <div class="match-line">
+        <span class="code">{{ m.eventCode }} {{ m.code }}</span>
+        <span class="who"><strong>{{ m.winner === 'A' ? m.a?.names : m.b?.names }}</strong> beat {{ m.winner === 'A' ? m.b?.names : m.a?.names }}</span>
+        <span class="muted small">{{ score(m.games, m.walkover) }}</span>
+      </div>
+    } @empty {
+      <p class="muted">No results yet.</p>
+    }
+  </section>
+
+  <section class="col queue" aria-labelledby="q-h">
+    <h2 id="q-h">Ready to play</h2>
+    <span class="muted small">
+      {{ freeCourts().length ? 'Free: Court ' + freeCourts().join(', Court ') + '.' : 'All courts busy — save a result to free a court.' }}
+      Calling a match prints its card.
+    </span>
+    <button type="button" class="dark" (click)="print(queueIds())" [disabled]="queueIds().length === 0">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"></path></svg>
+      Print cards for all {{ day() === 'all' ? '' : 'shown ' }}waiting matches
+    </button>
+    @if (queueDays().length > 1) {
+      <div class="pills row" role="group" aria-label="Day">
+        <button type="button" class="btn-small" [class.on]="day() === 'all'" (click)="day.set('all')">All days</button>
+        @for (d of queueDays(); track d.value) {
+          <button type="button" class="btn-small" [class.on]="day() === d.value" (click)="day.set(d.value)">{{ d.label }}</button>
+        }
+      </div>
+    }
+    @for (q of queue(); track q.match.id) {
+      <div class="q card">
+        <span class="muted small">{{ q.match.eventName }} · {{ q.match.label }}</span>
+        <span class="names">{{ q.match.a?.names }} vs {{ q.match.b?.names }}</span>
+        @for (b of q.busy; track b) {
+          <span class="tag warn">{{ b }}</span>
+        }
+        @for (r of restingNow(q); track r.playerId) {
+          <div class="rest">
+            <span class="rest-note">Resting · {{ r.name }} ready at {{ r.readyAt | date: 'h:mm a' }}</span>
+            <span class="row rest-actions">
+              <button type="button" class="btn-small" (click)="adjustRest(r, true)">Ready now</button>
+              <span class="ready-in">
+              <label class="ready-lbl">Ready in
+                <select class="ready-pick" [ngModel]="readyInFor(r)" (ngModelChange)="pickReadyIn(r.playerId, $event)"
+                  [attr.aria-label]="'Ready in, minutes, for ' + r.name">
+                  @for (m of restChoices; track m) {
+                    <option [ngValue]="m">{{ m }} min</option>
+                  }
+                </select>
+              </label>
+              <button type="button" class="btn-small" (click)="adjustRest(r, false)">Set time</button>
+              </span>
+            </span>
+          </div>
+        }
+        <div class="row call-row">
+          <select class="court-pick" [attr.aria-label]="'Court for ' + q.match.a?.names + ' vs ' + q.match.b?.names"
+            [disabled]="freeCourts().length === 0" (change)="pickCourtFor(q.match, $any($event.target).value)">
+            @for (c of freeCourts(); track c) {
+              <option [value]="c" [selected]="c === courtFor(q.match)">Court {{ c }}</option>
+            }
+          </select>
+          <button type="button" class="call" (click)="callNext(q.match)"
+            [disabled]="busy() || freeCourts().length === 0 || restingNow(q).length > 0">
+            {{ restingNow(q).length > 0 ? 'Resting' : 'Call' }}
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <p class="muted">No matches are ready. Lock a draw on the Seeding &amp; byes page.</p>
+    }
+  </section>
+</div>

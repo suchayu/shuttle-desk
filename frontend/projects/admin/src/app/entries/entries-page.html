@@ -1,0 +1,42 @@
+<div class="toolbar">
+  <div class="filters" role="group" aria-label="Age group">
+    @for (g of groups; track g.id) {
+      <button type="button" [class.on]="group() === g.id" [attr.aria-pressed]="group() === g.id"
+        (click)="group.set(g.id)">{{ g.label }}</button>
+    }
+  </div>
+  <p class="muted small">Listed in registration order. Level points are shown here only — never on the public site.</p>
+</div>
+
+@if (error(); as msg) {
+  <p class="error" role="alert">{{ msg }}</p>
+} @else if (loading()) {
+  <p class="muted">Loading…</p>
+} @else {
+  <div class="grid">
+    @for (ev of shown(); track ev.eventId) {
+      <section class="card event" [attr.aria-label]="ev.name">
+        <div class="event-head">
+          <h2>{{ ev.name }}</h2>
+          <span class="muted small">{{ countLabel(ev) }}@if (ev.locked) { · draw locked }</span>
+        </div>
+        <ol class="rows">
+          @for (e of ev.entries; track e.id) {
+            <li [class.dim]="e.hidden || e.withdrawn || e.waitList">
+              <span class="n">{{ e.regOrder }}</span>
+              <span class="who">
+                <span class="names">{{ e.names }}</span>
+                <span class="muted small">{{ e.clubs }} · {{ e.teamLevel }} pts</span>
+              </span>
+              @if (status(e); as s) {
+                <span [class]="'tag ' + s.tone">{{ s.text }}</span>
+              }
+            </li>
+          } @empty {
+            <li class="muted">No entries.</li>
+          }
+        </ol>
+      </section>
+    }
+  </div>
+}

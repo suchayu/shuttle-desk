@@ -1,0 +1,105 @@
+<div class="layout">
+  <div class="side">
+    <h1>Import registrations</h1>
+    <label class="drop" for="csv" [class.over]="dragging()" (dragover)="$event.preventDefault(); dragging.set(true)"
+      (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0B6E4F" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
+      </svg>
+      <span class="drop-title">{{ uploading() ? 'Importing…' : 'Drop the registration CSV here' }}</span>
+      <span class="muted small">or click to choose a file. Re-uploading a newer file updates entries and keeps your fixes.</span>
+      <input id="csv" type="file" accept=".csv,text/csv" (change)="onPick($event)" [disabled]="uploading()" />
+    </label>
+
+    @if (view()?.summary; as s) {
+      <section class="card stack" aria-label="Last import">
+        <div>
+          <p class="muted small">Last import · {{ s.importedAt | date: 'h:mm a' }}</p>
+          <p class="file">{{ s.fileName }}</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong class="display">{{ s.registrations }}</strong><span>Registrations</span></div>
+          <div class="stat"><strong class="display">{{ eventCount() }}</strong><span>Events</span></div>
+          <div class="stat"><strong class="display">{{ s.blankRows }}</strong><span>Blank rows skipped</span></div>
+          <div class="stat warn"><strong class="display">{{ counts().open }}</strong><span>Problems to review</span></div>
+        </div>
+        @for (c of s.unknownColumns; track c) {
+          <p class="note">Column "{{ c }}" looks like an event but was not recognised.</p>
+        }
+        @for (b of s.badRows; track b) {
+          <p class="note">{{ b }}</p>
+        }
+        <a [routerLink]="['/tournaments', id(), 'entries']" class="see">See the entries for each event →</a>
+      </section>
+
+      <section class="card stack" aria-labelledby="pub-h">
+        <span id="pub-h" class="pub-title">Publish entries</span>
+        <span class="muted small">
+          @if (counts().mustFix > 0) {
+            {{ counts().mustFix }} must-fix problem{{ counts().mustFix === 1 ? '' : 's' }} left. Those entries stay
+            hidden on the website until fixed.
+          } @else {
+            All must-fix problems are resolved. The website shows every entry.
+          }
+        </span>
+        <button type="button" class="btn-primary big" (click)="publishNow()" [disabled]="publishing()">
+          {{ publishing() ? 'Publishing…' : 'Publish to website' }}
+        </button>
+        @if (published()?.lastPublishedAt; as at) {
+          <span class="muted small">Published {{ at | date: 'h:mm:ss a' }}</span>
+        }
+      </section>
+    }
+  </div>
+
+  <section class="main" aria-labelledby="probs">
+    <div class="head">
+      <h2 id="probs">Problems found</h2>
+      <div class="pills" role="group" aria-label="Filter problems">
+        <button type="button" [class.on]="filter() === 'open'" [attr.aria-pressed]="filter() === 'open'"
+          (click)="filter.set('open')">To review ({{ counts().open }})</button>
+        <button type="button" [class.on]="filter() === 'resolved'" [attr.aria-pressed]="filter() === 'resolved'"
+          (click)="filter.set('resolved')">Resolved ({{ counts().resolved }})</button>
+      </div>
+    </div>
+
+    @if (error(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+
+    @if (!view()?.summary) {
+      <p class="muted">No registrations imported yet. Upload the CSV exported from the registration form.</p>
+    }
+
+    @for (issue of shown(); track issue.key) {
+      <article class="issue" [attr.data-key]="issue.key">
+        <div class="issue-head">
+          <span [class]="'sev ' + issue.severity">{{ severityLabel[issue.severity] }}</span>
+          <span class="kind">{{ issue.kind }}</span>
+          <span class="where">{{ issue.where }}</span>
+        </div>
+        <p class="message">{{ issue.message }}</p>
+        @if (issue.open) {
+          <div class="actions">
+            @for (a of issue.actions; track a.id; let first = $first) {
+              <button type="button" [class.btn-primary]="first" [disabled]="busyKey() === issue.key"
+                (click)="decide(issue, a.id)">{{ a.label }}</button>
+            }
+          </div>
+        } @else if (issue.resolution !== null) {
+          <div class="decided">
+            <span>✓ {{ issue.resolutionLabel }}</span>
+            <button type="button" [disabled]="busyKey() === issue.key" (click)="undo(issue)">Undo</button>
+          </div>
+        } @else {
+          <div class="decided"><span>✓ Fixed automatically</span></div>
+        }
+      </article>
+    } @empty {
+      @if (view()?.summary) {
+        <p class="muted">{{ filter() === 'open' ? 'Nothing left to review.' : 'Nothing resolved yet.' }}</p>
+      }
+    }
+  </section>
+</div>

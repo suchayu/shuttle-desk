@@ -1,0 +1,130 @@
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #15201b;
+  --ink-2: #3f4a45;
+  --muted: #5a6660;
+  --border: #dde3e0;
+  --primary: #0b6e4f;
+  --primary-ink: #0b5a41;
+  --primary-tint: #e3f1eb;
+  --live-ink: #9a3412;
+  --live-tint: #ffedd5;
+  --info-ink: #1e3a8a;
+  --info-tint: #e8eefb;
+  --display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  color-scheme: light;
+}
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--display);
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+a {
+  color: var(--primary);
+}
+h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 13px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.live {
+  background: var(--live-tint);
+  color: var(--live-ink);
+}
+.pill.info {
+  background: var(--info-tint);
+  color: var(--info-ink);
+}
+.pill.ok {
+  background: var(--primary-tint);
+  color: var(--primary-ink);
+}
+.pill.plain {
+  background: #eef1ef;
+  color: var(--ink-2);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tabs button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #c7d0cb;
+}
+.tabs button.on {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list > li {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef1ef;
+}
+.list > li:last-child {
+  border-bottom: none;
+}
+.empty {
+  padding: 14px 16px;
+  color: var(--muted);
+}

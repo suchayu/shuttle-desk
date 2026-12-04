@@ -1,0 +1,314 @@
+<div class="intro">
+  <h1>Edit draw{{ eventName() ? ' · ' + eventName() : '' }}</h1>
+  <p class="sub">The draw is locked and play has started. You can still change any match — every change needs a reason and is logged.</p>
+</div>
+
+@if (events().length === 0) {
+  <p class="muted">No draw is locked yet. Lock a draw on the Seeding &amp; byes page first.</p>
+} @else {
+  @if (events().length > 1) {
+    <div class="pills" role="group" aria-label="Event">
+      @for (e of events(); track e.eventId) {
+        <button type="button" [class.on]="eventId() === e.eventId" [attr.aria-pressed]="eventId() === e.eventId"
+          (click)="pickEvent(e.eventId)">{{ e.name }}</button>
+      }
+    </div>
+  }
+
+  <div class="view-row">
+    <span class="muted small" id="eview-l">View</span>
+    <div class="seg" role="group" aria-labelledby="eview-l">
+      <button type="button" [attr.aria-pressed]="view() === 'sheet'" (click)="setView('sheet')">
+        {{ isRoundRobin() ? 'Grid sheet' : 'Bracket sheets' }}
+      </button>
+      <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">List</button>
+    </div>
+  </div>
+
+  <div class="layout top" [class.sheet-mode]="view() === 'sheet'">
+    @if (view() === 'sheet') {
+      <section class="sheet-col" aria-label="Draw">
+        <lib-draw-sheets [matches]="sheetMatches()" [roundRobin]="isRoundRobin()" [interactive]="true"
+          [selected]="selected()?.code ?? null" [highlight]="impactCodes()" [picking]="picking()" [withdrawn]="withdrawnPlayers()"
+          (matchClick)="pickCode($event)" (playerClick)="pickPlayer($event)" />
+      </section>
+    } @else {
+    <section class="list" aria-labelledby="ml">
+      <h2 id="ml">Pick a match</h2>
+      @for (m of eventMatches(); track m.id) {
+        <button type="button" class="m" [class.sel]="selected()?.id === m.id" [attr.aria-pressed]="selected()?.id === m.id" (click)="pick(m)">
+          <span class="m-top">
+            <span class="muted small">{{ m.label }}</span>
+            <span class="tag" [class]="'tag ' + (tags[m.status]?.cls ?? '')">{{ tags[m.status]?.text ?? m.status }}</span>
+          </span>
+          <span class="names">{{ m.a?.names ?? m.aNote }} vs {{ m.b?.names ?? m.bNote }}</span>
+          <span class="small detail">{{ detail(m) }}</span>
+          @if (m.needsReplay) {
+            <span class="tag warn">Needs replay</span>
+          }
+        </button>
+      }
+    </section>
+    }
+
+    <section class="card panel" aria-labelledby="ed">
+      @if (error(); as msg) {
+        <p class="error" role="alert">{{ msg }}</p>
+      }
+      @if (done(); as msg) {
+        <p class="ok-box" role="status">{{ msg }}</p>
+      }
+      @if (selected(); as m) {
+        <div>
+          <span class="muted small">{{ m.label }} · {{ tags[m.status]?.text ?? m.status }}</span>
+          <h2 id="ed" class="title">{{ m.a?.names ?? m.aNote }} vs {{ m.b?.names ?? m.bNote }}</h2>
+        </div>
+
+        @if (m.status === 'Void') {
+          <p class="void-note">
+            This match no longer counts: {{ voidReason(m) }}. Nothing to change here.
+          </p>
+        } @else if (m.status === 'Done') {
+          @if (!undoMode()) {
+            <h3>Correct the result</h3>
+            <app-score-form [format]="m.format" [nameA]="m.a?.names ?? 'Side A'" [nameB]="m.b?.names ?? 'Side B'"
+              [rows]="rows()" (rowsChange)="onRows($event)" />
+          }
+          <h3>{{ undoMode() ? 'Undo this result' : 'Or: undo the result' }}</h3>
+          <div class="row">
+            <button type="button" [class.picked]="undoMode()" (click)="toggleUndo()">
+              {{ undoMode() ? 'Keep the result' : (m.walkover ? 'Undo the walkover' : 'Undo this result') }}
+            </button>
+          </div>
+          <span class="small note">
+            The match goes back to not played{{ m.walkover ? ' (both players can play it)' : '' }}. Later matches that
+            depended on it change; played ones are marked “needs replay”.
+          </span>
+          @if (impact(); as box) {
+            <div class="impact" [class]="'impact ' + box.tone">
+              <span class="impact-title">{{ box.title }}</span>
+              @for (line of box.lines; track $index) {
+                <span>• {{ line }}</span>
+              }
+            </div>
+          }
+        } @else if (m.a && m.b && m.stage === 'RR') {
+          <!-- Round robin: everyone plays everyone once, so no swaps or replacements in a single match. -->
+          <h3>Walkover</h3>
+          <div class="row">
+            <button type="button" [class.picked]="withdrawSide() === 'A'" (click)="toggleWithdraw('A')">{{ m.a.names }} can't play</button>
+            <button type="button" [class.picked]="withdrawSide() === 'B'" (click)="toggleWithdraw('B')">{{ m.b.names }} can't play</button>
+          </div>
+          <span class="small note">
+            The opponent wins this match by walkover. If a player leaves the event, use “Withdraw from this round robin”
+            below instead, so all their matches stop counting.
+          </span>
+        } @else if (m.a && m.b) {
+          <h3>Swap or replace a player</h3>
+          <div class="row">
+            <div class="field">
+              <label for="out">Take out</label>
+              <select id="out" [ngModel]="takeOut()" (ngModelChange)="takeOut.set($event)">
+                <option value="A">{{ m.a.names }}</option>
+                <option value="B">{{ m.b.names }}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="in">Put in</label>
+              <select id="in" class="wide" [ngModel]="putIn()" (ngModelChange)="setPutIn($event)">
+                <option value="">Choose a player…</option>
+                @for (o of candidates(); track o.value) {
+                  <option [value]="o.value">{{ o.label }}</option>
+                }
+              </select>
+              @if (canPickOnSheet()) {
+                <button type="button" class="btn-small pick-btn" [class.picked]="picking()" (click)="togglePicking()">
+                  {{ picking() ? 'Click a player on the bracket…' : 'Pick on bracket' }}
+                </button>
+              }
+            </div>
+          </div>
+          <span class="small note">Swap with a player from another unplayed match, or bring in someone from the wait list.</span>
+
+          @for (r of replacedSides(m); track r.side) {
+            <h3>Or: put the original player back</h3>
+            <button type="button" class="original-btn" [class.picked]="restoreSideOf() === r.side" (click)="toggleRestoreOriginal(r.side)">
+              Put {{ r.original }} back in place of {{ r.current }}
+            </button>
+            <span class="small note">{{ r.current }} goes back on the wait list.</span>
+          }
+
+          <h3>Or: withdrawal / walkover</h3>
+          <div class="row">
+            <button type="button" [class.picked]="withdrawSide() === 'A'" (click)="toggleWithdraw('A')">{{ m.a.names }} withdraws</button>
+            <button type="button" [class.picked]="withdrawSide() === 'B'" (click)="toggleWithdraw('B')">{{ m.b.names }} withdraws</button>
+          </div>
+          <span class="small note">A walkover counts as a win, so the opponent still moves to the right flight.</span>
+        } @else if (byeSide(); as side) {
+          <h3>Fill the bye</h3>
+          <p class="note">
+            {{ (side === 'A' ? m.b : m.a)?.names }} has a bye. Put a player in to give them a match instead.
+          </p>
+          <div class="field">
+            <label for="fill">Put in</label>
+            <select id="fill" class="wide" [ngModel]="putIn()" (ngModelChange)="setPutIn($event)">
+              <option value="">Choose a player…</option>
+              @for (o of candidates(); track o.value) {
+                <option [value]="o.value">{{ o.label }}</option>
+              }
+            </select>
+              @if (canPickOnSheet()) {
+                <button type="button" class="btn-small pick-btn" [class.picked]="picking()" (click)="togglePicking()">
+                  {{ picking() ? 'Click a player on the bracket…' : 'Pick on bracket' }}
+                </button>
+              }
+          </div>
+          <span class="small note">{{ fillNote() }}</span>
+          @if (byeSide() === 'A' ? m.aByeSet : m.bByeSet) {
+            <h3>Or: undo the bye</h3>
+            <button type="button" [class.picked]="undoBye()" (click)="toggleUndoBye()">
+              Put back the {{ lowerFirst(side === 'A' ? m.aFrom : m.bFrom) }}
+            </button>
+          }
+        } @else if (waiting(); as w) {
+          <h3>{{ w.known.names }} is waiting for the {{ lowerFirst(w.from) }}</h3>
+          <div class="choices" role="radiogroup" aria-label="What to change">
+            <label class="choice">
+              <input type="radio" name="wa" value="swapKnown" [checked]="waitAction() === 'swapKnown'" (change)="setWaitAction('swapKnown')" />
+              Swap or replace {{ w.known.names }}
+            </label>
+            <label class="choice">
+              <input type="radio" name="wa" value="fillOpen" [checked]="waitAction() === 'fillOpen'" (change)="setWaitAction('fillOpen')" />
+              Put another player in to play {{ w.known.names }}
+            </label>
+            <label class="choice">
+              <input type="radio" name="wa" value="bye" [checked]="waitAction() === 'bye'" (change)="setWaitAction('bye')" />
+              Give {{ w.known.names }} a bye
+            </label>
+          </div>
+          @if (waitAction() !== 'bye') {
+            <div class="field">
+              <label for="wput">Put in</label>
+              <select id="wput" class="wide" [ngModel]="putIn()" (ngModelChange)="setPutIn($event)">
+                <option value="">Choose a player…</option>
+                @for (o of candidates(); track o.value) {
+                  <option [value]="o.value">{{ o.label }}</option>
+                }
+              </select>
+              @if (canPickOnSheet()) {
+                <button type="button" class="btn-small pick-btn" [class.picked]="picking()" (click)="togglePicking()">
+                  {{ picking() ? 'Click a player on the bracket…' : 'Pick on bracket' }}
+                </button>
+              }
+            </div>
+          }
+          <span class="small note">{{ waitNote() }}</span>
+        } @else {
+          <p class="muted">The players for this match are not known yet.</p>
+        }
+
+        @if (m.status !== 'Void' && (m.status === 'Done' || (m.a && m.b) || byeSide() || waiting())) {
+        <div class="reason">
+          <label for="why">Reason for the change (required)</label>
+          <input id="why" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)"
+            placeholder="e.g. Players reported the wrong score" />
+        </div>
+        <div class="row">
+          <button type="button" class="btn-primary big" (click)="apply()" [disabled]="!canApply()">Apply change &amp; republish</button>
+          <span class="muted small">{{ applyNote() }}</span>
+        </div>
+        }
+      } @else {
+        <p class="muted">Pick a match on the left to change it.</p>
+      }
+
+      @if (isRoundRobin() && drawEntries().length > 0) {
+        <div class="withdraw-box" aria-labelledby="wd-h">
+          <h3 id="wd-h">Withdraw a player from this round robin</h3>
+          <span class="small note">
+            For a player who leaves the event. All of their matches stop counting, so everyone is compared over the same
+            matches. For one missed match, use a walkover on that match instead.
+          </span>
+          @if (wConfirm(); as c) {
+            <div class="confirm-box" role="alert">
+              <strong>Withdraw {{ c.names }}?</strong>
+              <span>
+                {{ c.matches }} {{ c.matches === 1 ? 'match' : 'matches' }} will stop counting. Reason: “{{ wReason().trim() }}”.
+              </span>
+              <div class="row">
+                <button type="button" class="btn-primary" (click)="withdraw()" [disabled]="busy()">Yes, withdraw</button>
+                <button type="button" (click)="wConfirm.set(null)">Cancel</button>
+              </div>
+            </div>
+          } @else {
+            <div class="field">
+              <label for="wplayer">Player / team</label>
+              <select id="wplayer" class="wide" [ngModel]="wPick()" (ngModelChange)="wPick.set($event)">
+                <option value="">Choose who withdraws…</option>
+                @for (e of activePlayers(); track e.id) {
+                  <option [value]="'' + e.id">{{ e.names }}</option>
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="wreason">Reason for the withdrawal (required)</label>
+              <input id="wreason" type="text" [ngModel]="wReason()" (ngModelChange)="wReason.set($event)"
+                placeholder="e.g. Injured, left the tournament" />
+            </div>
+            <button type="button" (click)="askWithdraw()" [disabled]="busy() || !wPick() || !wReason().trim()">Withdraw…</button>
+          }
+          @if (withdrawnEntries().length > 0) {
+            <h3 class="back-h">Withdrawn</h3>
+            <span class="small note">Their matches show as Void and they are not ranked. Withdrawn by mistake? Bring them back.</span>
+            @for (e of withdrawnEntries(); track e.id) {
+              <div class="back-row">
+                <span>{{ e.names }}</span>
+                <button type="button" class="btn-small" (click)="askBringBack(e.id)" [disabled]="busy()">Bring back…</button>
+              </div>
+            }
+            @if (back(); as b) {
+              <div class="confirm-box back-box" role="alert">
+                <strong>Bring back {{ b.names }}?</strong>
+                <span>
+                  {{ b.matches }} {{ b.matches === 1 ? 'match counts' : 'matches count' }} again:
+                  {{ b.played }} played {{ b.played === 1 ? 'result is' : 'results are' }} restored and
+                  {{ b.unplayed }} {{ b.unplayed === 1 ? 'goes' : 'go' }} back on the desk queue.
+                </span>
+                @if (b.walkovers > 0) {
+                  <label class="check">
+                    <input type="checkbox" [ngModel]="bUndoWalkovers()" (ngModelChange)="bUndoWalkovers.set($event)" />
+                    Also undo the {{ b.walkovers }} walkover{{ b.walkovers === 1 ? '' : 's' }} recorded against them
+                  </label>
+                }
+                <label for="breason">Reason (required)</label>
+                <input id="breason" type="text" [ngModel]="bReason()" (ngModelChange)="bReason.set($event)"
+                  placeholder="e.g. Withdrawn by mistake" />
+                <div class="row">
+                  <button type="button" class="btn-primary" (click)="bringBack()" [disabled]="busy() || !bReason().trim()">
+                    Yes, bring back
+                  </button>
+                  <button type="button" (click)="back.set(null)">Cancel</button>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      }
+    </section>
+  </div>
+
+  <section class="card log" aria-labelledby="lg">
+    <h2 id="lg">Change log</h2>
+    <ol class="log-list">
+      @for (c of log(); track $index) {
+        <li>
+          <span class="when">{{ c.at | date: 'h:mm a' }}</span>
+          <span class="what">{{ c.what }}</span>
+          <span class="muted">Reason: {{ c.why }}</span>
+        </li>
+      } @empty {
+        <li class="muted">No changes yet.</li>
+      }
+    </ol>
+  </section>
+}

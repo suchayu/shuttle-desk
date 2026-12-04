@@ -1,0 +1,35 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="badge">ADMIN</span>
+      <span class="names">
+        <a routerLink="/" class="desk display" title="All tournaments">Tournament desk</a>
+        @if (tournament(); as t) {
+          <a routerLink="/" class="which" [title]="t.name + ' — click to switch tournament'">
+            {{ t.name }} <span class="switch">▾</span>
+          </a>
+        }
+      </span>
+    </div>
+    <nav aria-label="Admin">
+      @if (tid(); as id) {
+        @for (l of links; track l.path) {
+          <a [routerLink]="['/tournaments', id, l.path]" routerLinkActive="active">{{ l.label }}</a>
+        }
+        <a [href]="publicSite" target="_blank" rel="noopener">View public site ↗</a>
+        <a [href]="courtScreen(id)" target="_blank" rel="noopener" title="Full-screen court display for a TV at the venue">Court screen ↗</a>
+      } @else {
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tournaments</a>
+      }
+    </nav>
+    @if (tid(); as id) {
+      <a class="status" [routerLink]="['/tournaments', id, 'publish']" title="Publishing">
+        <span class="dot" [class.warn]="status().warn"></span>
+        {{ status().text }}@if (status().at; as at) { {{ at | date: 'h:mm a' }} }
+      </a>
+    }
+  </div>
+</header>
+<main class="page">
+  <router-outlet />
+</main>

@@ -1,0 +1,237 @@
+.events {
+  flex: 1 1 250px;
+  padding: 6px 0;
+  align-self: flex-start;
+}
+.group {
+  padding: 10px 14px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.ev {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+}
+.ev.active {
+  background: var(--primary-tint);
+  font-weight: 600;
+}
+.ev-name {
+  flex: 1 1 auto;
+}
+.small {
+  font-size: 12px;
+}
+.main {
+  flex: 999 1 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.head h1 {
+  margin: 0;
+}
+.sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.icon-btn {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+}
+.pair-names {
+  font-weight: 600;
+  font-size: 14px;
+}
+.clash-note {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--warn-ink);
+}
+.w {
+  margin: 2px 0;
+  font-weight: 600;
+}
+.fmt h3,
+.seeds h3,
+.preview h3,
+.matches h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.fmt label {
+  margin: 0;
+}
+.pts {
+  width: 80px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.check input {
+  min-height: auto;
+}
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.seeds {
+  flex: 1 1 360px;
+}
+.preview {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.seed-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid #f1f4f2;
+}
+.seed-list li.bye {
+  background: #f3f6fd;
+}
+.seed-list .n {
+  width: 24px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.seed-list .who {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.names {
+  font-weight: 600;
+}
+button.on {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+.pair {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pair.clash {
+  border: 2px solid #ea580c;
+}
+.flights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.flight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.letter {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  background: #0b6e4f;
+}
+.letter[data-f='B'] {
+  background: #1d4ed8;
+}
+.letter[data-f='C'] {
+  background: #b45309;
+}
+.letter[data-f='D'] {
+  background: #6d28d9;
+}
+.matches {
+  padding: 12px 0 0;
+}
+.matches h3 {
+  padding: 0 16px;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tbl th,
+.tbl td {
+  text-align: left;
+  padding: 8px;
+  border-top: 1px solid #f1f4f2;
+}
+/* Cards stacked in the main column must not stretch (the global .card has a flex-basis). */
+.main > .card,
+.main > section {
+  flex: none;
+}
+.view-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+}
+.seg button + button {
+  border-left: 1px solid var(--border);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}

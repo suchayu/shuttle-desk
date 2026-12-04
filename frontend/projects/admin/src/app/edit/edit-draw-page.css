@@ -1,0 +1,273 @@
+.intro h1 {
+  margin: 0;
+}
+.sub {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.top {
+  margin-top: 16px;
+  gap: 20px;
+}
+.list {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.panel {
+  flex: 999 1 560px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.title {
+  font-size: 22px;
+  margin-top: 4px;
+}
+h3 {
+  font-size: 15px;
+  margin: 0;
+}
+.m {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  min-height: auto;
+}
+.m.sel {
+  border: 2px solid var(--primary);
+  background: var(--primary-tint);
+}
+.m-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.names {
+  font-weight: 600;
+  font-size: 14px;
+}
+.detail {
+  color: var(--ink-2);
+}
+.small {
+  font-size: 12px;
+}
+.tag.played {
+  background: #eef1ef;
+  color: var(--ink-2);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field label,
+.reason label {
+  margin: 0;
+}
+.wide {
+  min-width: 260px;
+}
+.note {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+button.picked {
+  background: var(--warn-tint);
+}
+.impact {
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.impact.plain {
+  background: #f4f6f5;
+}
+.impact.ok {
+  background: var(--primary-tint);
+}
+.impact.warn {
+  background: var(--warn-tint);
+  border: 1px solid #fdba74;
+}
+.impact-title {
+  font-weight: 700;
+}
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid #eef1ef;
+  padding-top: 14px;
+}
+.big {
+  min-height: 48px;
+}
+.log {
+  margin-top: 24px;
+  padding: 0;
+  overflow: hidden;
+}
+.log h2 {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eef1ef;
+}
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.log-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f1f4f2;
+  font-size: 14px;
+}
+.when {
+  min-width: 70px;
+  font-weight: 700;
+}
+.what {
+  flex: 1 1 320px;
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.view-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 14px;
+}
+.seg button + button {
+  border-left: 1px solid var(--border);
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+/* Bracket view: the sheet takes the width, the edit panel stays in view beside it. */
+.sheet-mode {
+  align-items: flex-start;
+}
+.sheet-col {
+  flex: 999 1 620px;
+  min-width: 0;
+}
+.sheet-mode .panel {
+  flex: 1 1 380px;
+  max-width: 460px;
+  position: sticky;
+  top: 12px;
+}
+.pick-btn {
+  align-self: flex-end;
+}
+.pick-btn.picked {
+  background: #dbeafe;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+@media (max-width: 1000px) {
+  .sheet-mode .panel {
+    position: static;
+    max-width: none;
+  }
+}
+.withdraw-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 2px solid var(--border);
+}
+.withdraw-box .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.withdraw-box > button {
+  align-self: flex-start;
+}
+.confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--warn-tint);
+  color: #7c2d12;
+  border-radius: 10px;
+  padding: 12px;
+}
+.void-note {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+}
+.back-h {
+  margin-top: 6px;
+}
+.back-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.back-box input[type='text'] {
+  width: 100%;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.original-btn {
+  align-self: flex-start;
+}

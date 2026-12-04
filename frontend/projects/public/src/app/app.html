@@ -1,0 +1,41 @@
+@if (!screenMode()) {
+<header class="topbar">
+  <div class="topbar-inner">
+    <a routerLink="/" queryParamsHandling="preserve" class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#7FD1AE" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="14" cy="21" r="4"></circle>
+        <path d="M11 18 7 4M17 18l4-14M14 17V3M7 4h14"></path>
+      </svg>
+      {{ name() }}
+    </a>
+    @if (tournaments().length > 1) {
+      <label class="picker">
+        <span class="sr-only">Tournament</span>
+        <select aria-label="Tournament" (change)="pickTournament($any($event.target).value)">
+          @for (t of tournaments(); track t.id) {
+            <option [value]="t.id" [selected]="t.id === store.selectedId()">
+              {{ t.name }} · {{ t.startDate | date: 'MMM y' }}{{ t.when === 'past' ? ' (past)' : t.when === 'today' ? ' (today)' : '' }}
+            </option>
+          }
+        </select>
+      </label>
+    }
+    <nav aria-label="Main">
+      <a routerLink="/" queryParamsHandling="preserve" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Live</a>
+      <a routerLink="/draws" queryParamsHandling="preserve" routerLinkActive="active">Draws</a>
+      <a routerLink="/entries" queryParamsHandling="preserve" routerLinkActive="active">Entries</a>
+      <a routerLink="/player" queryParamsHandling="preserve" routerLinkActive="active">Find a player</a>
+    </nav>
+    @if (store.data(); as d) {
+      <span class="updated"><span class="dot"></span>Results as of {{ d.generatedAt | date: 'h:mm a' }}</span>
+    }
+  </div>
+</header>
+}
+<main [class.page]="!screenMode()">
+  @if (store.error(); as msg) {
+    <p class="notice">{{ msg }}</p>
+  }
+  <router-outlet />
+</main>

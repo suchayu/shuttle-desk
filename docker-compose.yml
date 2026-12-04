@@ -1,0 +1,18 @@
+# Local PostgreSQL for the tournament laptop.
+# Start:  docker compose up -d      Stop:  docker compose down
+# Data is kept in the "pgdata" volume between restarts.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: badminton
+      POSTGRES_USER: badminton
+      POSTGRES_PASSWORD: badminton
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

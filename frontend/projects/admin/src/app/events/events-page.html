@@ -1,0 +1,285 @@
+<div class="head">
+  <div>
+    <h1>Events</h1>
+    @if (page(); as p) {
+      <p class="muted">
+        {{ p.tournament.name }} · {{ range() }} · {{ p.events.length }} events
+        @if (!editingDates()) {
+          <button type="button" class="btn-small link-btn" (click)="editingDates.set(true)">Change dates</button>
+        }
+      </p>
+    }
+  </div>
+  <a class="checkin-link" [routerLink]="['/checkin', tid()]" target="_blank">Print check-in list ↗</a>
+</div>
+
+@if (editingDates() && page(); as p) {
+  <section class="card dates-card" aria-label="Tournament dates">
+    <h2>Tournament details</h2>
+    <app-tournament-edit-form [tournament]="p.tournament" (saved)="datesSaved()" (cancelled)="editingDates.set(false)" />
+  </section>
+}
+
+@if (error(); as msg) {
+  <p class="error" role="alert">{{ msg }}</p>
+}
+
+@if (page(); as p) {
+  @if (p.editable) {
+    <p class="ok-box">
+      You can add, remove and change events until the tournament starts on {{ dayLabel(p.tournament.startDate) }}.
+      Ages are checked on each event's day.
+    </p>
+  } @else {
+    <p class="warn-box" role="status">
+      The tournament started on {{ dayLabel(p.tournament.startDate) }}, so the event list is locked.
+      Use Edit draw for changes on the day.
+    </p>
+  }
+
+  @if (multiDay()) {
+    <section class="card days" aria-label="Days">
+      @for (d of perDay(); track d.day) {
+        <div class="day">
+          <strong>{{ dayLabel(d.day) }}</strong>
+          <span class="muted">{{ d.count }} {{ d.count === 1 ? 'event' : 'events' }}</span>
+        </div>
+      }
+      <p class="hint">Events without a day are played on the first day. Use "Change dates" above to change the dates.</p>
+    </section>
+  }
+
+  <section class="card" aria-labelledby="offered-h">
+    <h2 id="offered-h">Events offered</h2>
+    <table class="events">
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Who can enter</th>
+          @if (multiDay()) {
+            <th>Day</th>
+          }
+          <th>Limit</th>
+          <th>Entries</th>
+          <th><span class="sr-only">Remove</span></th>
+        </tr>
+      </thead>
+      @for (g of groups(); track g.ageGroup) {
+        <tbody>
+          <tr class="group">
+            <th [attr.colspan]="multiDay() ? 6 : 5">{{ g.label }}</th>
+          </tr>
+          @for (e of g.events; track e.id) {
+            <tr [attr.data-code]="e.code">
+              <td>
+                @if (e.custom && canEdit(e)) {
+                  <input
+                    class="name-input"
+                    type="text"
+                    [attr.aria-label]="'Name of ' + e.name"
+                    [ngModel]="e.name"
+                    (change)="setName(e, $any($event.target).value)"
+                  />
+                } @else {
+                  {{ e.name }}
+                }
+                @if (e.drawLocked) {
+                  <span class="tag info">Draw locked</span>
+                }
+              </td>
+              <td>
+                @if (e.custom && canEdit(e)) {
+                  <span class="ages">
+                    <label>
+                      Min age
+                      <input
+                        type="number"
+                        min="1"
+                        max="99"
+                        [ngModel]="e.minAge"
+                        (change)="setAge(e, 'minAge', $any($event.target).value)"
+                      />
+                    </label>
+                    <label>
+                      Under
+                      <input
+                        type="number"
+                        min="2"
+                        max="100"
+                        [ngModel]="e.underAge"
+                        (change)="setAge(e, 'underAge', $any($event.target).value)"
+                      />
+                    </label>
+                  </span>
+                } @else {
+                  <span class="muted">{{ e.ageRule }}</span>
+                }
+                @if (e.custom && e.discipline !== 'Mixed' && !e.gender) {
+                  <span class="tag info both">Both genders</span>
+                }
+              </td>
+              @if (multiDay()) {
+                <td>
+                  <select
+                    [attr.aria-label]="'Day for ' + e.name"
+                    [disabled]="!canEdit(e) || busy()"
+                    (change)="setDay(e, $any($event.target).value)"
+                  >
+                    <option value="" [selected]="e.playDate === null">First day</option>
+                    @for (d of days(); track d) {
+                      <option [value]="d" [selected]="e.playDate === d">{{ dayLabel(d) }}</option>
+                    }
+                  </select>
+                </td>
+              }
+              <td>
+                <input
+                  class="limit"
+                  type="number"
+                  min="2"
+                  max="256"
+                  [attr.aria-label]="'Entry limit for ' + e.name"
+                  [ngModel]="e.maxEntries"
+                  [disabled]="!canEdit(e) || busy()"
+                  (change)="setLimit(e, $any($event.target).value)"
+                />
+              </td>
+              <td>{{ e.entries }}</td>
+              <td>
+                @if (canEdit(e)) {
+                  <button type="button" class="btn-small" [disabled]="busy()" (click)="remove(e)">Remove</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      }
+    </table>
+  </section>
+
+  @if (p.editable) {
+    <div class="layout">
+      <section class="card" aria-labelledby="add-h">
+        <h2 id="add-h">Add a standard event</h2>
+        @if (p.available.length === 0) {
+          <p class="muted">All 20 standard events are offered.</p>
+        } @else {
+          <ul class="available">
+            @for (d of p.available; track d.code) {
+              <li>
+                <span>{{ d.name }}</span>
+                <button type="button" class="btn-small" [disabled]="busy()" (click)="addStandard(d.code)">Add</button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      <section class="card grow" aria-labelledby="custom-h">
+        <h2 id="custom-h">Add a custom event</h2>
+        <p class="muted">For example U11 Boys Singles (under 11) or Masters 60+ Men's Doubles (min age 60).</p>
+        <form class="custom" (ngSubmit)="addCustom()">
+          <label for="cname">Name</label>
+          <input
+            id="cname"
+            name="cname"
+            type="text"
+            [ngModel]="draft().name"
+            (ngModelChange)="updateDraft({ name: $event })"
+            placeholder="U11 Boys Singles"
+          />
+          <div class="date-pair">
+            <div>
+              <label for="cdisc">Type</label>
+              <select
+                id="cdisc"
+                name="cdisc"
+                [ngModel]="draft().discipline"
+                (ngModelChange)="updateDraft({ discipline: $event })"
+              >
+                <option value="Singles">Singles</option>
+                <option value="Doubles">Doubles</option>
+                <option value="Mixed">Mixed doubles</option>
+              </select>
+            </div>
+            @if (draft().discipline !== 'Mixed') {
+              <div>
+                <label for="cgender">For</label>
+                <select
+                  id="cgender"
+                  name="cgender"
+                  [ngModel]="draft().gender"
+                  (ngModelChange)="updateDraft({ gender: $event })"
+                >
+                  <option value="Male">Men / boys</option>
+                  <option value="Female">Women / girls</option>
+                  <option value="Both">Both (men and women / boys and girls)</option>
+                </select>
+              </div>
+            }
+          </div>
+          <div class="date-pair">
+            <div>
+              <label for="cmin">Min age (optional)</label>
+              <input
+                id="cmin"
+                name="cmin"
+                type="number"
+                min="1"
+                max="99"
+                [ngModel]="draft().minAge"
+                (ngModelChange)="updateDraft({ minAge: $event ?? '' })"
+              />
+            </div>
+            <div>
+              <label for="cunder">Under age (optional)</label>
+              <input
+                id="cunder"
+                name="cunder"
+                type="number"
+                min="2"
+                max="100"
+                [ngModel]="draft().underAge"
+                (ngModelChange)="updateDraft({ underAge: $event ?? '' })"
+              />
+            </div>
+            <div>
+              <label for="climit">Entry limit</label>
+              <input
+                id="climit"
+                name="climit"
+                type="number"
+                min="2"
+                max="256"
+                [placeholder]="draft().discipline === 'Singles' ? '64' : '32'"
+                [ngModel]="draft().maxEntries"
+                (ngModelChange)="updateDraft({ maxEntries: $event ?? '' })"
+              />
+            </div>
+          </div>
+          @if (multiDay()) {
+            <label for="cday">Day</label>
+            <select id="cday" name="cday" [ngModel]="draft().playDate" (ngModelChange)="updateDraft({ playDate: $event })">
+              <option value="">First day</option>
+              @for (d of days(); track d) {
+                <option [value]="d">{{ dayLabel(d) }}</option>
+              }
+            </select>
+          }
+          <p class="hint">
+            The registration form needs a column with exactly this event name for players to be imported into it.
+          </p>
+          @if (customError(); as msg) {
+            <p class="error" role="alert">{{ msg }}</p>
+          }
+          @if (customAdded(); as added) {
+            <p class="ok-box" role="status">Added {{ added }} — it is listed under Other events above.</p>
+          }
+          <button type="submit" class="btn-primary" [disabled]="busy()">Add custom event</button>
+        </form>
+      </section>
+    </div>
+  }
+} @else if (!error()) {
+  <p class="muted">Loading…</p>
+}

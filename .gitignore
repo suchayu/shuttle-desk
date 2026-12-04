@@ -1,0 +1,35 @@
+# Scala / sbt
+target/
+.bsp/
+.bloop/
+.metals/
+.vscode/
+project/project/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Local config and secrets
+.env
+.claude/settings.local.json
+
+# Database backups (contain personal data)
+backups/
+*.dump
+
+# Local copy of the published data (written by the backend, served at /data for the local public site)
+site-data/
+frontend/projects/public/public/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Real registration data (names, addresses, birth dates): keep on this laptop only, never on GitHub.
+# Only the fake test file is committed.
+/*.xlsx
+/*.csv
+!/2026_RedCross_Charity_Master_Test.csv

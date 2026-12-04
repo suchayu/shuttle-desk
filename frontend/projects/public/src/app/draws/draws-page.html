@@ -1,0 +1,160 @@
+@if (event(); as e) {
+  <section class="head">
+    <div>
+      <a routerLink="/" queryParamsHandling="preserve" class="back">← All events</a>
+      <h1>{{ e.name }}</h1>
+      <p class="muted">
+        {{ e.entries.length }} {{ e.discipline === 'Singles' ? 'players' : 'teams' }} ·
+        {{ e.format === 'Flights' ? 'A/B/C/D flights' : e.format === 'RoundRobin' ? 'round robin (everyone plays everyone)' : 'draw not made yet' }}
+        · {{ e.scoring }}
+      </p>
+    </div>
+    <div class="pick">
+      <label for="ev">Switch event</label>
+      <!-- Each option marks itself selected, so the choice survives the 30-second data refresh. -->
+      <select id="ev" (change)="choose($any($event.target).value)">
+        @for (x of events(); track x.code) {
+          <option [value]="x.code" [selected]="x.code === e.code">{{ x.name }}</option>
+        }
+      </select>
+    </div>
+    @if (e.matches.length > 0) {
+      <div class="pick">
+        <span class="view-l" id="view-l">View</span>
+        <div class="seg" role="group" aria-labelledby="view-l">
+          <button type="button" [attr.aria-pressed]="view() === 'sheet'" (click)="setView('sheet')">
+            {{ e.format === 'RoundRobin' ? 'Grid sheet' : 'Bracket sheets' }}
+          </button>
+          <button type="button" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">List</button>
+        </div>
+      </div>
+    }
+  </section>
+
+  @if (e.matches.length === 0) {
+    <p class="card note">The draw for this event has not been made yet. See the <a routerLink="/entries" queryParamsHandling="preserve">entries</a>.</p>
+  } @else if (view() === 'sheet') {
+    <lib-draw-sheets class="sheets" [matches]="e.matches" [roundRobin]="e.format === 'RoundRobin'" [standings]="e.standings" />
+  } @else if (e.format === 'Flights') {
+    <section class="how" aria-label="How flights work">
+      <div class="card step"><span class="k">Round 1 · everyone</span><span>Win → <b class="fa">Flight A</b> · Lose → <b class="fc">Flight C</b></span></div>
+      <div class="card step"><span class="k">Round 2 · in A</span><span>Win → stay in <b class="fa">A</b> · Lose → <b class="fb">Flight B</b></span></div>
+      <div class="card step"><span class="k">Round 2 · in C</span><span>Win → stay in <b class="fc">C</b> · Lose → <b class="fd">Flight D</b></span></div>
+      <div class="card step"><span class="k">Round 3 onward</span><span>Knockout inside each flight · four champions</span></div>
+    </section>
+
+    <section class="section" aria-labelledby="r12">
+      <h2 id="r12">Rounds 1 and 2</h2>
+      <div class="columns">
+        @for (col of [{ t: 'Round 1', ms: r1() }, { t: 'Round 2 · Flight A', ms: a2() }, { t: 'Round 2 · Flight C', ms: c2() }]; track col.t) {
+          <div class="col">
+            <h3>{{ col.t }}</h3>
+            @for (m of col.ms; track m.id) {
+              <ng-container *ngTemplateOutlet="matchCard; context: { $implicit: m }" />
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="fl">
+      <div class="row-between">
+        <h2 id="fl">Flights (round 3 onward)</h2>
+        <div class="tabs" role="group" aria-label="Show flight">
+          @for (t of flightTabs; track t) {
+            <button type="button" [class.on]="flightFilter() === t" [attr.aria-pressed]="flightFilter() === t"
+              (click)="flightFilter.set(t)">{{ t === 'all' ? 'All flights' : 'Flight ' + t }}</button>
+          }
+        </div>
+      </div>
+      <div class="grid">
+        @for (f of flights(); track f.flight) {
+          <article class="card flight">
+            <div class="flight-head">
+              <span class="letter" [attr.data-f]="f.flight">{{ f.flight }}</span>
+              <span class="fhead">
+                <span class="fname">Flight {{ f.flight }}</span>
+                <span class="muted fsub">{{ flightSub[f.flight] }}</span>
+              </span>
+            </div>
+            @for (m of f.matches; track m.id) {
+              <div class="fm">
+                <span class="k">{{ m.label.replace('Flight ' + f.flight + ' · ', '') }}</span>
+                <span [class.win]="m.winner === 'A'">{{ name(m, 'a') }}</span>
+                <span [class.win]="m.winner === 'B'">{{ name(m, 'b') }}</span>
+                <span class="muted small">{{ m.status === 'Done' ? score(m.games, m.walkover) : status(m) }}</span>
+              </div>
+            }
+            <div class="champ">Champion: <strong>{{ f.champion?.names ?? 'to be decided' }}</strong></div>
+            @if (f.hasThird) {
+              <div class="champ">3rd place: <strong>{{ f.third?.names ?? 'to be decided' }}</strong></div>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="section" aria-labelledby="st">
+      <h2 id="st">Standings</h2>
+      <div class="card scroll">
+        <table class="tbl">
+          <thead>
+            <tr><th>#</th><th>Player / team</th><th>Played</th><th>Won</th><th>Lost</th><th>Points scored</th></tr>
+          </thead>
+          <tbody>
+            @for (s of e.standings; track s.names) {
+              <tr>
+                <td><span class="rank" [class.first]="s.rank === 1">{{ s.rank }}</span></td>
+                <td><strong>{{ s.names }}</strong><br /><span class="muted small">{{ s.clubs }}</span></td>
+                <td>{{ s.played }}</td>
+                <td>{{ s.won }}</td>
+                <td>{{ s.lost }}</td>
+                <td><strong>{{ s.pointsFor }}</strong></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Ranked by total points scored; a tie between two players is decided by their match.</p>
+    </section>
+    <section class="section" aria-labelledby="mt">
+      <h2 id="mt">Matches</h2>
+      <div class="grid">
+        @for (r of rounds(); track r.round) {
+          <div class="card">
+            <h3 class="rh">Round {{ r.round }}</h3>
+            <ul class="list">
+              @for (m of r.matches; track m.id) {
+                <li class="rr">
+                  <span><span [class.win]="m.winner === 'A'">{{ name(m, 'a') }}</span> <span class="muted">vs</span> <span [class.win]="m.winner === 'B'">{{ name(m, 'b') }}</span></span>
+                  <span class="small" [class.live]="m.status === 'OnCourt'">{{ m.status === 'Done' ? score(m.games, m.walkover) : status(m) }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+} @else {
+  <p class="muted">No events yet.</p>
+}
+
+<ng-template #matchCard let-m>
+  <article class="card mcard">
+    <div class="mtop"><span>{{ m.code }}{{ m.court ? ' · Court ' + m.court : '' }}</span><span [class.live]="m.status === 'OnCourt'">{{ status(m) }}</span></div>
+    @for (side of ['a', 'b']; track side) {
+      <div class="mside" [class.win]="m.winner === (side === 'a' ? 'A' : 'B')" [class.lose]="m.winner && m.winner !== (side === 'a' ? 'A' : 'B')">
+        <span class="mname">{{ name(m, $any(side)) }} <span class="mclub">{{ club(m, $any(side)) }}</span></span>
+        <span class="mscore">
+          @for (g of m.games; track $index) {
+            <span>{{ side === 'a' ? g[0] : g[1] }}</span>
+          }
+        </span>
+      </div>
+    }
+    @if (m.routeNote) {
+      <div class="route">{{ m.routeNote }}</div>
+    }
+  </article>
+</ng-template>

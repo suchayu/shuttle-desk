@@ -1,0 +1,119 @@
+@if (store.data(); as d) {
+  <section class="hero">
+    <div>
+      <p class="date">{{ range(d.tournament) }}{{ d.tournament.venue ? ' · ' + d.tournament.venue : '' }}</p>
+      <h1>{{ d.tournament.name }}</h1>
+    </div>
+    <div class="stats">
+      <div class="stat card"><strong>{{ d.stats.played }}<span> / {{ d.stats.total }}</span></strong><span>Matches played</span></div>
+      @if (store.when() !== 'past') {
+        <div class="stat card"><strong>{{ d.stats.onCourt }}</strong><span>On court now</span></div>
+      }
+      <div class="stat card"><strong>{{ d.stats.players }}</strong><span>Players</span></div>
+    </div>
+  </section>
+
+  @if (store.when() === 'past') {
+    <p class="card finished">This tournament has finished. The final draws, results and standings are below.</p>
+  } @else {
+  <div class="cols">
+    <section class="section main" aria-labelledby="courts-h">
+      <h2 id="courts-h">On court now</h2>
+      <div class="grid">
+        @for (c of d.courts; track c.court) {
+          @if (c.match; as m) {
+            <article class="card court">
+              <div class="court-head">
+                <strong>Court {{ c.court }}</strong>
+                <span class="pill live">ON COURT</span>
+              </div>
+              <span class="muted small">{{ m.eventName }} · {{ m.label }}</span>
+              <div class="side"><span class="name">{{ m.a?.names }}</span><span class="muted small">{{ m.a?.clubs }}</span></div>
+              <div class="side"><span class="name">{{ m.b?.names }}</span><span class="muted small">{{ m.b?.clubs }}</span></div>
+              <span class="muted small foot">Started {{ m.calledAt | date: 'h:mm a' }} · result posted when the match ends</span>
+            </article>
+          }
+        } @empty {
+          <p class="muted">No courts yet.</p>
+        }
+      </div>
+      @if (d.stats.onCourt === 0) {
+        <p class="muted">No matches on court right now.</p>
+      }
+    </section>
+
+    <aside class="side-col">
+      <section class="section" aria-labelledby="next-h">
+        <div class="row-head">
+          <h2 id="next-h">Up next</h2>
+          <span class="muted tiny">In the order they will be called</span>
+        </div>
+        <ol class="list card">
+          @for (m of d.upNext; track m.id; let i = $index) {
+            <li class="next">
+              <span class="ahead">{{ i === 0 ? 'Next' : i + ' ahead' }}</span>
+              <span class="next-what">
+                <span class="name">{{ m.a?.names }} vs {{ m.b?.names }}</span>
+                <span class="muted small">{{ m.eventName }} · {{ m.label }}</span>
+              </span>
+            </li>
+          } @empty {
+            <li class="empty">Nothing waiting.</li>
+          }
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="res-h">
+        <h2 id="res-h">Latest results</h2>
+        <ol class="list card">
+          @for (m of d.recent; track m.id) {
+            <li class="result">
+              <span class="muted small">{{ m.eventName }} · {{ m.label }}</span>
+              <span><strong>{{ winnerOf(m)?.names }}</strong> beat {{ loserOf(m)?.names }}</span>
+              <span class="small">{{ score(m.games, m.walkover) }}</span>
+              @if (moveNote(m); as note) {
+                <span class="pill info move">{{ note }}</span>
+              }
+            </li>
+          } @empty {
+            <li class="empty">No results yet.</li>
+          }
+        </ol>
+      </section>
+    </aside>
+  </div>
+  }
+
+  <section class="section" aria-labelledby="ev-h">
+    <div class="ev-head">
+      <h2 id="ev-h">Events</h2>
+      <span class="muted small">8 or more entries play A/B/C/D flights · fewer play a round robin</span>
+    </div>
+    <div class="grid">
+      @for (g of groups(); track g.label) {
+        <div class="card group">
+          <h3>{{ g.label }}</h3>
+          <ul class="list">
+            @for (e of g.events; track e.code) {
+              <li class="ev">
+                <a [routerLink]="['/draws', e.code]" queryParamsHandling="preserve">
+                  <span class="dot" [class]="'dot ' + statusClass(e)" aria-hidden="true"></span>
+                  <span class="ev-text">
+                    <span class="ev-name">{{ shortName(e.name) }}</span>
+                    <span class="muted small">{{ dayOf(e) ? dayOf(e) + " · " : "" }}{{ count(e) }} · {{ e.status }}</span>
+                  </span>
+                  <span class="fmt" [class]="'fmt ' + formatClass(e)">{{ formatLabel(e) }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+  @if (store.when() !== 'past') {
+    <p class="muted small footer">Players report their score at the tournament desk when the match ends. Results appear here within a minute or two.</p>
+  }
+} @else if (store.loading()) {
+  <p class="muted">Loading…</p>
+}

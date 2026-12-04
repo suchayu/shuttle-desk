@@ -1,0 +1,257 @@
+/* A TV across the hall: very large type, high contrast. Every size follows the screen: the header, the
+   "Up next" bar and the announcement scale with the window's width and height (min of vw/vh); text in a
+   court box scales with that box (container units cqw/cqh), so it fits any TV size, shape and number of
+   courts. Long names shrink further to fit (appFitText). */
+:host {
+  display: block;
+}
+.screen {
+  position: fixed;
+  inset: 0;
+  background: #0f1513;
+  color: #f2f6f4;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6vh 1.6vw;
+  gap: 1.6vh;
+  font-family: Inter, system-ui, sans-serif;
+  overflow: hidden;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex: none;
+}
+.title {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-weight: 700;
+  font-size: min(3.2vw, 5.5vh);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.clock {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-weight: 700;
+  font-size: min(3.2vw, 5.5vh);
+  flex: none;
+  margin-left: 2vw;
+  font-variant-numeric: tabular-nums;
+}
+.ampm {
+  font-size: 0.5em;
+  margin-left: 0.3em;
+  color: #9fb0a8;
+}
+.grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 1.4vh 1.2vw;
+  min-height: 0;
+}
+.court {
+  background: #1b2622;
+  border: 3px solid #2c3a35;
+  border-radius: 1.4vh;
+  padding: 1.6vh 1.4vw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  /* Text inside is sized from this box (cqw/cqh). Container units only work inside the box, so the
+     spacing is on the children, not a gap here. */
+  container-type: size;
+}
+.court > * + * {
+  margin-top: 3cqh;
+}
+.court.free {
+  border-color: #1f7a57;
+}
+.court.off {
+  background: repeating-linear-gradient(45deg, #161d1a 0 14px, #1b2420 14px 28px);
+  border-color: #2c3a35;
+  color: #7d8c86;
+}
+.court.new {
+  border-color: #ffb347;
+  box-shadow: 0 0 0 4px #ffb34755;
+}
+.num {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-weight: 700;
+  font-size: min(21cqh, 15cqw);
+  line-height: 1;
+  flex: none;
+  color: #7fd1ae;
+}
+.court.off .num {
+  color: #6b7a74;
+}
+.lbl {
+  font-size: 0.4em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 0.4em;
+  color: #9fb0a8;
+  vertical-align: middle;
+}
+.players {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  font-size: min(19cqh, 11cqw);
+  line-height: 1.12;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.p {
+  overflow-wrap: anywhere;
+}
+.vs {
+  font-size: 0.6em;
+  color: #9fb0a8;
+  font-weight: 600;
+}
+.ev {
+  flex: none;
+  font-size: min(9.5cqh, 5cqw);
+  color: #b8c6c0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.state {
+  margin-top: auto;
+  font-size: min(16cqh, 11cqw);
+  font-weight: 700;
+}
+.court > .state {
+  margin-top: auto;
+}
+.court.free .state {
+  color: #7fd1ae;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex: none;
+  gap: 0.6vh 2vw;
+  font-size: min(1.5vw, 2.8vh);
+  max-height: 14vh;
+  overflow: hidden;
+  background: #1b2622;
+  border-radius: 1.2vh;
+  padding: 1.2vh 1.4vw;
+}
+.next-h {
+  font-weight: 800;
+  color: #ffb347;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ev-s {
+  color: #9fb0a8;
+  font-size: 0.8em;
+  margin-left: 0.5em;
+}
+.muted {
+  color: #9fb0a8;
+}
+.loading {
+  font-size: min(3vw, 5vh);
+  margin: auto;
+}
+.announce {
+  position: absolute;
+  inset: 0;
+  background: #0b5a41;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  text-align: center;
+  padding: 4vh 5vw;
+  animation: pop 0.35s ease-out;
+}
+.a-court {
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-size: min(5vw, 9vh);
+}
+.a-court b {
+  color: #ffd27a;
+}
+.a-players {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Space Grotesk', Inter, sans-serif;
+  font-weight: 700;
+  font-size: min(6.2vw, 10.5vh);
+  line-height: 1.05;
+  max-width: 90vw;
+  max-height: 48vh;
+  overflow: hidden;
+}
+.a-vs {
+  font-size: 0.45em;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.a-ev {
+  font-size: min(2.6vw, 4.5vh);
+  opacity: 0.9;
+}
+.a-bar {
+  width: 60vw;
+  height: 1.2vh;
+  background: #ffffff33;
+  border-radius: 1vh;
+  overflow: hidden;
+}
+.a-fill {
+  display: block;
+  height: 100%;
+  background: #ffd27a;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announce {
+    animation: none;
+  }
+}
+/* Browsers play sound only after a click: one tap on the TV turns spoken calls on. */
+.sound {
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  font: 700 min(1.6vw, 3vh) Inter, system-ui, sans-serif;
+  color: #1a1206;
+  background: #ffb347;
+  border: 0;
+  border-radius: 999px;
+  padding: 1.2vh 1.6vw;
+  cursor: pointer;
+  box-shadow: 0 0 0 6px #ffb34733;
+}
+.sound:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}

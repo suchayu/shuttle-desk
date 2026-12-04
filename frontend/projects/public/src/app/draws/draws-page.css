@@ -1,0 +1,261 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+.back {
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+.head p {
+  margin: 6px 0 0;
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pick label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.pick select {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid #c7d0cb;
+  border-radius: 8px;
+  background: #fff;
+  min-width: 240px;
+}
+.note {
+  padding: 16px;
+  margin-top: 20px;
+}
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.step {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+.k {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.fa { color: #0b6e4f; }
+.fb { color: #1d4ed8; }
+.fc { color: #b45309; }
+.fd { color: #6d28d9; }
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+}
+.col {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.col h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.mcard {
+  overflow: hidden;
+}
+.mtop {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid #eef1ef;
+}
+.mside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.mname {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mclub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.fhead {
+  display: flex;
+  flex-direction: column;
+}
+.fsub {
+  font-size: 12px;
+}
+.mscore {
+  display: flex;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.win {
+  font-weight: 700;
+}
+.lose {
+  color: var(--muted);
+}
+.route {
+  padding: 6px 12px;
+  background: #f7f9f8;
+  border-top: 1px solid #eef1ef;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.live {
+  color: var(--live-ink);
+  font-weight: 700;
+}
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.flight {
+  display: flex;
+  flex-direction: column;
+}
+.flight-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #eef1ef;
+}
+.letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: #0b6e4f;
+}
+.letter[data-f='B'] { background: #1d4ed8; }
+.letter[data-f='C'] { background: #b45309; }
+.letter[data-f='D'] { background: #6d28d9; }
+.fname {
+  font-weight: 700;
+}
+.fm {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef1ef;
+  font-size: 14px;
+}
+.champ {
+  margin-top: auto;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.scroll {
+  overflow-x: auto;
+}
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 14px;
+}
+.tbl th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px;
+}
+.tbl td {
+  padding: 10px 12px;
+  border-top: 1px solid #eef1ef;
+}
+.rank {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #eef1ef;
+  font-weight: 700;
+}
+.rank.first {
+  background: var(--primary);
+  color: #fff;
+}
+.rh {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 14px;
+  background: #f7f9f8;
+  border-bottom: 1px solid #eef1ef;
+}
+.rr {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.view-l {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.seg {
+  display: inline-flex;
+  border: 1px solid #c7d0cb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.seg button {
+  font: 600 14px Inter, system-ui, sans-serif;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  padding: 0 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.seg button + button {
+  border-left: 1px solid #c7d0cb;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.sheets {
+  margin-top: 24px;
+}

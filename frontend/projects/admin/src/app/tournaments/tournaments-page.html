@@ -1,0 +1,76 @@
+<h1>Tournaments</h1>
+
+<div class="layout">
+  <section class="card" aria-labelledby="new-h">
+    <h2 id="new-h">New tournament</h2>
+    <p class="muted">
+      Starts with the 20 standard events (Open, Senior, U17, U13). You can change the events on the
+      Events page until the start date.
+    </p>
+    <form [formGroup]="form" (ngSubmit)="create()" novalidate>
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="Red Cross Charity 2026" />
+      <div class="date-pair">
+        <div>
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date" formControlName="startDate" />
+        </div>
+        <div>
+          <label for="endDate">End date</label>
+          <input id="endDate" type="date" formControlName="endDate" [min]="form.controls.startDate.value" />
+        </div>
+      </div>
+      <p class="hint">Leave the end date empty for a one-day tournament. Ages are checked on each event's day.</p>
+      <label for="venue">Venue</label>
+      <input id="venue" type="text" formControlName="venue" placeholder="e.g. Howard County Badminton Center" />
+      <p class="hint">Shown on the public website next to the date.</p>
+      @if (saveError(); as msg) {
+        <p class="error" role="alert">{{ msg }}</p>
+      }
+      <button type="submit" class="primary" [disabled]="saving()">
+        {{ saving() ? 'Creating…' : 'Create tournament' }}
+      </button>
+    </form>
+  </section>
+
+  <section class="card grow" aria-labelledby="list-h">
+    <h2 id="list-h">All tournaments</h2>
+    @if (listError(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    }
+    @if (loading()) {
+      <p class="muted">Loading…</p>
+    } @else if (loadError(); as msg) {
+      <p class="error" role="alert">{{ msg }}</p>
+    } @else {
+      <ul class="list">
+        @for (t of tournaments(); track t.id) {
+          <li class="t-item" [attr.data-id]="t.id">
+            <div class="t-line">
+              <div class="t-text">
+                <a [routerLink]="['/tournaments', t.id]">{{ t.name }}</a>
+                <span class="muted">
+                  {{ dateRange(t.startDate, t.endDate) }}{{ t.venue ? ' · ' + t.venue : '' }}
+                  @if (t.showOnWebsite) {
+                    <span class="tag ok">On website</span>
+                  }
+                </span>
+              </div>
+              @if (editing() !== t.id) {
+                <div class="row t-actions">
+                  <button type="button" class="btn-small" (click)="editing.set(t.id)">Edit</button>
+                  <button type="button" class="btn-small danger" [disabled]="saving()" (click)="remove(t)">Delete</button>
+                </div>
+              }
+            </div>
+            @if (editing() === t.id) {
+              <app-tournament-edit-form [tournament]="t" (saved)="replaced($event)" (cancelled)="editing.set(null)" />
+            }
+          </li>
+        } @empty {
+          <li class="muted">No tournaments yet. Create one to get started.</li>
+        }
+      </ul>
+    }
+  </section>
+</div>
