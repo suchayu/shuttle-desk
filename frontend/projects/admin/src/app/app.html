@@ -16,7 +16,7 @@
         @for (l of links; track l.path) {
           <a [routerLink]="['/tournaments', id, l.path]" routerLinkActive="active">{{ l.label }}</a>
         }
-        <a [href]="publicSite" target="_blank" rel="noopener">View public site ↗</a>
+        <a [href]="publicSite(tid())" target="_blank" rel="noopener">View public site ↗</a>
         <a [href]="courtScreen(id)" target="_blank" rel="noopener" title="Full-screen court display for a TV at the venue">Court screen ↗</a>
       } @else {
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tournaments</a>

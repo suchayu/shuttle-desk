@@ -5,6 +5,7 @@ import { PublishStatus } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { TournamentApi } from '../api/tournament-api';
 import { errorMessage } from '../api/error-message';
+import { siteUrl } from '../site-url';
 
 /** Shows what the public website has and lets the scorer publish now or pause publishing. */
 @Component({
@@ -103,7 +104,7 @@ import { errorMessage } from '../api/error-message';
           <p class="muted">Only names, clubs, draws, results, courts and standings are published — never emails,
             phone numbers, birth dates, seeds or skill levels.</p>
           <a [href]="'/api/tournaments/' + tid() + '/snapshot'" target="_blank" rel="noopener">Open the data file the website receives</a>
-          <a href="http://localhost:4300" target="_blank" rel="noopener">Open the local copy of the public site</a>
+          <a [href]="localSite()" target="_blank" rel="noopener">Open the local copy of the public site</a>
         </section>
       </div>
     }
@@ -153,6 +154,11 @@ export class PublishPage {
 
   protected tid(): number {
     return Number(this.id());
+  }
+
+  /** The laptop's copy of the public site (live data, every tournament), on this tournament. */
+  protected localSite(): string {
+    return siteUrl(`?t=${this.tid()}`);
   }
 
   private load(): void {

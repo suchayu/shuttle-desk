@@ -5,9 +5,7 @@ import { filter } from 'rxjs';
 import { PublishStatus, Tournament } from 'shared';
 import { TournamentApi } from './api/tournament-api';
 import { PlayApi } from './api/play-api';
-
-/** Where "View public site" goes. Locally the public dev server; on GitHub Pages, your site address. */
-export const PUBLIC_SITE_URL = 'http://localhost:4300';
+import { siteUrl } from './site-url';
 
 /** The admin header from the prototype: ADMIN badge, menu for the open tournament, publish status. */
 @Component({
@@ -21,15 +19,14 @@ export class App {
   private readonly tournaments = inject(TournamentApi);
   private readonly play = inject(PlayApi);
 
-  protected readonly publicSite = PUBLIC_SITE_URL;
+  /** "View public site": the laptop's copy with live data, on the open tournament. */
+  protected publicSite(tid: number | null): string {
+    return siteUrl(tid === null ? '' : `?t=${tid}`);
+  }
 
-  /**
-   * The venue court screen, served by the laptop's backend with live data (/site/). In development the admin
-   * runs on :4200 and the backend on :8080.
-   */
+  /** The venue court screen, from the laptop's copy of the public site. */
   protected courtScreen(tid: number): string {
-    const base = location.port === '4200' ? `${location.protocol}//${location.hostname}:8080` : '';
-    return `${base}/site/#/screen?t=${tid}`;
+    return siteUrl(`screen?t=${tid}`);
   }
   protected readonly tid = signal<number | null>(null);
   protected readonly tournament = signal<Tournament | null>(null);
