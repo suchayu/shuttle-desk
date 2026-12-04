@@ -23,5 +23,33 @@ Options:
 The court screen for a TV connected to the laptop: **Court screen ↗** in the admin header (or
 http://localhost:8080/site/#/screen).
 
+## Printing
+
+Print from Chrome or Edge. Each print page opens in a new tab and brings up the print dialog by itself.
+
+| What | Where | Paper |
+|------|-------|-------|
+| Draw sheets for the boards (one page per flight, or the round-robin grid) | Seeding & byes or Edit draw → **🖨 Print Flight A–D**, **🖨 Print all flights** or **🖨 Print grid** | A4, landscape |
+| Match cards (one match per card) | Seeding & byes → **Print round 1 match cards**; Scoring desk when a match is called | 3 × 5 inch index cards, landscape |
+| Check-in list for a day | Events → **Print check-in list** | Your normal paper size |
+
+**Print dialog settings.** Set these once; the browser remembers them for next time.
+- **Destination:** your printer. Choose **Save as PDF** to keep a copy or to print somewhere else.
+- **Layout:** **Landscape**. The draw sheets and match cards set their own size and orientation, so Paper size and
+  Layout normally fill in by themselves; check they show **A4** (draw sheets) or the index card size (match cards).
+- **More settings → Margins:** **Default**. Don't choose Minimum or Custom: the sheets already leave their own
+  10 mm margin, and a different setting can shrink the page or push it onto two pages.
+- **More settings → Headers and footers:** **off** (unticked). Otherwise the browser adds the date, the page title,
+  the web address and page numbers to every sheet.
+- **More settings → Scale:** **Default** (100%). Each bracket or grid is already sized to fill one page.
+- **More settings → Background graphics:** either is fine. The flight colours and the shaded "same player" boxes in
+  the grid print either way.
+
+**Seeds** are not printed on the draw sheets unless you tick **Print seeds (admin copy, not for the boards)**. You are
+asked to confirm, and every page then says "ADMIN COPY · SEEDS SHOWN · DO NOT POST". Don't put that copy on the boards.
+
+**On the sheets:** places still to be decided are blank lines to write the winner on. In a round-robin grid, unplayed
+boxes and the Total of anyone with no results yet are blank, ready for scores.
+
 See [docs/DEPLOY.md](docs/DEPLOY.md) for publishing results to the website, backups and the full
 tournament-day guide.
