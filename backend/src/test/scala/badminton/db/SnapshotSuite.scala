@@ -129,6 +129,26 @@ class SnapshotSuite extends PostgresSuite:
         assert(remoteLog.contains("Publish results"), remoteLog)
     }
 
+  test("a busy desk still publishes on time: later changes don't restart the batching delay"):
+    withXa { xa =>
+      val (t, _, _, snapshots) = services(xa)
+      val work = Files.createTempDirectory("site-busy")
+      for
+        tid <- t.create(NewTournament("Busy", LocalDate.of(2026, 5, 16))).map(_.toOption.get.id)
+        publisher <- PublishService.create(xa, snapshots, PublishConfig(work, git = false, delay = 2.seconds))
+        _ <- t.setShowOnWebsite(tid, true)
+        _ <- publisher.markChanged
+        _ <- IO.sleep(1300.millis)
+        _ <- publisher.markChanged // another result 1.3 s later joins the same batch
+        _ <- IO.sleep(1000.millis)
+        _ <- publisher.tick // 2.3 s after the first change: due, though only 1 s after the last
+        s <- publisher.status
+      yield
+        assert(s.lastPublishedAt.isDefined, "should have published 2 s after the first change")
+        assertEquals(s.pendingChanges, false)
+        assert(Files.exists(work.resolve("data").resolve("t").resolve(s"$tid.json")))
+    }
+
   test("a failed push is kept and retried; the data file is still written"):
     withXa { xa =>
       val (t, _, _, snapshots) = services(xa)

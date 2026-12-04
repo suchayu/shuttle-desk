@@ -1,6 +1,9 @@
 # Local PostgreSQL for the tournament laptop.
 # Start:  docker compose up -d      Stop:  docker compose down
 # Data is kept in the "pgdata" volume between restarts.
+# The fixed name keeps the same database (volume "badmintontournamentsoftware_pgdata") even if the project
+# folder is renamed or moved; without it Docker names it after the folder and would start an empty one.
+name: badmintontournamentsoftware
 services:
   db:
     image: postgres:17

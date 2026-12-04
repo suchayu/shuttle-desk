@@ -25,7 +25,7 @@ import scala.jdk.CollectionConverters.*
   * @param git
   *   commit and push after writing
   * @param delay
-  *   wait this long after the last change before publishing, to batch changes
+  *   publish this long after the first unpublished change, batching every change made meanwhile
   */
 final case class PublishConfig(snapshotDir: Path, git: Boolean, delay: FiniteDuration)
 
@@ -43,8 +43,9 @@ final case class PublishStatus(
     nextPublishInSeconds: Option[Long]
 )
 
-/** Batched publishing: after a change, wait (default 60 s) for more changes, then write and push once. Keeps
-  * working offline: a failed push is retried on the next tick.
+/** Batched publishing: the first change starts the clock (default 60 s); changes made meanwhile join the same
+  * batch, then everything is written and pushed once. Later changes don't restart the clock, so a busy desk
+  * still publishes on time. Keeps working offline: a failed push is retried on the next tick.
   */
 final class PublishService(
     xa: Transactor[IO],
@@ -57,7 +58,9 @@ final class PublishService(
   private def shown: IO[List[Tournament]] = TournamentRepo.shown.transact(xa)
 
   def markChanged: IO[Unit] =
-    IO.realTimeInstant.flatMap(now => state.update(_.copy(dirty = true, lastChange = Some(now))))
+    IO.realTimeInstant.flatMap(now =>
+      state.update(s => if s.dirty then s else s.copy(dirty = true, lastChange = Some(now)))
+    )
 
   def status: IO[PublishStatus] =
     for
@@ -139,6 +142,7 @@ object PublishService:
   final case class State(
       dirty: Boolean = false,
       paused: Boolean = false,
+      /** When the batch waiting to be published started (its first change). */
       lastChange: Option[Instant] = None,
       lastPublished: Option[Instant] = None,
       pushPending: Boolean = false,

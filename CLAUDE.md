@@ -140,7 +140,7 @@ frontend/            Angular 22 workspace (Vitest for tests, angular-eslint)
   projects/public/   Public site (GitHub Pages, hash URLs), dev server :4300; reads data/tournaments.json
                      (tournament picker) and data/t/<id>.json; the chosen tournament is ?t=<id> in the URL
   projects/shared/   Models and helpers used by both apps (imported as 'shared')
-scripts/             start.ps1, backup.ps1, restore.ps1 (tournament-day helpers)
+scripts/             start.ps1, backup.ps1, restore.ps1 (tournament-day helpers); "Start Shuttle Desk.cmd" runs start.ps1
 docs/DEPLOY.md       GitHub Pages setup and tournament-day guide
 .github/workflows/pages.yml   Builds the public site from main + results from the live-data branch
 ```
@@ -183,7 +183,8 @@ Key design points:
   `Progression.resolve` fills in players from results. A played match whose players change is
   reset and marked "needs replay".
 - The backend writes the public snapshots (`SnapshotService`) after changes, batched
-  (`PublishService`, default 60 s): one file per tournament switched on with "Show on website"
+  (`PublishService`, default 60 s from the first unpublished change; later changes join that batch, so a busy
+  desk never holds publishing back): one file per tournament switched on with "Show on website"
   (`tournaments.show_on_website`, off by default) plus the picker list; switched-off tournaments'
   files are deleted. The website opens on today's tournament, else the next upcoming, else the most
   recent. With `PUBLISH_GIT=true` it amends and force-pushes the `live-data` branch.
@@ -202,8 +203,11 @@ Database (run from repo root):
 - Connection settings come from `DB_URL`, `DB_USER`, `DB_PASSWORD` (defaults match docker-compose).
 - Migrations run automatically on backend startup via Flyway.
 
-Whole app for tournament day: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`
-(see docs/DEPLOY.md for publishing and backups).
+Whole app for tournament day: double-click `Start Shuttle Desk.cmd`, or
+`powershell -ExecutionPolicy Bypass -File scripts\start.ps1` (starts Docker and the database, stops a copy still
+holding port 8080, publishes from a sibling `shuttle-desk-data` folder if present; options `-rebuild`, `-screen-lan`,
+`-no-publish`; see docs/DEPLOY.md for publishing and backups). `docker-compose.yml` pins the project name, so the
+database volume stays the same if the folder is renamed.
 
 Backend (run from `backend/`):
 - `sbt run` — start the API at http://127.0.0.1:8080 (`HTTP_PORT` to change); only one sbt

@@ -32,7 +32,9 @@ website on GitHub Pages only receives a results file.
 
    The laptop pushes only when the published results changed, so GitHub builds the website only when there
    is something new (a build takes about 2 minutes).
-4. **Tell the backend to publish there.** Before starting the backend:
+4. **Tell the backend to publish there.** Name the folder `shuttle-desk-data` and put it next to the project
+   folder: the start script (`Start Shuttle Desk.cmd` / `scripts\start.ps1`) then publishes from it by itself
+   (`PUBLISH_GIT=true`, `PUBLISH_DELAY_SECONDS=300`). Anywhere else, set it before starting:
 
    ```powershell
    $env:PUBLISH_DIR = "C:\path\to\site-data"
@@ -44,15 +46,16 @@ website on GitHub Pages only receives a results file.
 5. **Optional, Cloudflare.** Point your own domain at GitHub Pages through Cloudflare (free plan):
    add a CNAME record to `<you>.github.io` and set the custom domain in *Settings → Pages*.
 
-The site is at `https://<you>.github.io/<repo>/`. Results appear about 1–2 minutes after the scorer
-saves them: the laptop waits up to 60 s to batch changes, then GitHub takes about a minute to update.
+The site is at `https://<you>.github.io/<repo>/`. Results appear at most `PUBLISH_DELAY_SECONDS` after the
+scorer saves them (5 min with the start script; changes made meanwhile go in the same batch, and a busy desk
+doesn't hold it back), plus about 2 minutes for GitHub to build the site.
 
 ## Tournament day
 
-1. Start Docker Desktop.
-2. Start everything: `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`
-3. Open the admin app at **http://localhost:8080**.
-4. Start automatic backups in a second window (e.g. to a USB stick or OneDrive folder):
+1. Double-click **Start Shuttle Desk.cmd** (or run `powershell -ExecutionPolicy Bypass -File scripts\start.ps1`).
+   It starts Docker Desktop and the database, stops a copy of the app left running, and starts publishing.
+2. The admin app opens at **http://localhost:8080** when it is ready.
+3. Start automatic backups in a second window (e.g. to a USB stick or OneDrive folder):
    `powershell -ExecutionPolicy Bypass -File scripts\backup.ps1 -Folder "D:\Backups" -EveryMinutes 5`
 
 In the admin app:
@@ -133,4 +136,4 @@ a click. Edge has the most natural voices. For each player choose how the name i
 | `SCREEN_LAN_PORT` | not set | If set (e.g. `8081`), also serve the court screen read-only on the local network |
 | `PUBLISH_DIR` | `../site-data` | Where `data/` (tournament list + one file per shown tournament) is written (default: a local folder the backend serves at /data for the local public site) |
 | `PUBLISH_GIT` | `false` | Commit and push after writing |
-| `PUBLISH_DELAY_SECONDS` | `60` | Wait after the last change before publishing |
+| `PUBLISH_DELAY_SECONDS` | `60` (start script: `300`) | Publish this long after the first unpublished change; later changes join the same batch |

@@ -5,20 +5,26 @@ court screen and the public results website.
 
 ## Start the app (tournament day)
 
-1. Start **Docker Desktop** and wait until it says it is running.
-2. Open PowerShell in this project folder and run:
+Double-click **Start Shuttle Desk.cmd** in the project folder. It:
 
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts\start.ps1
-   ```
+1. starts Docker Desktop if it isn't running, then the database;
+2. stops any copy of the app that is still running (whatever holds port 8080), so it is safe to run again;
+3. builds the admin app and public site if they haven't been built yet;
+4. publishes results to the website if the results folder `shuttle-desk-data` sits next to the project folder
+   (see [docs/DEPLOY.md](docs/DEPLOY.md));
+5. starts the app and opens **http://localhost:8080** (the admin app) in the browser when it is ready.
 
-3. When it says the server started, open **http://localhost:8080** (the admin app).
+Keep that window open while the tournament runs; press **Ctrl+C** in it to stop the app.
 
-Keep that PowerShell window open while the tournament runs; press **Ctrl+C** in it to stop the app.
+The same from PowerShell in the project folder, with options:
 
-Options:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -rebuild
+```
+
 - `-rebuild`: rebuild the admin app and public site first (after updating the code).
 - `-screen-lan`: also show the court screen to TVs on the venue Wi-Fi at `http://<laptop IP>:8081`.
+- `-no-publish`: don't push results to the website from this run.
 
 The court screen for a TV connected to the laptop: **Court screen ↗** in the admin header (or
 http://localhost:8080/site/#/screen).
