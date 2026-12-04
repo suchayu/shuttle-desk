@@ -20,11 +20,18 @@ website on GitHub Pages only receives a results file.
    git clone https://github.com/<you>/<repo>.git site-data
    cd site-data
    git switch --orphan live-data
-   git commit --allow-empty -m "Results branch"
+   git checkout main -- .github/workflows/pages.yml
+   git commit -m "Results branch"
    git push -u origin live-data
    ```
 
-   `site-data` is the folder the laptop writes results into. Keep it.
+   `site-data` is the folder the laptop writes results into. Keep it. The branch keeps a copy of the
+   website workflow: GitHub only starts a build for a push whose commit contains it. If you change
+   `.github/workflows/pages.yml` on `main`, copy it here too (`git checkout origin/main -- .github/workflows/pages.yml`,
+   then `git commit --amend --no-edit` and `git push --force`).
+
+   The laptop pushes only when the published results changed, so GitHub builds the website only when there
+   is something new (a build takes about 2 minutes).
 4. **Tell the backend to publish there.** Before starting the backend:
 
    ```powershell

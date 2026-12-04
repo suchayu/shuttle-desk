@@ -3,6 +3,9 @@
 # - The site code comes from the main branch (frontend/projects/public).
 # - The results come from the "live-data" branch, which the scorer's laptop overwrites
 #   (data/tournaments.json and data/t/<id>.json) every time it publishes. See docs/DEPLOY.md.
+# - GitHub only starts a build for a branch whose own commit has this file, so a copy of it is also kept
+#   in the live-data branch. After changing this file, copy it there too (docs/DEPLOY.md).
+#   The laptop pushes only when the results changed, so a build runs only when there is something new.
 name: Deploy public site
 
 on:
@@ -47,8 +50,10 @@ jobs:
         # data/tournaments.json (the tournament picker) and data/t/<id>.json (one file per tournament)
         run: |
           git fetch --depth 1 origin live-data || echo "No live-data branch yet"
-          if git rev-parse --verify origin/live-data >/dev/null 2>&1; then
+          if git cat-file -e origin/live-data:data 2>/dev/null; then
             git --work-tree=frontend/dist/public/browser checkout origin/live-data -- data
+          else
+            echo "No results published yet; deploying the site without data"
           fi
 
       - uses: actions/configure-pages@v5

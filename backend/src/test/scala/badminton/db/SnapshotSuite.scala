@@ -105,7 +105,22 @@ class SnapshotSuite extends PostgresSuite:
           new String(p.getInputStream.readAllBytes()).trim
         }
         remoteLog <- log
+        pushed = IO.blocking {
+          val p = new ProcessBuilder("git", "-C", remote.toString, "log", "--all", "--format=%H")
+            .redirectErrorStream(true)
+            .start()
+          new String(p.getInputStream.readAllBytes()).trim
+        }
+        first <- pushed
+        again <- publisher.publishNow // nothing changed: no new commit, no push, no website build
+        second <- pushed
+        _ <- t.update(tid, NewTournament("Publish (renamed)", LocalDate.of(2026, 5, 16)))
+        _ <- publisher.publishNow
+        third <- pushed
       yield
+        assertEquals(second, first, "an unchanged publish must not push")
+        assertEquals(again.lastError, None)
+        assertNotEquals(third, first, "a real change is pushed")
         assert(early.pendingChanges, "should still be waiting to batch")
         assertEquals(early.lastPublishedAt, None)
         assert(Files.exists(work.resolve("data").resolve("tournaments.json")))

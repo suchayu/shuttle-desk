@@ -6,6 +6,7 @@ import cats.effect.{IO, Ref}
 import cats.syntax.all.*
 import doobie.*
 import doobie.implicits.*
+import io.circe.Json
 
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path, StandardCopyOption}
@@ -105,10 +106,8 @@ final class PublishService(
       files <- ts.traverse(t => snapshots.build(t.id).map(_.map(t.id -> _)))
       data = cfg.snapshotDir.resolve("data")
       _ <- IO.blocking {
-        files.flatten.foreach((id, json) =>
-          writeAtomically(data.resolve("t").resolve(s"$id.json"), json.spaces2)
-        )
-        writeAtomically(data.resolve("tournaments.json"), SnapshotService.index(ts, today).spaces2)
+        files.flatten.foreach((id, json) => writeIfChanged(data.resolve("t").resolve(s"$id.json"), json))
+        writeIfChanged(data.resolve("tournaments.json"), SnapshotService.index(ts, today))
         removeStale(data.resolve("t"), ts.map(_.id).toSet)
         Files.deleteIfExists(data.resolve("tournament.json")) // single-tournament file from earlier versions
       }
@@ -149,6 +148,19 @@ object PublishService:
 
   def create(xa: Transactor[IO], snapshots: SnapshotService, cfg: PublishConfig): IO[PublishService] =
     Ref.of[IO, State](State()).map(new PublishService(xa, snapshots, cfg, _))
+
+  /** True when the file already holds the same data apart from its "generatedAt" time. */
+  def sameIgnoringTime(existing: String, next: Json): Boolean =
+    def strip(j: Json) = j.mapObject(_.remove("generatedAt"))
+    io.circe.parser.parse(existing).toOption.exists(old => strip(old) == strip(next))
+
+  /** Writes the file only when its data changed, so "Results as of" keeps the time of the last real change
+    * and an unchanged publish leaves nothing for git to commit (no push, no website build).
+    */
+  def writeIfChanged(target: Path, json: Json): Unit =
+    val unchanged =
+      Files.exists(target) && sameIgnoringTime(Files.readString(target, StandardCharsets.UTF_8), json)
+    if !unchanged then writeAtomically(target, json.spaces2)
 
   /** Write to a temp file, then rename, so the website never reads a half-written file.
     *
@@ -192,13 +204,27 @@ object PublishService:
     if p.waitFor() == 0 then Right(out)
     else Left(out.linesIterator.toList.lastOption.getOrElse(s"git ${args.head} failed"))
 
-  /** The data branch keeps a single commit that is amended and force-pushed, so history stays small. */
+  /** The data branch keeps a single commit that is amended and force-pushed, so history stays small.
+    *
+    * Commits only when the data changed and pushes only when GitHub does not have that commit yet: every push
+    * starts a website build, so an unchanged publish must not push. A push that failed earlier is still sent.
+    */
   def gitPublish(dir: Path): Either[String, Unit] =
     for
       _ <- run(dir, "add", "-A", "data")
       hasHead = run(dir, "rev-parse", "--verify", "HEAD").isRight
+      staged = run(dir, "diff", "--cached", "--quiet").isLeft // exit 1: something to commit
       msg = s"Publish results ${Instant.now()}"
-      _ <- (if hasHead then run(dir, "commit", "--amend", "-m", msg) else run(dir, "commit", "-m", msg))
-        .orElse(Right("nothing to commit"))
-      _ <- run(dir, "push", "--force", "origin", "HEAD")
+      _ <-
+        if !staged && hasHead then Right("nothing to commit")
+        else if hasHead then run(dir, "commit", "--amend", "-m", msg)
+        else run(dir, "commit", "-m", msg)
+      head = run(dir, "rev-parse", "HEAD").toOption
+      branch = run(dir, "rev-parse", "--abbrev-ref", "HEAD").toOption
+      onGitHub = branch.flatMap(b =>
+        run(dir, "rev-parse", "--verify", "-q", s"refs/remotes/origin/$b").toOption
+      )
+      _ <-
+        if head.isDefined && head == onGitHub then Right("up to date")
+        else run(dir, "push", "--force", "origin", "HEAD")
     yield ()
