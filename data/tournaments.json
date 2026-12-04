@@ -1,0 +1,14 @@
+{
+  "generatedAt" : "2026-12-05T05:58:42.506346900Z",
+  "defaultId" : 5,
+  "tournaments" : [
+    {
+      "id" : 5,
+      "name" : "LRBC S2I Badminton Tournament",
+      "startDate" : "2026-12-05",
+      "endDate" : "2026-12-06",
+      "venue" : "LRBC",
+      "when" : "today"
+    }
+  ]
+}
