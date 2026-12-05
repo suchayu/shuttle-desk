@@ -111,7 +111,7 @@ import { CARD_OFFSET_MAX, CardOffset, clampOffset, loadCardOffset, saveCardOffse
       width: 5in;
       height: 3in;
       box-sizing: border-box;
-      padding: 0.22in 0.25in 0.22in 0.45in;
+      padding: 0.22in 0.25in 0.22in 0.5in;
       background: #fff;
       overflow: hidden;
       page-break-after: always;
