@@ -68,7 +68,7 @@ In the admin app:
 | Print each day's check-in list (players by last name, with their events that day) | Events → Print check-in list |
 | Seed each event: drag players into order (or use the arrows), mark byes | Seeding & byes |
 | Before re-importing registrations: save every event's seeding to compare afterwards. A saved order is kept on re-import; new entries go at the bottom of their event | Seeding & byes → ⬇ Download seeding (CSV) |
-| Print the draw sheets for the boards (A4 landscape, one page per flight or the grid; no seeds unless "Print seeds" is ticked). In the print dialog set Margins to Default and untick Headers and footers once | Seeding & byes or Edit draw → 🖨 Print |
+| Print the draw sheets for the boards (A4 landscape, one page per flight or the grid; no seeds unless "Print seeds" is ticked). In the print dialog set Margins to Default and untick Headers and footers once. Text cut at one edge? Move it with **Sheet position** at the top of the print tab (1 mm steps, remembered on the laptop) | Seeding & byes or Edit draw → 🖨 Print |
 | Check the lists | Entries |
 | Re-seed or reorder, set byes, set round-robin scoring, then **Lock draw** | Seeding & draws |
 | Call matches to courts (prints the 3 × 5 match card), type in returned cards | Scoring desk |

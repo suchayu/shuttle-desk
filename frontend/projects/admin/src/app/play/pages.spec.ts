@@ -6,7 +6,7 @@ import { Type } from '@angular/core';
 import { DrawsPage } from '../draws/draws-page';
 import { DeskPage } from '../desk/desk-page';
 import { MatchCardsPage } from '../print/match-cards-page';
-import { CARD_OFFSET_KEY, loadCardOffset, saveCardOffset } from '../print/card-offset';
+import { CARD_OFFSET_KEY, loadPrintOffset, offsetText, savePrintOffset } from '../print/print-offset';
 import { EditDrawPage } from '../edit/edit-draw-page';
 import { draw, match } from './test-data';
 import { resultText } from './routing';
@@ -378,11 +378,11 @@ describe('MatchCardsPage', () => {
     expect(card.style.getPropertyValue('--mc-x')).toBe('2mm');
     expect(card.style.getPropertyValue('--mc-y')).toBe('-1mm');
     expect(el.querySelector('.pos-val')?.textContent).toContain('2 mm right, 1 mm up');
-    expect(loadCardOffset()).toEqual({ x: 2, y: -1 });
+    expect(loadPrintOffset(CARD_OFFSET_KEY)).toEqual({ x: 2, y: -1 });
 
     button(el, 'Reset').click();
     fixture.detectChanges();
-    expect(loadCardOffset()).toEqual({ x: 0, y: 0 });
+    expect(loadPrintOffset(CARD_OFFSET_KEY)).toEqual({ x: 0, y: 0 });
     printSpy.mockRestore();
   });
 });
@@ -391,10 +391,12 @@ describe('card position', () => {
   it('keeps the saved offset within ±10 mm and survives bad data', () => {
     const store = new Map<string, string>();
     const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
-    saveCardOffset({ x: 25, y: -3.4 }, storage);
-    expect(loadCardOffset(storage)).toEqual({ x: 10, y: -3 });
+    savePrintOffset(CARD_OFFSET_KEY, { x: 25, y: -3.4 }, storage);
+    expect(loadPrintOffset(CARD_OFFSET_KEY, storage)).toEqual({ x: 10, y: -3 });
     store.set(CARD_OFFSET_KEY, 'not json');
-    expect(loadCardOffset(storage)).toEqual({ x: 0, y: 0 });
+    expect(loadPrintOffset(CARD_OFFSET_KEY, storage)).toEqual({ x: 0, y: 0 });
+    expect(offsetText({ x: 0, y: 0 })).toBe('as designed');
+    expect(offsetText({ x: -3, y: 2 })).toBe('3 mm left, 2 mm down');
   });
 });
 

@@ -1,9 +1,11 @@
+import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { DrawSheetsPrintPage } from './draw-sheets-print-page';
 import { draw, match } from '../play/test-data';
+import { A4_OFFSET_KEY, CARD_OFFSET_KEY, loadPrintOffset } from './print-offset';
 
 const flightMatches = [
   match(),
@@ -82,5 +84,23 @@ describe('DrawSheetsPrintPage', () => {
     // No results yet: unplayed cells and the total are blank boxes to write in, not – or 0.
     expect(el.querySelector('.rr-table tbody')?.textContent).not.toContain('–');
     expect(Array.from(el.querySelectorAll('.tot')).map((t) => t.textContent?.trim())).toEqual(['', '']);
+  });
+
+  it('moves every page with the sheet position buttons, saved apart from the match card position', async () => {
+    localStorage.removeItem(A4_OFFSET_KEY);
+    localStorage.setItem(CARD_OFFSET_KEY, JSON.stringify({ x: 4, y: 0 }));
+    const { el } = await open({});
+    const click = (label: string) => (el.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement).click();
+    click('Move left');
+    click('Move down');
+    TestBed.inject(ApplicationRef).tick();
+    const pages = Array.from(el.querySelectorAll<HTMLElement>('.dp-page'));
+    expect(pages.map((p) => p.style.getPropertyValue('--dp-x'))).toEqual(['-1mm', '-1mm']);
+    expect(pages.map((p) => p.style.getPropertyValue('--dp-y'))).toEqual(['1mm', '1mm']);
+    expect(el.querySelector('.pos-val')?.textContent).toContain('1 mm left, 1 mm down');
+    expect(loadPrintOffset(A4_OFFSET_KEY)).toEqual({ x: -1, y: 1 });
+    expect(loadPrintOffset(CARD_OFFSET_KEY)).toEqual({ x: 4, y: 0 });
+    localStorage.removeItem(A4_OFFSET_KEY);
+    localStorage.removeItem(CARD_OFFSET_KEY);
   });
 });

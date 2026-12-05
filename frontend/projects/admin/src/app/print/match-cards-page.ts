@@ -3,7 +3,8 @@ import { DatePipe } from '@angular/common';
 import { MatchView } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { errorMessage } from '../api/error-message';
-import { CARD_OFFSET_MAX, CardOffset, clampOffset, loadCardOffset, saveCardOffset } from './card-offset';
+import { CARD_OFFSET_KEY, loadPrintOffset } from './print-offset';
+import { PrintPosition } from './print-position';
 
 /**
  * Printable match cards on 3 x 5 inch index cards, one match per card (landscape).
@@ -12,23 +13,13 @@ import { CARD_OFFSET_MAX, CardOffset, clampOffset, loadCardOffset, saveCardOffse
  */
 @Component({
   selector: 'app-match-cards-page',
-  imports: [DatePipe],
+  imports: [DatePipe, PrintPosition],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="no-print toolbar">
       <span>{{ cards().length }} match card{{ cards().length === 1 ? '' : 's' }} · 3 × 5 in index cards, landscape.</span>
       <button type="button" (click)="print()">Print</button>
-      <span class="pos" role="group" aria-label="Card position">
-        <span>Card position:</span>
-        <button type="button" (click)="nudge(-1, 0)" [disabled]="offset().x <= -max" aria-label="Move left">◀</button>
-        <button type="button" (click)="nudge(1, 0)" [disabled]="offset().x >= max" aria-label="Move right">▶</button>
-        <button type="button" (click)="nudge(0, -1)" [disabled]="offset().y <= -max" aria-label="Move up">▲</button>
-        <button type="button" (click)="nudge(0, 1)" [disabled]="offset().y >= max" aria-label="Move down">▼</button>
-        <span class="pos-val">{{ positionText() }}</span>
-        @if (offset().x !== 0 || offset().y !== 0) {
-          <button type="button" (click)="resetOffset()">Reset</button>
-        }
-      </span>
+      <app-print-position label="Card position" [storageKey]="offsetKey" [(offset)]="offset" />
       @if (error(); as msg) {
         <span class="error">{{ msg }}</span>
       }
@@ -94,16 +85,6 @@ import { CARD_OFFSET_MAX, CardOffset, clampOffset, loadCardOffset, saveCardOffse
       padding: 12px 16px;
       background: #fff;
       border-bottom: 1px solid #ddd;
-    }
-    .pos {
-      display: inline-flex;
-      gap: 4px;
-      align-items: center;
-      margin-left: 8px;
-    }
-    .pos-val {
-      min-width: 150px;
-      color: #555;
     }
     /* The card is 5 x 3 in; the content sits inside a margin, wider on the left (printers often can't print near
        that edge), and moves by the saved card position. Moving the content (not the card) never adds a page. */
@@ -240,8 +221,8 @@ export class MatchCardsPage {
 
   protected readonly cards = signal<MatchView[]>([]);
   protected readonly error = signal<string | null>(null);
-  protected readonly offset = signal<CardOffset>(loadCardOffset());
-  protected readonly max = CARD_OFFSET_MAX;
+  protected readonly offsetKey = CARD_OFFSET_KEY;
+  protected readonly offset = signal(loadPrintOffset(CARD_OFFSET_KEY));
 
   constructor() {
     effect(() => {
@@ -262,26 +243,6 @@ export class MatchCardsPage {
 
   protected games(m: MatchView): number[] {
     return Array.from({ length: m.format.games }, (_, i) => i + 1);
-  }
-
-  /** Move the print on the card by 1 mm; saved on this laptop for the next cards. */
-  protected nudge(dx: number, dy: number): void {
-    const o = this.offset();
-    const next = { x: clampOffset(o.x + dx), y: clampOffset(o.y + dy) };
-    this.offset.set(next);
-    saveCardOffset(next);
-  }
-
-  protected resetOffset(): void {
-    this.offset.set({ x: 0, y: 0 });
-    saveCardOffset({ x: 0, y: 0 });
-  }
-
-  protected positionText(): string {
-    const { x, y } = this.offset();
-    const h = x === 0 ? '' : `${Math.abs(x)} mm ${x > 0 ? 'right' : 'left'}`;
-    const v = y === 0 ? '' : `${Math.abs(y)} mm ${y > 0 ? 'down' : 'up'}`;
-    return [h, v].filter(Boolean).join(', ') || 'as designed';
   }
 
   protected print(): void {

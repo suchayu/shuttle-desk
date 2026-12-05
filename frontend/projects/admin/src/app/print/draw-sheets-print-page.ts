@@ -4,6 +4,8 @@ import { BracketSheet, FLIGHT_COLORS, MatchView, RoundRobinGrid, flightSheets } 
 import { PlayApi } from '../api/play-api';
 import { TournamentApi } from '../api/tournament-api';
 import { errorMessage } from '../api/error-message';
+import { A4_OFFSET_KEY, loadPrintOffset } from './print-offset';
+import { PrintPosition } from './print-position';
 
 /**
  * Printable draw sheets for one event, A4 landscape, one page per flight (or the round-robin grid on one
@@ -14,12 +16,13 @@ import { errorMessage } from '../api/error-message';
  */
 @Component({
   selector: 'app-draw-sheets-print-page',
-  imports: [BracketSheet, RoundRobinGrid],
+  imports: [BracketSheet, RoundRobinGrid, PrintPosition],
   encapsulation: ViewEncapsulation.None,
   template: `
     <div class="no-print dp-toolbar">
       <span>{{ pageCount() }} page{{ pageCount() === 1 ? '' : 's' }} · A4 landscape · one page per {{ roundRobin() ? 'grid' : 'flight' }}</span>
       <button type="button" (click)="print()" [disabled]="!ready()">Print</button>
+      <app-print-position label="Sheet position" [storageKey]="offsetKey" [(offset)]="offset" />
       @if (withSeeds()) {
         <span class="dp-warn">⚠ Seeds are printed on this copy. It is for the admin only: don't post it on the boards.</span>
       }
@@ -29,17 +32,20 @@ import { errorMessage } from '../api/error-message';
     </div>
     @if (ready()) {
       @if (roundRobin()) {
-        <section class="dp-page">
+        <section class="dp-page" [style.--dp-x]="offset().x + 'mm'" [style.--dp-y]="offset().y + 'mm'">
+          <div class="dp-in">
           <header class="dp-head">
             <div class="dp-title"><span><b>{{ eventName() }}</b> · Round robin <span class="dp-sub">(everyone plays everyone)</span></span></div>
           </header>
           <div class="dp-body dp-rr" [style.--rr-col]="rrColWidth()">
             <lib-round-robin-grid [matches]="eventMatches()" [withdrawn]="withdrawn()" [forPrint]="true" />
           </div>
+          </div>
         </section>
       } @else {
         @for (s of sheets(); track s.flight) {
-          <section class="dp-page">
+          <section class="dp-page" [style.--dp-x]="offset().x + 'mm'" [style.--dp-y]="offset().y + 'mm'">
+            <div class="dp-in">
             <header class="dp-head">
               <div class="dp-title">
                 <span class="dp-flight" [style.background]="colors[s.flight]">{{ s.flight }}</span>
@@ -58,6 +64,7 @@ import { errorMessage } from '../api/error-message';
                 <lib-bracket-sheet [columns]="third" [color]="colors[s.flight]" label="Third-place match" [fit]="true" />
               </div>
             }
+            </div>
           </section>
         }
       }
@@ -92,15 +99,14 @@ import { errorMessage } from '../api/error-message';
     .dp-error {
       color: #b42318;
     }
-    /* A4 landscape (297 x 210 mm; a hair short so no blank page follows), with its own 10 mm margin. */
+    /* A4 landscape (297 x 210 mm; a hair short so no blank page follows), with its own margin: 10 mm, and 0.5 in
+       on the left (printers often can't print near that edge). The content moves by the saved sheet position;
+       moving the content (not the page) never adds a page. */
     .dp-page {
       width: 297mm;
       height: 209mm;
-      padding: 10mm;
+      padding: 10mm 10mm 10mm 0.5in;
       box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      gap: 2mm;
       background: #fff;
       margin: 8mm auto;
       box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
@@ -109,6 +115,13 @@ import { errorMessage } from '../api/error-message';
     }
     .dp-page:last-child {
       break-after: auto;
+    }
+    .dp-in {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      transform: translate(var(--dp-x, 0), var(--dp-y, 0));
     }
     .dp-head {
       display: flex;
@@ -235,6 +248,8 @@ export class DrawSheetsPrintPage {
   readonly seeds = input<string | undefined>(undefined);
 
   protected readonly colors = FLIGHT_COLORS;
+  protected readonly offsetKey = A4_OFFSET_KEY;
+  protected readonly offset = signal(loadPrintOffset(A4_OFFSET_KEY));
   protected readonly error = signal<string | null>(null);
   protected readonly ready = signal(false);
   protected readonly eventName = signal('');
