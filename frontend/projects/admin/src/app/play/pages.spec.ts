@@ -6,6 +6,7 @@ import { Type } from '@angular/core';
 import { DrawsPage } from '../draws/draws-page';
 import { DeskPage } from '../desk/desk-page';
 import { MatchCardsPage } from '../print/match-cards-page';
+import { CARD_OFFSET_KEY, loadCardOffset, saveCardOffset } from '../print/card-offset';
 import { EditDrawPage } from '../edit/edit-draw-page';
 import { draw, match } from './test-data';
 import { resultText } from './routing';
@@ -358,6 +359,42 @@ describe('MatchCardsPage', () => {
     expect(cards[0].querySelector('.mc-foot')?.textContent).toContain('Change ends after each game, and at 11 in game 3.');
     expect(cards[1].querySelector('.mc-foot')?.textContent).toContain('Change ends at 15.');
     printSpy.mockRestore();
+  });
+
+  it('moves the print on the card with the card position buttons and remembers it', async () => {
+    localStorage.removeItem(CARD_OFFSET_KEY);
+    const printSpy = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    const { fixture, http, el } = await setup(MatchCardsPage, { tid: '1', ids: '1' });
+    http.expectOne((r) => r.url === '/api/tournaments/1/matches').flush([match({ court: 4 })]);
+    await fixture.whenStable();
+    expect(el.querySelector('.pos-val')?.textContent).toContain('as designed');
+
+    const click = (label: string) => (el.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement).click();
+    click('Move right');
+    click('Move right');
+    click('Move up');
+    fixture.detectChanges();
+    const card = el.querySelector('.mc') as HTMLElement;
+    expect(card.style.getPropertyValue('--mc-x')).toBe('2mm');
+    expect(card.style.getPropertyValue('--mc-y')).toBe('-1mm');
+    expect(el.querySelector('.pos-val')?.textContent).toContain('2 mm right, 1 mm up');
+    expect(loadCardOffset()).toEqual({ x: 2, y: -1 });
+
+    button(el, 'Reset').click();
+    fixture.detectChanges();
+    expect(loadCardOffset()).toEqual({ x: 0, y: 0 });
+    printSpy.mockRestore();
+  });
+});
+
+describe('card position', () => {
+  it('keeps the saved offset within ±10 mm and survives bad data', () => {
+    const store = new Map<string, string>();
+    const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
+    saveCardOffset({ x: 25, y: -3.4 }, storage);
+    expect(loadCardOffset(storage)).toEqual({ x: 10, y: -3 });
+    store.set(CARD_OFFSET_KEY, 'not json');
+    expect(loadCardOffset(storage)).toEqual({ x: 0, y: 0 });
   });
 });
 

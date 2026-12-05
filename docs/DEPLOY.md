@@ -85,6 +85,8 @@ itself and sends everything when the connection is back.
 
 **Printing match cards.** Load 3 × 5 in index cards in the printer's manual tray and choose paper size
 "3 × 5 in" / "Index card", landscape, margins none. Cards open in a new tab and print automatically.
+If the printer puts the print off-centre (text cut at one edge), use **Card position** at the top of the card
+tab to move it left/right or up/down in 1 mm steps and print again; the laptop remembers it for later cards.
 
 **Courts and rest time (Scoring desk).** Pick the court in the queue before pressing **Call** (it suggests
 the first free court); **Move to court** moves a match that is already on court and reprints its card.

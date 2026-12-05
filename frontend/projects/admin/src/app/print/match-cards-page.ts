@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { MatchView } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { errorMessage } from '../api/error-message';
+import { CARD_OFFSET_MAX, CardOffset, clampOffset, loadCardOffset, saveCardOffset } from './card-offset';
 
 /**
  * Printable match cards on 3 x 5 inch index cards, one match per card (landscape).
@@ -17,12 +18,24 @@ import { errorMessage } from '../api/error-message';
     <div class="no-print toolbar">
       <span>{{ cards().length }} match card{{ cards().length === 1 ? '' : 's' }} · 3 × 5 in index cards, landscape.</span>
       <button type="button" (click)="print()">Print</button>
+      <span class="pos" role="group" aria-label="Card position">
+        <span>Card position:</span>
+        <button type="button" (click)="nudge(-1, 0)" [disabled]="offset().x <= -max" aria-label="Move left">◀</button>
+        <button type="button" (click)="nudge(1, 0)" [disabled]="offset().x >= max" aria-label="Move right">▶</button>
+        <button type="button" (click)="nudge(0, -1)" [disabled]="offset().y <= -max" aria-label="Move up">▲</button>
+        <button type="button" (click)="nudge(0, 1)" [disabled]="offset().y >= max" aria-label="Move down">▼</button>
+        <span class="pos-val">{{ positionText() }}</span>
+        @if (offset().x !== 0 || offset().y !== 0) {
+          <button type="button" (click)="resetOffset()">Reset</button>
+        }
+      </span>
       @if (error(); as msg) {
         <span class="error">{{ msg }}</span>
       }
     </div>
     @for (m of cards(); track m.id) {
-      <article class="mc">
+      <article class="mc" [style.--mc-x]="offset().x + 'mm'" [style.--mc-y]="offset().y + 'mm'">
+        <div class="mc-in">
         <div class="mc-head">
           <div class="mc-title">
             <span class="mc-event">{{ m.eventName }}</span>
@@ -60,6 +73,7 @@ import { errorMessage } from '../api/error-message';
           <b>Winner</b><span class="line grow"></span><b>Initials</b><span class="line short"></span>/<span class="line short"></span>
         </div>
         <div class="mc-foot"><b>{{ m.format.changeEnds }}.</b> Both sides check the score, then bring this card to the desk.</div>
+        </div>
       </article>
     }
   `,
@@ -81,15 +95,24 @@ import { errorMessage } from '../api/error-message';
       background: #fff;
       border-bottom: 1px solid #ddd;
     }
+    .pos {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      margin-left: 8px;
+    }
+    .pos-val {
+      min-width: 150px;
+      color: #555;
+    }
+    /* The card is 5 x 3 in; the content sits inside a margin, wider on the left (printers often can't print near
+       that edge), and moves by the saved card position. Moving the content (not the card) never adds a page. */
     .mc {
       width: 5in;
       height: 3in;
       box-sizing: border-box;
-      padding: 0.22in 0.25in;
+      padding: 0.22in 0.25in 0.22in 0.45in;
       background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
       overflow: hidden;
       page-break-after: always;
       break-after: page;
@@ -100,6 +123,13 @@ import { errorMessage } from '../api/error-message';
     .mc:last-of-type {
       page-break-after: auto;
       break-after: auto;
+    }
+    .mc-in {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transform: translate(var(--mc-x, 0), var(--mc-y, 0));
     }
     .mc-head {
       display: flex;
@@ -210,6 +240,8 @@ export class MatchCardsPage {
 
   protected readonly cards = signal<MatchView[]>([]);
   protected readonly error = signal<string | null>(null);
+  protected readonly offset = signal<CardOffset>(loadCardOffset());
+  protected readonly max = CARD_OFFSET_MAX;
 
   constructor() {
     effect(() => {
@@ -230,6 +262,26 @@ export class MatchCardsPage {
 
   protected games(m: MatchView): number[] {
     return Array.from({ length: m.format.games }, (_, i) => i + 1);
+  }
+
+  /** Move the print on the card by 1 mm; saved on this laptop for the next cards. */
+  protected nudge(dx: number, dy: number): void {
+    const o = this.offset();
+    const next = { x: clampOffset(o.x + dx), y: clampOffset(o.y + dy) };
+    this.offset.set(next);
+    saveCardOffset(next);
+  }
+
+  protected resetOffset(): void {
+    this.offset.set({ x: 0, y: 0 });
+    saveCardOffset({ x: 0, y: 0 });
+  }
+
+  protected positionText(): string {
+    const { x, y } = this.offset();
+    const h = x === 0 ? '' : `${Math.abs(x)} mm ${x > 0 ? 'right' : 'left'}`;
+    const v = y === 0 ? '' : `${Math.abs(y)} mm ${y > 0 ? 'down' : 'up'}`;
+    return [h, v].filter(Boolean).join(', ') || 'as designed';
   }
 
   protected print(): void {
