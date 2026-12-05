@@ -96,6 +96,11 @@ import { errorMessage } from '../api/error-message';
       margin: 12px auto;
       border: 1px dashed #999;
     }
+    /* No page break after the last card, or the printer feeds a blank card. */
+    .mc:last-of-type {
+      page-break-after: auto;
+      break-after: auto;
+    }
     .mc-head {
       display: flex;
       justify-content: space-between;
