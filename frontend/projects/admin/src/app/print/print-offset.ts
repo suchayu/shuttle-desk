@@ -10,6 +10,8 @@ export interface PrintOffset {
 
 /** Match cards (3 x 5 in index cards). */
 export const CARD_OFFSET_KEY = 'shuttle-desk.card-offset';
+/** A4 check-in list (portrait). */
+export const CHECKIN_OFFSET_KEY = 'shuttle-desk.checkin-offset';
 /** A4 draw sheets. */
 export const A4_OFFSET_KEY = 'shuttle-desk.a4-offset';
 /** Far enough to fix a badly placed print, not so far it runs off the paper. */
