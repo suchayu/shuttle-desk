@@ -180,6 +180,19 @@ export function flightSheets(
   return sheets;
 }
 
+/**
+ * The sheet with every "Bye" place left blank. For printed Flight B, C and D sheets: there a bye only means the
+ * player came through round 1 or 2 without a match, and the boards read better without it.
+ */
+export function blankByes(sheet: FlightSheet): FlightSheet {
+  const blank = (cols: SheetColumn[]): SheetColumn[] =>
+    cols.map((c) => ({
+      ...c,
+      slots: c.slots.map((sl) => (sl.kind === 'bye' ? { ...sl, name: '', club: '', kind: 'empty' as const } : sl)),
+    }));
+  return { ...sheet, columns: blank(sheet.columns), third: sheet.third ? blank(sheet.third) : null };
+}
+
 // ---- Round robin grid (Excel "Generic Round Robin" sheet) -------------------------------------------------
 
 export interface GridRow {
