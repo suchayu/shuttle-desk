@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, computed, effect, inject, input, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
-import { BracketSheet, FLIGHT_COLORS, MatchView, RoundRobinGrid, flightSheets } from 'shared';
+import { BracketSheet, FLIGHT_COLORS, MatchView, RoundRobinGrid, blankByes, flightSheets } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { TournamentApi } from '../api/tournament-api';
 import { errorMessage } from '../api/error-message';
@@ -265,7 +265,10 @@ export class DrawSheetsPrintPage {
   protected readonly withSeeds = computed(() => this.seeds() === '1');
   protected readonly sheets = computed(() => {
     const seeds = this.seedByName();
-    const all = flightSheets(this.eventMatches(), this.withSeeds() ? (n) => seeds.get(n) : undefined);
+    // Flights B, C and D print no "Bye" (Flight A keeps them: the scorer places byes there by hand).
+    const all = flightSheets(this.eventMatches(), this.withSeeds() ? (n) => seeds.get(n) : undefined).map((s) =>
+      s.flight === 'A' ? s : blankByes(s),
+    );
     const only = (this.flight() ?? '').toUpperCase();
     return only ? all.filter((s) => s.flight === only) : all;
   });

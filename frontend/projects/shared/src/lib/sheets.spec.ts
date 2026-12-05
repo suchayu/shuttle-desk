@@ -1,4 +1,4 @@
-import { GridRow, SheetMatch, flightSheets, padGrid, roundRobinGrid, THIRD_PLACE_CODE } from './sheets';
+import { GridRow, SheetMatch, blankByes, flightSheets, padGrid, roundRobinGrid, THIRD_PLACE_CODE } from './sheets';
 
 const p = (names: string) => ({ names, clubs: 'CBA' });
 
@@ -112,6 +112,27 @@ describe('bracket sheets', () => {
     expect(rows.find((r) => r.names === 'Ann')!.total).toBe(25); // the 30 against Bea does not count
     expect(rows.map((r) => r.names)).toEqual(['Cat', 'Ann', 'Bea']); // finished: ranked, withdrawn last
     expect(roundRobinGrid(rr, [], ['Bea']).find((r) => r.names === 'Bea')!.withdrawn).toBe(true);
+  });
+});
+
+describe('blankByes', () => {
+  it('leaves every "Bye" place blank and keeps players and places to be decided', () => {
+    const draw = eightDraw().map((x) => (x.code === 'C2-2' ? { ...x, aNote: 'Bye' } : x));
+    const c = flightSheets(draw).find((s) => s.flight === 'C')!;
+    expect(c.columns[0].slots.map((s) => s.kind)).toEqual(['player', 'player', 'bye', 'tbd']);
+    const blank = blankByes(c);
+    expect(blank.columns[0].slots.map((s) => [s.kind, s.name])).toEqual([
+      ['player', 'Seed 8'],
+      ['player', 'Seed 5'],
+      ['empty', ''],
+      ['tbd', 'Loser of R1-4'],
+    ]);
+    expect(c.columns[0].slots[2].name).toBe('Bye'); // the original sheet is unchanged
+  });
+
+  it('changes nothing on a sheet without byes', () => {
+    const b = flightSheets(eightDraw()).find((s) => s.flight === 'B')!;
+    expect(blankByes(b)).toEqual(b);
   });
 });
 
