@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheets';
+import { GridRow, SheetMatch, padGrid, roundRobinFinished, roundRobinGrid } from './sheets';
 
 /**
  * The round-robin grid from the Excel sheet: points each player won against each opponent, total, place.
@@ -14,7 +14,7 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
           <tr>
             <th>#</th>
             <th class="left">Player / team</th>
-            @for (r of rows(); track r.names) {
+            @for (r of rows(); track $index) {
               <th>{{ $index + 1 }}</th>
             }
             <th>Total</th>
@@ -22,7 +22,7 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
           </tr>
         </thead>
         <tbody>
-          @for (r of rows(); track r.names; let i = $index) {
+          @for (r of rows(); track $index; let i = $index) {
             <tr [class.lead]="r.place === 1 && finished()" [class.out]="r.withdrawn">
               <td>{{ i + 1 }}</td>
               <td class="left">{{ r.names }} <span class="club">{{ r.clubs }}</span>@if (r.withdrawn) {<span class="wd"> · withdrawn</span>}</td>
@@ -40,7 +40,7 @@ import { GridRow, SheetMatch, roundRobinFinished, roundRobinGrid } from './sheet
                 }
               }
               <td class="tot">{{ forPrint() && !hasResult(r) ? '' : r.total }}</td>
-              <td>{{ r.withdrawn ? '—' : played() ? r.place : '' }}</td>
+              <td>{{ r.withdrawn ? '—' : played() && r.names ? r.place : '' }}</td>
             </tr>
           }
         </tbody>
@@ -86,8 +86,12 @@ export class RoundRobinGrid {
   readonly withdrawn = input<string[]>([]);
   /** Printed sheet: unplayed cells and a total with no results yet are blank boxes to write in (no "–" or 0). */
   readonly forPrint = input(false);
+  /** Printed sheet: at least this many places; the rest are blank rows and columns to write in. */
+  readonly minRows = input(0);
 
-  protected readonly rows = computed(() => roundRobinGrid(this.matches(), this.standings(), this.withdrawn()));
+  protected readonly rows = computed(() =>
+    padGrid(roundRobinGrid(this.matches(), this.standings(), this.withdrawn()), this.minRows()),
+  );
   protected readonly played = computed(() => this.matches().some((m) => m.status === 'Done'));
 
   protected readonly finished = computed(() => roundRobinFinished(this.matches()));

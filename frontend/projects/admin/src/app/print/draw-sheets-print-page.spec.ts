@@ -83,7 +83,11 @@ describe('DrawSheetsPrintPage', () => {
     expect(el.querySelector('.rr-table')?.textContent).toContain('Rahul Kim');
     // No results yet: unplayed cells and the total are blank boxes to write in, not – or 0.
     expect(el.querySelector('.rr-table tbody')?.textContent).not.toContain('–');
-    expect(Array.from(el.querySelectorAll('.tot')).map((t) => t.textContent?.trim())).toEqual(['', '']);
+    expect(Array.from(el.querySelectorAll('.tot')).map((t) => t.textContent?.trim())).toEqual(Array(7).fill(''));
+    // Always 7 places: the 2 players, then 5 blank rows (and columns) to write in.
+    expect(el.querySelectorAll('.rr-table tbody tr').length).toBe(7);
+    expect(el.querySelectorAll('.rr-table thead th').length).toBe(2 + 7 + 2);
+    expect(el.querySelectorAll('.rr-table tbody .self').length).toBe(7);
   });
 
   it('moves every page with the sheet position buttons, saved apart from the match card position', async () => {

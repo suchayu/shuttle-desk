@@ -1,4 +1,4 @@
-import { SheetMatch, flightSheets, roundRobinGrid, THIRD_PLACE_CODE } from './sheets';
+import { GridRow, SheetMatch, flightSheets, padGrid, roundRobinGrid, THIRD_PLACE_CODE } from './sheets';
 
 const p = (names: string) => ({ names, clubs: 'CBA' });
 
@@ -112,5 +112,28 @@ describe('bracket sheets', () => {
     expect(rows.find((r) => r.names === 'Ann')!.total).toBe(25); // the 30 against Bea does not count
     expect(rows.map((r) => r.names)).toEqual(['Cat', 'Ann', 'Bea']); // finished: ranked, withdrawn last
     expect(roundRobinGrid(rr, [], ['Bea']).find((r) => r.names === 'Bea')!.withdrawn).toBe(true);
+  });
+});
+
+describe('padGrid', () => {
+  const row = (names: string, i: number, n: number): GridRow => ({
+    names, clubs: 'CBA', points: Array.from({ length: n }, (_, j) => (j === i ? NaN : 21)), codes: Array.from({ length: n }, (_, j) => (j === i ? null : 'RR-1')),
+    total: 21, place: i + 1, withdrawn: false,
+  });
+
+  it('adds blank places up to the size, each with its own crossed-out cell', () => {
+    const padded = padGrid([row('Ann', 0, 2), row('Bea', 1, 2)], 4);
+    expect(padded.map((r) => r.names)).toEqual(['Ann', 'Bea', '', '']);
+    expect(padded.every((r) => r.points.length === 4 && r.codes.length === 4)).toBe(true);
+    expect(padded[0].points).toEqual([NaN, 21, null, null]);
+    expect(padded[2].points).toEqual([null, null, NaN, null]);
+    expect(padded[3].points).toEqual([null, null, null, NaN]);
+    expect(padded[2].place).toBeNull();
+  });
+
+  it('leaves a grid that is already big enough as it is', () => {
+    const rows = [row('Ann', 0, 2), row('Bea', 1, 2)];
+    expect(padGrid(rows, 2)).toBe(rows);
+    expect(padGrid(rows, 0)).toBe(rows);
   });
 });

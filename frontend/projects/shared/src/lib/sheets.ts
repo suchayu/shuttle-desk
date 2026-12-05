@@ -186,6 +186,23 @@ export interface GridRow {
 }
 
 /**
+ * The grid padded with blank places up to `size` (e.g. the printed sheet always has 7, so every board looks the
+ * same and a late entry can be written in). Blank places have no name, no results and their own crossed-out cell.
+ */
+export function padGrid(rows: GridRow[], size: number): GridRow[] {
+  const n = Math.max(rows.length, size);
+  if (n === rows.length) return rows;
+  const widen = (r: GridRow, i: number): GridRow => ({
+    ...r,
+    points: Array.from({ length: n }, (_, j) => (j < r.points.length ? r.points[j] : j === i ? NaN : null)),
+    codes: Array.from({ length: n }, (_, j) => (j < r.codes.length ? r.codes[j] : null)),
+  });
+  const blank = (i: number): GridRow =>
+    widen({ names: '', clubs: '', points: [], codes: [], total: 0, place: null, withdrawn: false }, i);
+  return [...rows.map(widen), ...Array.from({ length: n - rows.length }, (_, k) => blank(rows.length + k))];
+}
+
+/**
  * Rows of the round-robin grid: each player's points against each opponent, their total and place.
  * @param standings ranks from the server (total points, then head-to-head); otherwise ranked by total
  */

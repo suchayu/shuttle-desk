@@ -38,7 +38,7 @@ import { PrintPosition } from './print-position';
             <div class="dp-title"><span><b>{{ eventName() }}</b> · Round robin <span class="dp-sub">(everyone plays everyone)</span></span></div>
           </header>
           <div class="dp-body dp-rr" [style.--rr-col]="rrColWidth()">
-            <lib-round-robin-grid [matches]="eventMatches()" [withdrawn]="withdrawn()" [forPrint]="true" />
+            <lib-round-robin-grid [matches]="eventMatches()" [withdrawn]="withdrawn()" [forPrint]="true" [minRows]="rrPlaces" />
           </div>
           </div>
         </section>
@@ -210,6 +210,10 @@ import { PrintPosition } from './print-position';
     .dp-rr .rr-table td.left {
       white-space: normal;
     }
+    /* Every row the same height, named or blank (7 rows share the page). */
+    .dp-rr .rr-table tbody tr {
+      height: 22mm;
+    }
     .dp-rr .key {
       display: none;
     }
@@ -265,10 +269,13 @@ export class DrawSheetsPrintPage {
     const only = (this.flight() ?? '').toUpperCase();
     return only ? all.filter((s) => s.flight === only) : all;
   });
+  /** The printed round-robin grid always has 7 places (the most a round robin has), blank ones to write in. */
+  protected readonly rrPlaces = 7;
   /** Round robin: every match column, Total and Place share one width; the name column takes the rest. */
   protected readonly rrColWidth = computed(() => {
-    const players = new Set(this.eventMatches().flatMap((m) => [m.a?.names, m.b?.names]).filter(Boolean)).size;
-    return `${Math.min(26, Math.floor(170 / Math.max(1, players + 2)))}mm`;
+    const entries = new Set(this.eventMatches().flatMap((m) => [m.a?.names, m.b?.names]).filter(Boolean)).size;
+    const players = Math.max(entries, this.rrPlaces);
+    return `${Math.min(26, Math.floor(185 / Math.max(1, players + 2)))}mm`;
   });
   protected readonly pageCount = computed(() => (this.roundRobin() ? 1 : this.sheets().length));
 
