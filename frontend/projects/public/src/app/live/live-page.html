@@ -99,7 +99,7 @@
                 <a [routerLink]="['/draws', e.code]" queryParamsHandling="preserve">
                   <span class="dot" [class]="'dot ' + statusClass(e)" aria-hidden="true"></span>
                   <span class="ev-text">
-                    <span class="ev-name">{{ shortName(e.name) }}</span>
+                    <span class="ev-name">{{ shortName(e) }}</span>
                     <span class="muted small">{{ dayOf(e) ? dayOf(e) + " · " : "" }}{{ count(e) }} · {{ e.status }}</span>
                   </span>
                   <span class="fmt" [class]="'fmt ' + formatClass(e)">{{ formatLabel(e) }}</span>

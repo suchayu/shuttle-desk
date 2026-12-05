@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { AGE_GROUPS, ageGroupLabel, dateRangeLabel, dayLabel, scoreText } from 'shared';
+import { AGE_GROUPS, ageGroupLabel, dateRangeLabel, dayLabel, eventNameInGroup, scoreText } from 'shared';
 import { SnapshotStore } from '../data/snapshot-store';
 import { PublicEvent, loserOf, moveNote, winnerOf } from '../data/snapshot';
 
@@ -60,8 +60,8 @@ export class LivePage {
     return n >= 8 ? 'Flights' : 'Round robin';
   }
 
-  /** "Open Men's Singles" -> "Men's Singles" inside its age-group card. */
-  protected shortName(name: string): string {
-    return name.replace(/^(Open|Senior|U17|U13) /, '');
+  /** "Open Men's Singles" -> "Men's Singles" inside its age-group card; custom events keep their full name. */
+  protected shortName(e: PublicEvent): string {
+    return eventNameInGroup(e.name, e.ageGroup);
   }
 }

@@ -1,4 +1,4 @@
-import { dateRangeLabel, dayLabel, daysBetween, entryLimitLabel, groupByAgeGroup } from './labels';
+import { dateRangeLabel, dayLabel, daysBetween, entryLimitLabel, eventNameInGroup, groupByAgeGroup } from './labels';
 import { TournamentEvent } from './models';
 
 function event(partial: Partial<TournamentEvent>): TournamentEvent {
@@ -56,5 +56,22 @@ describe('labels', () => {
   it('puts custom events last, under "Other events"', () => {
     const groups = groupByAgeGroup([event({ ageGroup: 'Other', name: 'U11 Boys Singles' }), event({})]);
     expect(groups.map((g) => g.label)).toEqual(['Open', 'Other events']);
+  });
+});
+
+describe('eventNameInGroup', () => {
+  it('drops the age group the card heading already shows', () => {
+    expect(eventNameInGroup("Open Men's Singles", 'Open')).toBe("Men's Singles");
+    expect(eventNameInGroup("U13 Girls Doubles", 'U13')).toBe('Girls Doubles');
+  });
+
+  it('keeps the full name of custom events under "Other events"', () => {
+    expect(eventNameInGroup('U13 Singles', 'Other')).toBe('U13 Singles');
+    expect(eventNameInGroup('U19 Boys Doubles', 'Other')).toBe('U19 Boys Doubles');
+  });
+
+  it('keeps names that do not start with their own age group', () => {
+    expect(eventNameInGroup("U17 Boys Singles", 'Open')).toBe("U17 Boys Singles");
+    expect(eventNameInGroup('Open', 'Open')).toBe('Open');
   });
 });

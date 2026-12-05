@@ -53,6 +53,17 @@ export function ageGroupLabel(age: AgeGroup): string {
   return AGE_GROUP_LABELS[age];
 }
 
+/**
+ * An event's name inside its age-group card, without the group the card's heading already gives:
+ * "Open Men's Singles" -> "Men's Singles" under Open. Custom events (under "Other events") keep their full name,
+ * e.g. "U13 Singles", since nothing else on the card says which age group they are for.
+ */
+export function eventNameInGroup(name: string, ageGroup: AgeGroup): string {
+  if (ageGroup === 'Other') return name;
+  const prefix = `${ageGroup} `;
+  return name.startsWith(prefix) && name.length > prefix.length ? name.slice(prefix.length) : name;
+}
+
 /** "64 players" for singles, "32 teams" for doubles and mixed. */
 export function entryLimitLabel(event: TournamentEvent): string {
   return event.discipline === 'Singles'
