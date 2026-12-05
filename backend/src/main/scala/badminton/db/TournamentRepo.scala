@@ -31,8 +31,8 @@ object TournamentRepo:
   private given Meta[Discipline] = Meta[String].timap(Discipline.valueOf)(_.toString)
   private given Meta[Gender] = Meta[String].timap(Gender.valueOf)(_.toString)
 
-  private val cols = fr"id, name, start_date, end_date, venue, show_on_website"
-  private type Row = (Long, String, LocalDate, LocalDate, String, Boolean)
+  private val cols = fr"id, name, start_date, end_date, venue, show_on_website, min_matches"
+  private type Row = (Long, String, LocalDate, LocalDate, String, Boolean, Option[Int])
 
   private val eventCols =
     fr"""id, tournament_id, code, name, age_group, discipline, gender, max_entries, play_date, custom, min_age,
@@ -41,11 +41,19 @@ object TournamentRepo:
   /** Inserts the tournament and all standard events in one transaction. */
   def create(input: NewTournament): ConnectionIO[Tournament] =
     for
-      id <- sql"""INSERT INTO tournaments (name, start_date, end_date, venue)
-                  VALUES (${input.name}, ${input.startDate}, ${input.endDate}, ${input.venue})""".update
+      id <- sql"""INSERT INTO tournaments (name, start_date, end_date, venue, min_matches)
+                  VALUES (${input.name}, ${input.startDate}, ${input.endDate}, ${input.venue},
+                          ${input.minMatches.flatten})""".update
         .withUniqueGeneratedKeys[Long]("id")
       _ <- EventCatalog.all.traverse_(e => insertEvent(id, standardFields(e)))
-    yield Tournament(id, input.name, input.startDate, input.endDate, input.venue)
+    yield Tournament(
+      id,
+      input.name,
+      input.startDate,
+      input.endDate,
+      input.venue,
+      minMatches = input.minMatches.flatten
+    )
 
   def standardFields(e: EventDef): EventFields =
     EventFields(
@@ -63,9 +71,10 @@ object TournamentRepo:
     )
 
   def update(id: Long, input: NewTournament): ConnectionIO[Option[Tournament]] =
-    sql"""UPDATE tournaments SET name = ${input.name}, start_date = ${input.startDate},
-            end_date = ${input.endDate}, venue = ${input.venue}
-          WHERE id = $id""".update.run.flatMap(n => if n == 0 then None.pure[ConnectionIO] else find(id))
+    val setMin = input.minMatches.fold(fr"")(m => fr", min_matches = $m")
+    (fr"""UPDATE tournaments SET name = ${input.name}, start_date = ${input.startDate},
+            end_date = ${input.endDate}, venue = ${input.venue}""" ++ setMin ++ fr"WHERE id = $id").update.run
+      .flatMap(n => if n == 0 then None.pure[ConnectionIO] else find(id))
 
   /** Events, registrations, players, entries, matches and the change log go with it (ON DELETE CASCADE). */
   def delete(id: Long): ConnectionIO[Boolean] =

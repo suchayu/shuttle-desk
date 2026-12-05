@@ -2,6 +2,7 @@ import { Component, computed, effect, input, output, signal } from '@angular/cor
 import { BracketSheet } from './bracket-sheet';
 import { RoundRobinGrid } from './round-robin-grid';
 import { SheetMatch, flightSheets } from './sheets';
+import type { PlayedDots } from './played';
 
 /** Flight colours, as on the rest of the site. */
 export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8', C: '#c2410c', D: '#6d28d9' };
@@ -60,12 +61,18 @@ export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8
               <span><i class="sw sel"></i>Selected match</span>
               <span><i class="sw imp"></i>Changes if you apply the correction</span>
               <span>{{ picking() ? 'Click a player (underlined) in another unplayed match' : 'Click any match to edit it' }}</span>
+              @if (dotsOf()) {
+                <span><i class="pd r"></i><i class="pd y"></i><i class="pd g"></i>Matches played (byes and walkovers don't count); <b class="out">out</b> = no match left and short</span>
+              }
             </div>
           } @else {
             <div class="key">
               <span><b>Bold</b> = won</span>
               <span>Score under a name = the match that put them there</span>
               <span class="live">On court = being played now</span>
+              @if (dotsOf()) {
+                <span><i class="pd r"></i><i class="pd y"></i><i class="pd g"></i>Matches played (byes and walkovers don't count); <b class="out">out</b> = no match left and short</span>
+              }
             </div>
           }
         </section>
@@ -74,6 +81,9 @@ export const FLIGHT_COLORS: Record<string, string> = { A: '#0b6e4f', B: '#1d4ed8
   `,
   styles: `
     :host { display: block; }
+    .pd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 2px; vertical-align: -1px; }
+    .pd.r { background: #dc2626; } .pd.y { background: #eab308; } .pd.g { background: #16a34a; margin-right: 6px; }
+    .key .out { font-size: 11px; color: #9a3412; background: #fde7d6; border-radius: 999px; padding: 0 6px; }
     .flight-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
     .flight-tabs button { font: 600 14px Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; min-height: 40px;
       padding: 0 14px 0 8px; border-radius: 999px; border: 1px solid var(--border, #dde3e0); background: var(--surface, #fff);
@@ -116,6 +126,8 @@ export class DrawSheets {
   readonly playerClick = output<{ code: string; side: 'A' | 'B' }>();
   /** Admin only: seed by names, shown in Flight A's first column. Never set on the public site. */
   readonly seedOf = input<((names: string) => number | undefined) | undefined>(undefined);
+  /** Admin only: matches played against the promised minimum (dots on each player's latest place). */
+  readonly dotsOf = input<((names: string) => PlayedDots | undefined) | undefined>(undefined);
   /** Admin Edit draw: show print buttons (one per flight, all flights, or the round-robin grid). */
   readonly printable = input(false);
   /** A flight to print ('A'–'D'), or null for all flights / the whole grid. */
@@ -123,7 +135,7 @@ export class DrawSheets {
 
   protected readonly colors = FLIGHT_COLORS;
   protected readonly flight = signal<string>('A');
-  protected readonly sheets = computed(() => flightSheets(this.matches(), this.seedOf()));
+  protected readonly sheets = computed(() => flightSheets(this.matches(), this.seedOf(), this.dotsOf()));
   protected readonly current = computed(() => {
     const all = this.sheets();
     return all.find((s) => s.flight === this.flight()) ?? all[0] ?? null;

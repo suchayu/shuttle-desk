@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { SheetColumn } from './sheets';
+import { dotColors, dotsText, isShort } from './played';
 
 const GAP = 26;
 const TOP = 18;
@@ -21,6 +22,10 @@ interface Label {
   pickable: boolean;
   /** Print: the club on its own small line under the name (long doubles names), so columns stay narrow. */
   clubBelow: boolean;
+  /** Admin: matches-played dots at the end of the line (red, yellow, green), with "+N" / "out" after them. */
+  dots?: { cx: number; cy: number; color: string; filled: boolean }[];
+  dotsTag?: { x: number; y: number; text: string; out: boolean };
+  dotsTitle?: string;
 }
 interface Note { x: number; y: number; text: string; live: boolean; end: boolean }
 interface Pair {
@@ -38,6 +43,8 @@ interface Pair {
   selected: boolean;
   impact: boolean;
 }
+
+const DOT_COLORS = { r: '#dc2626', y: '#eab308', g: '#16a34a' } as const;
 
 const TAGS: Record<string, [string, string]> = {
   Done: ['PLAYED', 'played'],
@@ -89,6 +96,18 @@ const TAGS: Record<string, [string, string]> = {
           @if (t.club && t.clubBelow) {
             <text class="club" [attr.x]="t.x" [attr.y]="t.y + 13">{{ t.club }}</text>
           }
+          @if (t.dots) {
+            <g class="dots" role="img" [attr.aria-label]="t.dotsTitle">
+              <title>{{ t.dotsTitle }}</title>
+              @for (d of t.dots; track $index) {
+                <circle [attr.cx]="d.cx" [attr.cy]="d.cy" r="4.5" [attr.stroke]="d.color" [attr.fill]="d.filled ? d.color : 'none'"
+                  [attr.opacity]="d.filled ? 1 : 0.45" stroke-width="1.5" />
+              }
+              @if (t.dotsTag; as g) {
+                <text class="dots-tag" [class.out]="g.out" [attr.x]="g.x" [attr.y]="g.y">{{ g.text }}</text>
+              }
+            </g>
+          }
         }
         @for (n of layout().notes; track $index) {
           <text class="note" [class.live]="n.live" [attr.x]="n.x" [attr.y]="n.y" [attr.text-anchor]="n.end ? 'end' : null">{{ n.text }}</text>
@@ -114,6 +133,8 @@ const TAGS: Record<string, [string, string]> = {
     .name.pickable { fill: #1d4ed8; text-decoration: underline; cursor: pointer; }
     .club { font-size: 11.5px; font-weight: 400; font-style: normal; fill: var(--muted, #5a6660); }
     .seed { font-size: 11.5px; font-weight: 700; fill: var(--primary, #0b6e4f); }
+    .dots-tag { font-size: 10.5px; font-weight: 700; fill: #11663d; }
+    .dots-tag.out { fill: #9a3412; }
     .note { font-size: 11px; fill: var(--muted, #5a6660); }
     .note.live { fill: var(--live-ink, #9a3412); font-weight: 600; }
     .pair { fill: transparent; stroke: none; cursor: pointer; }
@@ -159,6 +180,23 @@ export class BracketSheet {
     this.playerClick.emit({ code: t.code, side: t.side });
   }
 
+  /** Dots right-aligned at the end of the name's line: red, yellow…, green, then "+N" or "out". */
+  private dotsFor(s: SheetColumn['slots'][number], x2: number, textY: number): Partial<Label> {
+    const d = s.dots;
+    if (!d) return {};
+    const short = isShort(d);
+    const tag = short ? 'out' : d.played > d.min ? `+${d.played - d.min}` : '';
+    const tagW = short ? 26 : tag ? 18 : 0;
+    const start = x2 - 4 - tagW - (d.min - 1) * 12;
+    const cy = textY - 4;
+    const dots = dotColors(d.min).map((c, i) => ({ cx: start + i * 12, cy, color: DOT_COLORS[c], filled: i < d.played }));
+    return {
+      dots,
+      dotsTag: tag ? { x: start + (d.min - 1) * 12 + 8, y: textY, text: tag, out: short } : undefined,
+      dotsTitle: `${s.name}: ${dotsText(d)}`,
+    };
+  }
+
   protected readonly layout = computed(() => {
     const cols = this.columns();
     const interactive = this.interactive();
@@ -169,7 +207,9 @@ export class BracketSheet {
     const slots = cols.flatMap((c) => c.slots);
     // Column width from the longest name, so doubles pairs fit on their line.
     const inlineLen = Math.max(10, ...slots.map((s) => s.name.length + s.club.length + 1));
-    let colW = Math.min(320, Math.max(interactive ? 205 : 190, Math.round(inlineLen * 7) + GAP + 14));
+    // Room at the end of the line for the matches-played dots (admin), so they never run into a long name.
+    const dotsW = Math.max(0, ...slots.map((s) => (s.dots ? s.dots.min * 12 + (isShort(s.dots) ? 26 : s.dots.played > s.dots.min ? 18 : 0) + 8 : 0)));
+    let colW = Math.min(320 + dotsW, Math.max(interactive ? 205 : 190, Math.round(inlineLen * 7) + GAP + 14) + dotsW);
     let rowH = interactive ? 46 : fit ? 32 : 38;
     let clubBelow = false;
     if (fit) {
@@ -220,6 +260,7 @@ export class BracketSheet {
             side: i % 2 === 0 ? 'A' : 'B',
             pickable: picking && !!info && s.kind === 'player' && info.status !== 'Done' && info.code !== this.selected(),
             clubBelow,
+            ...this.dotsFor(s, x2, clubBelow && s.club ? y - 19 : y - 6),
           });
         }
         // In the interactive sheet the match caption carries the score, so the note under names is left out.

@@ -417,6 +417,48 @@ describe('EditDrawPage', () => {
     return ctx;
   }
 
+  describe('matches played dots (minimum promised)', () => {
+    const r1 = match({ status: 'Done', games: [[21, 10], [21, 12]], winner: 'A' });
+    const a2 = match({ id: 2, code: 'A2-1', stage: 'A', round: 2, label: 'Flight A · Round 2', b: null, bNote: 'Winner of R1-2', status: 'Waiting' });
+    const tournament = (minMatches: number | null) => ({
+      id: 1, name: 'Cup', startDate: '2026-12-05', endDate: '2026-12-06', venue: '', showOnWebsite: false, minMatches,
+    });
+
+    it('shows red/yellow/green dots on the bracket and in the list, with "out" for a player who is short', async () => {
+      const { fixture, http, el } = await open([r1, a2], 'sheet');
+      http.expectOne('/api/tournaments/1').flush(tournament(3));
+      await fixture.whenStable();
+      const groups = Array.from(el.querySelectorAll('lib-bracket-sheet g.dots'));
+      const titles = groups.map((g) => g.querySelector('title')?.textContent);
+      expect(titles).toContain('Rahul Kim: 1 of 3 matches played · still in');
+      expect(titles).toContain('Paul Nair: 1 of 3 matches played · out, 2 short');
+      const rahul = groups[titles.indexOf('Rahul Kim: 1 of 3 matches played · still in')];
+      expect(Array.from(rahul.querySelectorAll('circle')).map((c) => [c.getAttribute('stroke'), c.getAttribute('fill')])).toEqual([
+        ['#dc2626', '#dc2626'], ['#eab308', 'none'], ['#16a34a', 'none'],
+      ]);
+      expect(el.querySelector('.dots-tag.out')?.textContent).toBe('out');
+
+      button(el, 'List').click();
+      await fixture.whenStable();
+      const list = el.querySelector('.list') as HTMLElement;
+      expect(list.querySelectorAll('lib-played-dots .pd').length).toBeGreaterThan(0);
+      expect(list.querySelector('lib-played-dots .out')?.textContent).toBe('out');
+    });
+
+    it('shows no dots when the tournament has no minimum, or in a round robin', async () => {
+      const off = await open([r1, a2], 'sheet');
+      off.http.expectOne('/api/tournaments/1').flush(tournament(null));
+      await off.fixture.whenStable();
+      expect(off.el.querySelector('g.dots')).toBeNull();
+      TestBed.resetTestingModule();
+
+      const rr = await open([match({ stage: 'RR', code: 'RR-1', status: 'Done', games: [[30, 20]], winner: 'A' })], 'list', 'RoundRobin');
+      rr.http.expectOne('/api/tournaments/1').flush(tournament(3));
+      await rr.fixture.whenStable();
+      expect(rr.el.querySelector('lib-played-dots .pd')).toBeNull();
+    });
+  });
+
   it('has the prototype title and previews what a corrected result changes', async () => {
     const done = match({ status: 'Done', games: [[21, 10], [21, 12]], winner: 'A' });
     const { fixture, http, el } = await open([done]);

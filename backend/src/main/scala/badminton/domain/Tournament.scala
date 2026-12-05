@@ -10,7 +10,9 @@ final case class Tournament(
     endDate: LocalDate,
     venue: String = "",
     /** Listed in the public website's tournament picker. */
-    showOnWebsite: Boolean = false
+    showOnWebsite: Boolean = false,
+    /** Matches promised to every entry (flights only); admin hint, never published. None = off. */
+    minMatches: Option[Int] = None
 ):
   /** Every day of the tournament, first to last. */
   def days: List[LocalDate] =
@@ -37,13 +39,21 @@ final case class Event(
   def ageRule: AgeRule = AgeRule(minAge, underAge)
 
 /** Used to create a tournament and to change its details (name, dates, venue). */
-final case class NewTournament(name: String, startDate: LocalDate, endDate: LocalDate, venue: String = "")
+final case class NewTournament(
+    name: String,
+    startDate: LocalDate,
+    endDate: LocalDate,
+    venue: String = "",
+    /** Some(None) clears it, Some(Some(n)) sets it, None leaves it as it is (callers that don't edit it). */
+    minMatches: Option[Option[Int]] = None
+)
 
 object NewTournament:
   /** A one-day tournament. */
   def apply(name: String, day: LocalDate): NewTournament = NewTournament(name, day, day, "")
 
   val MaxDays = 15
+  val MaxMinMatches = 10
 
   /** Returns the cleaned-up input, or a message saying what is wrong. */
   def validate(input: NewTournament): Either[String, NewTournament] =
@@ -55,4 +65,6 @@ object NewTournament:
     else if input.endDate.isBefore(input.startDate) then Left("The end date cannot be before the start date.")
     else if ChronoUnit.DAYS.between(input.startDate, input.endDate) >= MaxDays then
       Left(s"A tournament can run for at most $MaxDays days.")
+    else if input.minMatches.flatten.exists(n => n < 1 || n > MaxMinMatches) then
+      Left(s"Minimum matches promised must be between 1 and $MaxMinMatches, or left blank.")
     else Right(input.copy(name = name, venue = venue))

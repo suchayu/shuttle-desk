@@ -8,10 +8,14 @@ import {
   FormatView,
   MatchView,
   DrawSheets,
+  PlayedDots,
+  PlayedDotsView,
   ageGroupLabel,
+  playedDotsOf,
   scoreText,
 } from 'shared';
 import { PlayApi } from '../api/play-api';
+import { TournamentApi } from '../api/tournament-api';
 import { forkJoin } from 'rxjs';
 import { seedingCsv } from './seeding-csv';
 import { openDrawPrint } from '../print/open-draw-print';
@@ -19,13 +23,14 @@ import { errorMessage } from '../api/error-message';
 
 @Component({
   selector: 'app-draws-page',
-  imports: [RouterLink, FormsModule, DrawSheets],
+  imports: [RouterLink, FormsModule, DrawSheets, PlayedDotsView],
   templateUrl: './draws-page.html',
   styleUrl: './draws-page.css',
 })
 export class DrawsPage {
   private readonly api = inject(PlayApi);
   private readonly router = inject(Router);
+  private readonly tournaments = inject(TournamentApi);
   readonly id = input.required<string>();
   /** Selected event, from the route draws/:eventId. */
   readonly eventId = input<string>();
@@ -40,6 +45,12 @@ export class DrawsPage {
     const seeds = new Map((this.draw()?.entries ?? []).map((e) => [e.names, e.seed] as const));
     return (names: string) => seeds.get(names);
   });
+  /** The tournament's promised minimum matches (null = off): dots beside each name in flights. */
+  protected readonly minMatches = signal<number | null>(null);
+  protected readonly dotsOf = computed(() => playedDotsOf(this.draw()?.matches ?? [], this.minMatches()));
+  protected dots(names: string | null | undefined): PlayedDots | undefined {
+    return names ? this.dotsOf()?.(names) : undefined;
+  }
   protected readonly sheetStandings = computed(() =>
     (this.draw()?.standings ?? []).map((s) => ({ rank: s.rank, names: s.entry.names })),
   );
@@ -99,6 +110,9 @@ export class DrawsPage {
 
   constructor() {
     effect(() => this.loadSummaries());
+    effect(() =>
+      this.tournaments.get(this.tid()).subscribe({ next: (t) => this.minMatches.set(t.minMatches ?? null), error: () => undefined }),
+    );
     effect(() => {
       const eid = this.eventId();
       if (eid) this.loadDraw(Number(eid));

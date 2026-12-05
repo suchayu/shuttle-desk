@@ -1,4 +1,5 @@
 import { Game, scoreText } from './play-models';
+import type { PlayedDots } from './played';
 
 /**
  * "Bracket sheets": the draw laid out like the Excel generic brackets, one sheet per flight.
@@ -37,6 +38,8 @@ export interface SheetSlot {
   note: string;
   /** Admin only: the seed, shown in the first column of Flight A. */
   seed?: number;
+  /** Admin only: matches played against the promised minimum, on the player's latest place in the flight. */
+  dots?: PlayedDots;
 }
 
 /** The match behind a pair of slots (used by the admin Edit draw sheet to pick and mark matches). */
@@ -134,6 +137,13 @@ export function columnsFor(rounds: SheetMatch[][], firstLabel: string, lastLabel
   return cols;
 }
 
+/** Dots go on each player's furthest place only, so a name that appears in several rounds shows them once. */
+function markLatest(cols: SheetColumn[], dotsOf: (names: string) => PlayedDots | undefined): void {
+  const last = new Map<string, SheetSlot>();
+  cols.forEach((c) => c.slots.forEach((s) => s.kind === 'player' && last.set(s.name, s)));
+  last.forEach((slot, names) => (slot.dots = dotsOf(names)));
+}
+
 function byRound(ms: SheetMatch[]): SheetMatch[][] {
   const rounds = [...new Set(ms.map((m) => m.round))].sort((a, b) => a - b);
   return rounds.map((r) => ms.filter((m) => m.round === r).sort((a, b) => a.position - b.position));
@@ -142,8 +152,13 @@ function byRound(ms: SheetMatch[]): SheetMatch[][] {
 /**
  * Flight sheets for a flights event: A starts at round 1 (everyone), B/C/D at their first round.
  * @param seedOf admin only: seed by player names, shown in Flight A's first column
+ * @param dotsOf admin only: matches played by player names, shown on each player's latest place in the flight
  */
-export function flightSheets(matches: SheetMatch[], seedOf?: (names: string) => number | undefined): FlightSheet[] {
+export function flightSheets(
+  matches: SheetMatch[],
+  seedOf?: (names: string) => number | undefined,
+  dotsOf?: (names: string) => PlayedDots | undefined,
+): FlightSheet[] {
   const sheets: FlightSheet[] = [];
   (['A', 'B', 'C', 'D'] as const).forEach((f) => {
     const own = matches.filter((m) => m.stage === f && m.code !== THIRD_PLACE_CODE);
@@ -158,13 +173,9 @@ export function flightSheets(matches: SheetMatch[], seedOf?: (names: string) => 
       });
     }
     const thirdMatch = f === 'A' ? matches.find((m) => m.code === THIRD_PLACE_CODE) : undefined;
-    sheets.push({
-      flight: f,
-      title: `Flight ${f}`,
-      sub: FLIGHT_INFO[f].sub,
-      columns,
-      third: thirdMatch ? columnsFor([[thirdMatch]], '3rd place match', '3rd place') : null,
-    });
+    const third = thirdMatch ? columnsFor([[thirdMatch]], '3rd place match', '3rd place') : null;
+    if (dotsOf) markLatest([...columns, ...(third ?? [])], dotsOf);
+    sheets.push({ flight: f, title: `Flight ${f}`, sub: FLIGHT_INFO[f].sub, columns, third });
   });
   return sheets;
 }

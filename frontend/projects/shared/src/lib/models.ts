@@ -16,6 +16,8 @@ export interface Tournament {
   venue: string;
   /** Listed in the public website's tournament picker. */
   showOnWebsite: boolean;
+  /** Matches promised to every entry (flights only; admin hint, never published). Null = off. */
+  minMatches?: number | null;
 }
 
 export interface TournamentEvent {
@@ -42,6 +44,8 @@ export interface NewTournament {
   startDate: string;
   endDate: string;
   venue?: string;
+  /** Leave out to keep the current value; null clears it. */
+  minMatches?: number | null;
 }
 
 // ---- Events page (admin picks and edits events until the start date) ------------------------------------

@@ -187,6 +187,11 @@ Key design points:
   survives a re-import; entries without a saved seed (new ones) go at the bottom in level order
   (`DrawService.seeded`). "Download seeding (CSV)" saves every event's order (admin only: seeds and level points)
   to compare after a re-import; it is built in the admin app from each event's draw view.
+- **Matches played dots** (admin only; `tournaments.min_matches`, set in the tournament Edit form, blank = off; pure rules in
+  `shared/lib/played.ts`): in flights, red/yellow/green dots beside each name on the admin Seeding & byes and Edit draw
+  sheets (latest place only) and lists show matches played against the promised minimum, per event; byes and walkovers
+  don't count; an orange "out" tag when a player has no match left and is short. Not for round robins; never on the
+  public site, court screen or printouts.
 - Flight matches are all created at lock time with sources ("W:R1-3", "L:A2-1");
   `Progression.resolve` fills in players from results. A played match whose players change is
   reset and marked "needs replay".

@@ -197,3 +197,25 @@ class EventServiceSuite extends PostgresSuite:
         val newAgeIssues = (after -- before).filter(_.startsWith("age:"))
         assert(newAgeIssues.nonEmpty, s"expected new age issues, got ${after -- before}")
     }
+
+  test("the minimum matches promised is saved, kept by edits that leave it out, and can be cleared"):
+    withXa { xa =>
+      val tournaments = TournamentService(xa)
+      for
+        tid <- tournaments
+          .create(NewTournament("Promise", start, start, "", Some(Some(3))))
+          .map(_.toOption.get.id)
+        created <- tournaments.get(tid)
+        // The Publish page edits the details without the minimum: it stays.
+        _ <- tournaments.update(tid, NewTournament("Promise (renamed)", start, start, ""))
+        kept <- tournaments.get(tid)
+        _ <- tournaments.update(tid, NewTournament("Promise", start, start, "", Some(None)))
+        cleared <- tournaments.get(tid)
+        tooMany <- tournaments.update(tid, NewTournament("Promise", start, start, "", Some(Some(11))))
+        zero <- tournaments.update(tid, NewTournament("Promise", start, start, "", Some(Some(0))))
+      yield
+        assertEquals(created.flatMap(_.minMatches), Some(3))
+        assertEquals(kept.map(t => (t.name, t.minMatches)), Some(("Promise (renamed)", Some(3))))
+        assertEquals(cleared.flatMap(_.minMatches), None)
+        assert(tooMany.isLeft && zero.isLeft)
+    }

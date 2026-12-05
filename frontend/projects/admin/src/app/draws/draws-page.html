@@ -179,7 +179,7 @@
         </div>
         @if (view() === 'sheet') {
           <lib-draw-sheets [matches]="d.matches" [roundRobin]="d.plannedFormat === 'RoundRobin'"
-            [standings]="sheetStandings()" [seedOf]="seedOf()" [printable]="true" (print)="printSheets($event)" />
+            [standings]="sheetStandings()" [seedOf]="seedOf()" [dotsOf]="dotsOf()" [printable]="true" (print)="printSheets($event)" />
         } @else {
         @if (d.standings.length > 0) {
           <section class="card" aria-label="Standings">
@@ -201,7 +201,8 @@
               <div class="match-line">
                 <span class="code">{{ m.code }}</span>
                 <span class="who">
-                  {{ m.a?.names ?? m.aNote }} <span class="muted">vs</span> {{ m.b?.names ?? m.bNote }}
+                  {{ m.a?.names ?? m.aNote }} <lib-played-dots [dots]="dots(m.a?.names)" /> <span class="muted">vs</span>
+                  {{ m.b?.names ?? m.bNote }} <lib-played-dots [dots]="dots(m.b?.names)" />
                 </span>
                 <span class="muted small">{{ score(m.games, m.walkover) }}</span>
                 <span class="tag" [class]="'tag ' + m.status">{{ m.status === 'OnCourt' ? 'Court ' + m.court : m.status }}</span>

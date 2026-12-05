@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ChangeView, DrawSheets, DrawSummary, EventEntries, MatchView, SideName, scoreText } from 'shared';
+import { ChangeView, DrawSheets, DrawSummary, EventEntries, MatchView, PlayedDots, PlayedDotsView, SideName, playedDotsOf, scoreText } from 'shared';
 import { PlayApi } from '../api/play-api';
 import { TournamentApi } from '../api/tournament-api';
 import { openDrawPrint } from '../print/open-draw-print';
@@ -29,7 +29,7 @@ const TAGS: Record<string, { text: string; cls: string }> = {
 /** Change any match at any time (prototype layout). Every change needs a reason and is logged. */
 @Component({
   selector: 'app-edit-draw-page',
-  imports: [FormsModule, ScoreForm, DatePipe, DrawSheets],
+  imports: [FormsModule, ScoreForm, DatePipe, DrawSheets, PlayedDotsView],
   templateUrl: './edit-draw-page.html',
   styleUrl: './edit-draw-page.css',
 })
@@ -75,6 +75,12 @@ export class EditDrawPage {
   );
   /** All of the event's matches (the bracket needs every position, empty ones included). */
   protected readonly sheetMatches = computed(() => this.matches().filter((m) => m.eventId === this.eventId()));
+  /** The tournament's promised minimum matches (null = off): dots beside each name in flights. */
+  protected readonly minMatches = signal<number | null>(null);
+  protected readonly dotsOf = computed(() => playedDotsOf(this.sheetMatches(), this.minMatches()));
+  protected dots(names: string | null | undefined): PlayedDots | undefined {
+    return names ? this.dotsOf()?.(names) : undefined;
+  }
 
   /** Matches a correction would change, read from the preview lines ("Flight A · Round 2 (A2-1): …"). */
   protected readonly impactCodes = computed(() => {
@@ -311,6 +317,7 @@ export class EditDrawPage {
       },
     });
     this.tournaments.entries(this.tid()).subscribe({ next: (e) => this.entries.set(e) });
+    this.tournaments.get(this.tid()).subscribe({ next: (t) => this.minMatches.set(t.minMatches ?? null), error: () => undefined });
     this.api.changes(this.tid()).subscribe({ next: (c) => this.log.set(c) });
   }
 

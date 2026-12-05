@@ -83,11 +83,41 @@ describe('TournamentsPage', () => {
     el.querySelector<HTMLFormElement>('app-tournament-edit-form form')!.dispatchEvent(new Event('submit'));
 
     const req = http.expectOne({ method: 'PUT', url: '/api/tournaments/1' });
-    expect(req.request.body).toEqual({ name: 'Charity 2026', startDate: '2026-12-05', endDate: '2026-12-06', venue: 'Gym' });
+    expect(req.request.body).toEqual({
+      name: 'Charity 2026',
+      startDate: '2026-12-05',
+      endDate: '2026-12-06',
+      venue: 'Gym',
+      minMatches: null,
+    });
     req.flush({ ...cup, endDate: '2026-12-06' });
     await fixture.whenStable();
     expect(el.querySelector('.list')?.textContent).toContain('5–6 Dec 2026');
     expect(el.querySelector('app-tournament-edit-form')).toBeNull();
+  });
+
+  it('sets the minimum matches promised, and refuses one out of range', async () => {
+    http.expectOne('/api/tournaments').flush([cup]);
+    await fixture.whenStable();
+    button('Edit').click();
+    await fixture.whenStable();
+    const min = el.querySelector<HTMLInputElement>('app-tournament-edit-form input[name=minMatches]')!;
+    const form = el.querySelector<HTMLFormElement>('app-tournament-edit-form form')!;
+    min.value = '12';
+    min.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    form.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    http.expectNone({ method: 'PUT' });
+    expect(el.querySelector('app-tournament-edit-form [role=alert]')?.textContent).toContain('1 to 10');
+
+    min.value = '3';
+    min.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    form.dispatchEvent(new Event('submit'));
+    const req = http.expectOne({ method: 'PUT', url: '/api/tournaments/1' });
+    expect(req.request.body.minMatches).toBe(3);
+    req.flush({ ...cup, minMatches: 3 });
   });
 
   it('deletes a tournament only when its name is typed', async () => {

@@ -20,14 +20,18 @@ object ApiJson:
 
   given Encoder[Tournament] = deriveEncoder
   given Encoder[Event] = deriveEncoder
-  // startDate and endDate (YYYY-MM-DD); endDate defaults to startDate (one day). Venue is optional.
+  // startDate and endDate (YYYY-MM-DD); endDate defaults to startDate (one day). Venue and minMatches are optional.
   given Decoder[NewTournament] = Decoder.instance { c =>
     for
       name <- c.get[String]("name")
       start <- c.get[java.time.LocalDate]("startDate")
       end <- c.getOrElse[java.time.LocalDate]("endDate")(start)
       venue <- c.getOrElse[String]("venue")("")
-    yield NewTournament(name, start, end, venue)
+      // Absent: leave the minimum as it is; null: clear it; a number: set it.
+      minMatches <-
+        if c.downField("minMatches").succeeded then c.get[Option[Int]]("minMatches").map(Some(_))
+        else Right(None)
+    yield NewTournament(name, start, end, venue, minMatches)
   }
 
   private def enumDecoder[A](values: Array[A]): Decoder[A] =

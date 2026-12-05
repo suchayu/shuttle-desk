@@ -31,6 +31,20 @@ import { errorMessage } from '../api/error-message';
       </div>
       <label [for]="uid + '-venue'">Venue</label>
       <input [id]="uid + '-venue'" name="venue" type="text" [ngModel]="venue()" (ngModelChange)="venue.set($event)" />
+      <label [for]="uid + '-min'">Minimum matches promised per entry (optional)</label>
+      <input
+        [id]="uid + '-min'"
+        name="minMatches"
+        type="number"
+        min="1"
+        max="10"
+        inputmode="numeric"
+        class="min-input"
+        placeholder="Off"
+        [ngModel]="minMatches()"
+        (ngModelChange)="minMatches.set($event)"
+      />
+      <p class="hint">Admin only. In flights, dots beside each name show matches played against this number.</p>
       <p class="hint">
         Ages are re-checked with the new dates. Event days outside the new dates go back to the first day.
       </p>
@@ -46,6 +60,7 @@ import { errorMessage } from '../api/error-message';
   styles: `
     .edit-form { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     .edit-form .row { margin-top: 6px; }
+    .edit-form .min-input { max-width: 120px; }
   `,
 })
 export class TournamentEditForm {
@@ -60,6 +75,8 @@ export class TournamentEditForm {
   protected readonly startDate = signal('');
   protected readonly endDate = signal('');
   protected readonly venue = signal('');
+  /** Blank (null or '') = off. */
+  protected readonly minMatches = signal<number | string | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly saving = signal(false);
 
@@ -70,12 +87,19 @@ export class TournamentEditForm {
       this.startDate.set(t.startDate);
       this.endDate.set(t.endDate);
       this.venue.set(t.venue);
+      this.minMatches.set(t.minMatches ?? null);
     });
   }
 
   protected save(): void {
     if (this.name().trim() === '' || this.startDate() === '') {
       this.error.set('Enter a name and a start date.');
+      return;
+    }
+    const raw = this.minMatches();
+    const min = raw === null || raw === '' ? null : Number(raw);
+    if (min !== null && !(Number.isInteger(min) && min >= 1 && min <= 10)) {
+      this.error.set('Minimum matches promised must be a whole number from 1 to 10, or blank for off.');
       return;
     }
     this.saving.set(true);
@@ -85,6 +109,7 @@ export class TournamentEditForm {
         startDate: this.startDate(),
         endDate: this.endDate() || this.startDate(),
         venue: this.venue().trim(),
+        minMatches: min,
       })
       .subscribe({
         next: (t) => {

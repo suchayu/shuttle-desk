@@ -35,7 +35,7 @@
     @if (view() === 'sheet') {
       <section class="sheet-col" aria-label="Draw">
         <lib-draw-sheets [matches]="sheetMatches()" [roundRobin]="isRoundRobin()" [interactive]="true"
-          [selected]="selected()?.code ?? null" [highlight]="impactCodes()" [picking]="picking()" [withdrawn]="withdrawnPlayers()"
+          [selected]="selected()?.code ?? null" [highlight]="impactCodes()" [picking]="picking()" [withdrawn]="withdrawnPlayers()" [dotsOf]="dotsOf()"
           (matchClick)="pickCode($event)" (playerClick)="pickPlayer($event)" [printable]="true" (print)="printSheets($event)" />
       </section>
     } @else {
@@ -47,7 +47,8 @@
             <span class="muted small">{{ m.label }}</span>
             <span class="tag" [class]="'tag ' + (tags[m.status]?.cls ?? '')">{{ tags[m.status]?.text ?? m.status }}</span>
           </span>
-          <span class="names">{{ m.a?.names ?? m.aNote }} vs {{ m.b?.names ?? m.bNote }}</span>
+          <span class="names">{{ m.a?.names ?? m.aNote }} <lib-played-dots [dots]="dots(m.a?.names)" /> vs
+            {{ m.b?.names ?? m.bNote }} <lib-played-dots [dots]="dots(m.b?.names)" /></span>
           <span class="small detail">{{ detail(m) }}</span>
           @if (m.needsReplay) {
             <span class="tag warn">Needs replay</span>
