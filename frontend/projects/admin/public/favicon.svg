@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Shuttle Desk</title>
+  <rect width="64" height="64" rx="14" fill="#0b6e4f"/>
+  <g transform="rotate(-35 32 32)">
+    <path d="M17 11 L47 11 L38.5 41 L25.5 41 Z" fill="#fff"/>
+    <path d="M24.5 11 L28.8 41 M32 11 L32 41 M39.5 11 L35.2 41" stroke="#0b6e4f" stroke-width="2"/>
+    <path d="M19 21 L45 21 M21.8 31 L42.2 31" stroke="#0b6e4f" stroke-width="1.6"/>
+    <rect x="24" y="40" width="16" height="4.5" rx="1" fill="#f5c542"/>
+    <path d="M24 44 h16 v2 a8 8 0 0 1 -16 0 Z" fill="#fff"/>
+  </g>
+</svg>
