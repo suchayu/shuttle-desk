@@ -51,7 +51,11 @@ export class EditDrawPage {
   protected readonly putIn = signal('');
   protected readonly withdrawSide = signal<SideName | null>(null);
   /** A match with one known player and one place still waiting ("Loser of R1-4"): what to change. */
-  protected readonly waitAction = signal<'swapKnown' | 'fillOpen' | 'bye'>('swapKnown');
+  protected readonly waitAction = signal<'swapKnown' | 'fillOpen' | 'bye' | 'restore'>('swapKnown');
+  /** A match whose places are all empty or undecided, with at least one empty place: the place to fill. */
+  protected readonly fillSide = signal<SideName>('A');
+  /** The confirmation shown before a player changes flight or joins from the wait list. */
+  protected readonly confirmBox = signal<{ title: string; lines: string[]; warn: string | null; ok: string } | null>(null);
   /** On a bye the admin gave: put the original place back ("Loser of R1-4"). */
   protected readonly undoBye = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -92,16 +96,33 @@ export class EditDrawPage {
   /** "Pick on bracket" is offered in the bracket view whenever the panel has a "Put in" choice. */
   protected readonly canPickOnSheet = computed(() => this.view() === 'sheet' && !this.isRoundRobin());
 
-  /** "Put in" choices: players of other unplayed matches (swap) and the wait list (replace). */
+  /** Draws locked with real-wins routing: a place a player leaves stays empty (no automatic bye). */
+  protected readonly realWins = computed(() => this.events().find((e) => e.eventId === this.eventId())?.realWins ?? false);
+  /** Players who drop to a lower flight but found no empty place there: the admin places them. */
+  protected readonly alerts = computed(() => this.events().find((e) => e.eventId === this.eventId())?.alerts ?? []);
+
+  /** "Flight B · B3-1 place 2" (round 1: "Round 1 · R1-3 place 1"). */
+  protected place(m: MatchView, side: SideName): string {
+    const flight = m.stage === 'R1' ? 'Round 1' : `Flight ${m.stage}`;
+    return `${flight} · ${m.code} place ${side === 'A' ? 1 : 2}`;
+  }
+
+  /** "Put in" choices: players of other unplayed matches (swap), empty places (move there) and the wait list. */
   protected readonly candidates = computed(() => {
     const sel = this.selected();
+    const flight = (m: MatchView) => (m.stage === 'R1' ? 'Round 1' : `Flight ${m.stage}`);
+    // Moving the player out of this match into an empty place elsewhere only makes sense when a player is taken out.
+    const allowEmpty = !!sel && ((!!sel.a && !!sel.b) || (!!this.waiting() && this.waitAction() === 'swapKnown'));
     const swaps = this.eventMatches()
       .filter((m) => m.status !== 'Done' && m.id !== sel?.id)
       .flatMap((m) =>
         (['A', 'B'] as SideName[])
-          .map((s) => ({ s, side: s === 'A' ? m.a : m.b }))
-          .filter((o) => o.side !== null)
-          .map((o) => ({ value: `swap:${m.id}:${o.s}`, label: `${o.side!.names} (from ${m.code})` })),
+          .map((s) => ({ s, side: s === 'A' ? m.a : m.b, open: s === 'A' ? !!m.aOpen : !!m.bOpen }))
+          .filter((o) => o.side !== null || (allowEmpty && o.open))
+          .map((o) => ({
+            value: `swap:${m.id}:${o.s}`,
+            label: o.side ? `${o.side.names} (${m.code} · ${flight(m)})` : `Empty place in ${m.code} (${flight(m)})`,
+          })),
       );
     const inDraw = new Set(this.eventMatches().flatMap((m) => [m.a?.entryId, m.b?.entryId]));
     const ev = this.entries().find((e) => e.eventId === this.eventId());
@@ -192,7 +213,7 @@ export class EditDrawPage {
       m.status === 'Done'
         ? this.undoMode() || (!!this.check()?.winner && this.impact()?.tone !== 'plain')
         : !!this.putIn() || !!this.withdrawSide() || this.undoBye() || !!this.restoreSideOf() ||
-          (!!this.waiting() && this.waitAction() === 'bye');
+          (!!this.waiting() && (this.waitAction() === 'bye' || this.waitAction() === 'restore'));
     if (ready && !this.reason().trim()) return 'Add a reason to apply.';
     if (this.withdrawSide()) {
       const winner = this.withdrawSide() === 'A' ? m.b : m.a;
@@ -220,6 +241,7 @@ export class EditDrawPage {
     if (kind === 'wait') return `${name} joins the draw from the wait list.`;
     const from = this.eventMatches().find((m) => m.id === Number(a));
     const opponent = b === 'A' ? from?.b : from?.a;
+    if (opponent && this.realWins()) return `${name} moves here from ${from?.code}; their place there stays empty (no bye).`;
     return opponent
       ? `${name} moves here from ${from?.code}; ${opponent.names} then has a bye instead.`
       : `${name} moves here from ${from?.code}.`;
@@ -232,9 +254,19 @@ export class EditDrawPage {
   protected readonly waiting = computed(() => {
     const m = this.selected();
     if (!m || m.status === 'Done') return null;
-    if (!m.a && m.b && m.aNote !== 'Bye' && m.aFrom) return { open: 'A' as SideName, known: m.b, from: m.aFrom };
-    if (!m.b && m.a && m.bNote !== 'Bye' && m.bFrom) return { open: 'B' as SideName, known: m.a, from: m.bFrom };
+    if (!m.a && m.b && m.aNote !== 'Bye' && m.aFrom)
+      return { open: 'A' as SideName, known: m.b, from: m.aFrom, empty: !!m.aOpen, openSet: !!m.aOpenSet };
+    if (!m.b && m.a && m.bNote !== 'Bye' && m.bFrom)
+      return { open: 'B' as SideName, known: m.a, from: m.bFrom, empty: !!m.bOpen, openSet: !!m.bOpenSet };
     return null;
+  });
+
+  /** No player known and at least one empty place (e.g. both players went to other flights): fill a place. */
+  protected readonly emptyMatch = computed(() => {
+    const m = this.selected();
+    if (!m || m.status === 'Done' || m.a || m.b || m.stage === 'RR') return null;
+    const sides = (['A', 'B'] as SideName[]).filter((s) => (s === 'A' ? m.aOpen : m.bOpen));
+    return sides.length > 0 ? { sides } : null;
   });
 
   /** What the chosen change on a waiting match will do, shown before applying. */
@@ -242,6 +274,7 @@ export class EditDrawPage {
     const w = this.waiting();
     if (!w) return '';
     const from = this.lowerFirst(w.from);
+    if (this.waitAction() === 'restore') return `The place goes back to being filled automatically (the ${from}).`;
     if (this.waitAction() === 'bye') {
       return `${w.known.names} goes through as if they had won. The ${from} will then have no match in this flight.`;
     }
@@ -261,8 +294,9 @@ export class EditDrawPage {
     const donor = this.eventMatches().find((m) => m.id === Number(a));
     const left = b === 'A' ? donor?.b : donor?.a;
     const moved = kind === 'wait' ? `${name} joins from the wait list` : `${name} moves here from ${donor?.code}`;
-    const alsoBye = kind === 'swap' && left ? ` ${left.names} then has a bye.` : '';
-    return `${moved} to play ${w.known.names}. The ${from} will have no match in this flight.${alsoBye}`;
+    const alsoBye = kind === 'swap' && left ? (this.realWins() ? ` Their place in ${donor?.code} stays empty (no bye).` : ` ${left.names} then has a bye.`) : '';
+    const noMatch = w.empty ? '' : ` The ${from} will have no match in this flight.`;
+    return `${moved} to play ${w.known.names}.${noMatch}${alsoBye}`;
   });
 
   protected readonly canApply = computed(() => {
@@ -273,7 +307,7 @@ export class EditDrawPage {
       return !!this.check()?.winner && JSON.stringify(this.check()?.games) !== JSON.stringify(m.games);
     }
     if (this.undoBye() || this.restoreSideOf()) return true;
-    if (this.waiting() && this.waitAction() === 'bye') return true;
+    if (this.waiting() && (this.waitAction() === 'bye' || this.waitAction() === 'restore')) return true;
     return !!this.putIn() || !!this.withdrawSide();
   });
 
@@ -282,7 +316,7 @@ export class EditDrawPage {
     return s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
   }
 
-  protected setWaitAction(a: 'swapKnown' | 'fillOpen' | 'bye'): void {
+  protected setWaitAction(a: 'swapKnown' | 'fillOpen' | 'bye' | 'restore'): void {
     this.waitAction.set(a);
     this.putIn.set('');
   }
@@ -341,6 +375,8 @@ export class EditDrawPage {
     this.takeOut.set('A');
     this.withdrawSide.set(null);
     this.waitAction.set('swapKnown');
+    this.fillSide.set(m.aOpen ? 'A' : 'B');
+    this.confirmBox.set(null);
     this.undoBye.set(false);
     this.picking.set(false);
     this.undoMode.set(false);
@@ -386,7 +422,79 @@ export class EditDrawPage {
     if (this.withdrawSide()) this.putIn.set('');
   }
 
+  /**
+   * Who moves where if the chosen "Put in" is applied: the move into another flight, a swap across flights, or a
+   * player joining from the wait list into an empty place. Null when no flight changes (no confirmation needed).
+   */
+  protected readonly flightChange = computed(() => {
+    const m = this.selected();
+    const [kind, a, b] = this.putIn().split(':');
+    if (!m || !kind || m.status === 'Done') return null;
+    const w = this.waiting();
+    const fill = this.byeSide() ?? (w && this.waitAction() === 'fillOpen' ? w.open : null) ?? (this.emptyMatch() ? this.fillSide() : null);
+    const name = (s: { names: string } | null | undefined) => s?.names ?? '';
+    if (kind === 'wait') {
+      if (!fill) return null; // replacing a player from the wait list keeps the flight
+      const e = this.candidates().find((o) => o.value === this.putIn());
+      return {
+        title: 'Add this player to the draw?',
+        lines: [`${e?.label.replace(/ \(wait list.*\)$/, '') ?? 'The player'} (wait list) → ${this.place(m, fill)}`],
+        warn: null,
+        ok: 'Yes, add player',
+      };
+    }
+    const donor = this.eventMatches().find((x) => x.id === Number(a));
+    if (!donor) return null;
+    const ds = b as SideName;
+    const dPlayer = ds === 'A' ? donor.a : donor.b;
+    if (donor.stage === m.stage) return null;
+    const empty = this.realWins() ? 'stays empty (no bye is given): fill it later, or give a bye by hand.' : 'becomes a bye.';
+    if (fill) {
+      return {
+        title: 'Move this player to another flight?',
+        lines: [`${name(dPlayer)}: ${this.place(donor, ds)} → ${this.place(m, fill)}`],
+        warn: `${donor.code} place ${ds === 'A' ? 1 : 2} ${empty}`,
+        ok: 'Yes, move player',
+      };
+    }
+    const side = w ? (w.open === 'A' ? 'B' : 'A') : this.takeOut();
+    const mine = side === 'A' ? m.a : m.b;
+    if (!dPlayer) {
+      return {
+        title: 'Move this player to another flight?',
+        lines: [`${name(mine)}: ${this.place(m, side)} → ${this.place(donor, ds)}`],
+        warn: `${m.code} place ${side === 'A' ? 1 : 2} ${empty}`,
+        ok: 'Yes, move player',
+      };
+    }
+    return {
+      title: 'Swap these players between flights?',
+      lines: [
+        `${name(mine)}: ${this.place(m, side)} → ${this.place(donor, ds)}`,
+        `${name(dPlayer)}: ${this.place(donor, ds)} → ${this.place(m, side)}`,
+      ],
+      warn: null,
+      ok: 'Yes, swap players',
+    };
+  });
+
+  /** Apply button: a change of flight is confirmed first in a dialog. */
   protected apply(): void {
+    if (!this.selected() || !this.canApply()) return;
+    const change = this.flightChange();
+    if (change) {
+      this.confirmBox.set(change);
+      return;
+    }
+    this.applyNow();
+  }
+
+  protected confirmApply(): void {
+    this.confirmBox.set(null);
+    this.applyNow();
+  }
+
+  private applyNow(): void {
     const m = this.selected();
     if (!m || !this.canApply()) return;
     this.busy.set(true);
@@ -404,6 +512,8 @@ export class EditDrawPage {
       this.api.walkover(m.id, winner, reason).subscribe({ next: ok('Walkover saved.'), error: err });
     } else if (this.undoBye() && this.byeSide()) {
       this.api.restoreSide(m.id, this.byeSide()!, reason).subscribe({ next: ok('Bye undone.'), error: err });
+    } else if (this.waiting() && this.waitAction() === 'restore') {
+      this.api.restoreSide(m.id, this.waiting()!.open, reason).subscribe({ next: ok('The place is filled automatically again.'), error: err });
     } else if (this.waiting() && this.waitAction() === 'bye') {
       const w = this.waiting()!;
       this.api.giveBye(m.id, w.open, reason).subscribe({ next: ok(`${w.known.names} has a bye.`), error: err });
@@ -411,16 +521,16 @@ export class EditDrawPage {
       const [kind, a, b] = this.putIn().split(':');
       // Bye or "put another player in": into the empty/waiting place. Otherwise the place of the player taken out.
       const w = this.waiting();
-      const bye = this.byeSide() ?? (w && this.waitAction() === 'fillOpen' ? w.open : null);
+      const bye = this.byeSide() ?? (w && this.waitAction() === 'fillOpen' ? w.open : null) ?? (this.emptyMatch() ? this.fillSide() : null);
       const side = bye ?? (w ? (w.open === 'A' ? 'B' : 'A') : this.takeOut());
       if (kind === 'swap') {
         this.api.swap(m.id, side, Number(a), b as SideName, reason).subscribe({
-          next: ok(bye ? 'Bye filled — the player was moved into this match.' : 'Players swapped. Both match cards are reprinted if they were already called.'),
+          next: ok(bye ? 'Done — the player was moved into this match.' : 'Done. Match cards are reprinted if the matches were already called.'),
           error: err,
         });
       } else {
         this.api.replace(m.id, side, Number(a), reason).subscribe({
-          next: ok(bye ? 'Bye filled from the wait list.' : 'Player replaced.'),
+          next: ok(bye ? 'Place filled from the wait list.' : 'Player replaced.'),
           error: err,
         });
       }
@@ -462,6 +572,7 @@ export class EditDrawPage {
 
   private after(message: string): void {
     this.busy.set(false);
+    this.confirmBox.set(null);
     this.done.set(message);
     this.reason.set('');
     this.putIn.set('');
@@ -478,6 +589,7 @@ export class EditDrawPage {
 
   private fail(e: unknown): void {
     this.busy.set(false);
+    this.confirmBox.set(null);
     this.error.set(errorMessage(e));
   }
 

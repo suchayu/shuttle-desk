@@ -56,6 +56,12 @@ export interface MatchView {
   /** Admin only: who was in this place before a replacement from the wait list (can be put back). */
   aReplaced?: string | null;
   bReplaced?: string | null;
+  /** Admin only: an empty place waiting for the admin to fill it (real-wins routing: no automatic bye). */
+  aOpen?: boolean;
+  bOpen?: boolean;
+  /** Admin only: the admin left this place empty (it can be put back to being filled automatically). */
+  aOpenSet?: boolean;
+  bOpenSet?: boolean;
 }
 
 export interface StandingView {
@@ -103,6 +109,10 @@ export interface DrawSummary {
   locked: boolean;
   played: number;
   total: number;
+  /** Losers move by real wins (byes don't count); false = fixed routing (draws locked earlier). */
+  realWins?: boolean;
+  /** Admin only: players who drop to a lower flight but found no empty place there. */
+  alerts?: string[];
 }
 
 export interface EventDrawView {

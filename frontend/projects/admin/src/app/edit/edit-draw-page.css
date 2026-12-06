@@ -293,3 +293,27 @@ button.picked {
 .original-btn {
   align-self: flex-start;
 }
+
+.alerts,
+.cf-warn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--warn-tint);
+  border: 1px solid #f3c9a0;
+  color: #7c2d12;
+}
+.alerts {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cf-line {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.end {
+  justify-content: flex-end;
+}

@@ -23,7 +23,11 @@ final case class DrawSummary(
     plannedFormat: String,
     locked: Boolean,
     played: Int,
-    total: Int
+    total: Int,
+    /** Losers move by real wins (draws locked from now on); false = fixed routing (locked earlier). */
+    realWins: Boolean = false,
+    /** Admin only: players who drop to a lower flight but found no empty place there (place them by hand). */
+    alerts: List[String] = Nil
 )
 
 final case class EventDrawView(
@@ -256,8 +260,8 @@ object DrawService:
     /** Copies the progression result into the stored sides. A played match whose players changed is reset. */
     private def refresh(eventId: Long, tid: Long): CIO[Unit] =
       def loop(n: Int): CIO[Unit] =
-        MatchRepo.forEvent(eventId).flatMap { rows =>
-          val resolved = Progression.resolve(rows.map(_.state))
+        (MatchRepo.event(eventId), MatchRepo.forEvent(eventId)).tupled.flatMap { (ev, rows) =>
+          val resolved = Progression.resolve(rows.map(_.state), ev.exists(_.realWins))
           val changed = rows.flatMap { r =>
             val res = resolved(r.code)
             val (a, b) = (Progression.entryOf(res.a), Progression.entryOf(res.b))
@@ -319,9 +323,18 @@ object DrawService:
         events.map { e =>
           val row = rows.find(_.id == e.id).get
           val n = activeEntries(row, all).size
+          val evRows = ms.filter(_.eventId == e.id)
           val mine = Views
-            .matches(row, ms.filter(_.eventId == e.id), all)
+            .matches(row, evRows, all)
             .filter(v => v.status != "Bye" && v.status != "Void")
+          val alerts =
+            if !row.realWins then Nil
+            else
+              Progression.run(evRows.map(_.state), realWins = true).unplaced.map { u =>
+                val who = all.get(u.entryId).map(_.names).getOrElse("A player")
+                s"${who} lost ${u.from} and drops to Flight ${u.flight}, but no place is empty there. " +
+                  "Put them in with Edit draw."
+              }
           DrawSummary(
             e.id,
             e.code,
@@ -332,7 +345,9 @@ object DrawService:
             row.format.getOrElse(plannedFormat(n)),
             row.locked,
             mine.count(_.status == "Done"),
-            mine.size
+            mine.size,
+            row.realWins,
+            alerts
           )
         }
       }).transact(xa)
@@ -674,7 +689,9 @@ object DrawService:
     // ---- edits at any time ------------------------------------------------------------------------------
 
     private def describe(v: MatchView, all: Map[Long, EntryRow], resolved: Resolved): String =
-      def name(s: Slot) = Progression.entryOf(s).flatMap(all.get).map(_.names).getOrElse("nobody yet")
+      def name(s: Slot) = s match
+        case Slot.Open => "an empty place"
+        case _         => Progression.entryOf(s).flatMap(all.get).map(_.names).getOrElse("nobody yet")
       s"${v.label} (${v.code}): ${name(resolved.a)} vs ${name(resolved.b)}"
 
     def previewCorrection(matchId: Long, games: List[(Int, Int)]): IO[Either[String, List[String]]] =
@@ -686,9 +703,10 @@ object DrawService:
               all <- entryMap(ev.tournamentId)
               rows <- MatchRepo.forEvent(ev.id)
             yield
-              val before = Progression.resolve(rows.map(_.state))
+              val before = Progression.resolve(rows.map(_.state), ev.realWins)
               val after = Progression.resolve(
-                rows.map(r => if r.id == m.id then r.state.copy(winner = Some(w)) else r.state)
+                rows.map(r => if r.id == m.id then r.state.copy(winner = Some(w)) else r.state),
+                ev.realWins
               )
               val views = Views.matches(ev, rows, all)
               if m.winnerSide.contains(w) || m.winnerSide.isEmpty then
@@ -754,7 +772,8 @@ object DrawService:
           }
         }.transact(xa)
 
-    /** Moves a player into an empty (bye) place; the place they leave becomes a bye for their old opponent.
+    /** Moves a player into an empty (bye) place. The place they leave becomes a bye for their old opponent,
+      * or (real-wins routing) an empty place for the admin to fill: no automatic byes.
       */
     private def moveIntoBye(
         ev: EventRow,
@@ -768,16 +787,24 @@ object DrawService:
         reason: String
     ): CIO[Either[String, Unit]] =
       val toNote = if toSide == Side.A then to.aNote else to.bNote
+      val toFrom = if toSide == Side.A then to.aFrom else to.bFrom
       val place =
         if toNote == "Bye" then s"the bye in ${to.code}"
-        else s"${to.code} (in place of the ${toNote.head.toLower}${toNote.tail})"
+        else if toNote == Views.EmptyPlace then s"the empty place in ${to.code}"
+        else s"${to.code} (in place of the ${toFrom.head.toLower}${toFrom.tail})"
+      val flights =
+        if to.stage != from.stage && to.stage != "R1" then s" (Flight ${from.stage} → Flight ${to.stage})"
+        else ""
       MatchRepo.setManualSide(toId, toSide, Some(player.entryId)) *>
-        MatchRepo.setManualSide(fromId, fromSide, None) *>
+        (if ev.realWins then MatchRepo.setOpenSide(fromId, fromSide)
+         else MatchRepo.setManualSide(fromId, fromSide, None)) *>
         refresh(ev.id, ev.tournamentId) *>
         MatchRepo.log(
           ev.tournamentId,
-          s"${ev.name}: ${player.names} moved from ${from.code} into $place" +
-            (if from.a.isDefined && from.b.isDefined then " — their opponent now has a bye" else ""),
+          s"${ev.name}: ${player.names} moved from ${from.code} into $place$flights" +
+            (if ev.realWins then s" — their place in ${from.code} is now empty"
+             else if from.a.isDefined && from.b.isDefined then " — their opponent now has a bye"
+             else ""),
           reason.trim
         ) *>
         Right(()).pure[CIO]
@@ -921,13 +948,17 @@ object DrawService:
           else
             currentView(m, ev).flatMap { v =>
               val (byeSet, from) = if side == Side.A then (v.aByeSet, v.aFrom) else (v.bByeSet, v.bFrom)
-              if !byeSet then fail("There is no bye to undo in that place.")
+              // An empty place the admin left (a player moved away) can also go back to being filled automatically.
+              val openSet = if side == Side.A then m.manualA && m.openA else m.manualB && m.openB
+              if !byeSet && !(openSet && from.nonEmpty) then fail("There is no bye to undo in that place.")
               else
                 MatchRepo.restoreSide(m.id, side) *>
                   refresh(ev.id, ev.tournamentId) *>
                   MatchRepo.log(
                     ev.tournamentId,
-                    s"${ev.name} ${v.code}: bye undone — back to $from",
+                    s"${ev.name} ${v.code}: ${
+                        if byeSet then "bye" else "empty place"
+                      } undone — back to $from",
                     reason.trim
                   ) *>
                   matchView(m.id)
@@ -940,9 +971,12 @@ object DrawService:
         all <- entryMap(ev.tournamentId)
         rows <- MatchRepo.forEvent(ev.id)
       yield
-        val before = Progression.resolve(rows.map(_.state))
+        val before = Progression.resolve(rows.map(_.state), ev.realWins)
         val after =
-          Progression.resolve(rows.map(r => if r.id == m.id then r.state.copy(winner = winner) else r.state))
+          Progression.resolve(
+            rows.map(r => if r.id == m.id then r.state.copy(winner = winner) else r.state),
+            ev.realWins
+          )
         val views = Views.matches(ev, rows, all)
         rows.filter(_.id != m.id).flatMap { r =>
           val (b, a) = (before(r.code), after(r.code))

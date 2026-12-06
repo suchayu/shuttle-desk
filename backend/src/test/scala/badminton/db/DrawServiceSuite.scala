@@ -161,7 +161,7 @@ class DrawServiceSuite extends PostgresSuite:
         assert(log.map(_.why).contains("Injured"))
     }
 
-  test("a player can be moved into a bye; their old opponent then has the bye"):
+  test("a player can be moved into a bye; their old place stays empty (no automatic bye)"):
     withXa { xa =>
       val draws = DrawService(xa)
       for
@@ -178,12 +178,48 @@ class DrawServiceSuite extends PostgresSuite:
         assertEquals(moved, Right(()))
         assert(noReason.isLeft)
         val nowPlaying = after.matches.find(_.id == bye.id).get
-        val nowBye = after.matches.find(_.id == donor.id).get
+        val left = after.matches.find(_.id == donor.id).get
         assertEquals(nowPlaying.status, "Ready")
         assertEquals(nowPlaying.entryIds, (bye.entryIds ++ donor.b.map(_.entryId)).toSet)
-        assertEquals(nowBye.status, "Bye")
-        assertEquals(nowBye.a, donor.a)
-        assert(log.exists(c => c.what.contains("into the bye") && c.why == "Give the top seed a match"))
+        // Draws locked now use real-wins routing: the place left behind is empty for the admin, not a bye.
+        assertEquals(left.status, "Waiting")
+        assertEquals(left.a, donor.a)
+        assert(left.bOpen && left.bNote == Views.EmptyPlace)
+        assert(log.exists(c => c.what.contains("into the bye") && c.what.contains("is now empty")))
+    }
+
+  test(
+    "real-wins routing: a bye player who loses their first real match goes to C; the admin moves a player across flights"
+  ):
+    withXa { xa =>
+      val draws = DrawService(xa)
+      for
+        (tid, ev) <- setup(xa)
+        locked <- draws.lock(ev("MS")).map(_.toOption.get)
+        top = locked.entries.head.id // seed 1: round-1 bye in R1-1
+        _ <- locked.matches.filter(m => m.stage == "R1" && m.status == "Ready").traverse_(m => win(draws, m))
+        a21 <- draws.eventDraw(ev("MS")).map(_.get.matches.find(_.code == "A2-1").get)
+        _ <- win(draws, a21, if a21.a.exists(_.entryId == top) then Side.B else Side.A)
+        mid <- draws.eventDraw(ev("MS")).map(_.get.matches)
+        c21 = mid.find(_.code == "C2-1").get
+        b31 = mid.find(_.code == "B3-1").get
+        moved <- draws.swap(b31.id, Side.A, c21.id, Side.B, "Even out Flight B")
+        after <- draws.eventDraw(ev("MS")).map(_.get.matches)
+        undone <- draws.restoreSide(c21.id, Side.B, "Put the place back")
+        log <- draws.changes(tid).map(_.get.map(_.what))
+      yield
+        assert(undone.isRight, undone.toString)
+        // Back to automatic, but its natural player is already placed by hand in B3-1: not in two places.
+        assert(undone.toOption.get.b.isEmpty && undone.toOption.get.bOpen, undone.toString)
+        assertEquals(c21.a.map(_.entryId), Some(top)) // dropped to C, not B
+        assert(b31.a.isEmpty && b31.aOpen && b31.aNote == Views.EmptyPlace, b31.toString)
+        assertEquals(moved, Right(()))
+        val b31After = after.find(_.id == b31.id).get
+        val c21After = after.find(_.id == c21.id).get
+        assertEquals(b31After.a, c21.b)
+        assert(c21After.bOpen && c21After.bOpenSet, "the place left in C is empty, not a bye")
+        assertNotEquals(c21After.status, "Bye")
+        assert(log.exists(_.contains("(Flight C → Flight B)")), log.toString)
     }
 
   test("a locked draw with results cannot be unlocked"):

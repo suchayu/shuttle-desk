@@ -52,7 +52,13 @@ final case class MatchView(
     bByeSet: Boolean = false,
     /** Admin only: who was in this place before a replacement from the wait list (can be put back). */
     aReplaced: Option[String] = None,
-    bReplaced: Option[String] = None
+    bReplaced: Option[String] = None,
+    /** An empty place waiting for the admin to fill it (real-wins routing: no automatic bye). */
+    aOpen: Boolean = false,
+    bOpen: Boolean = false,
+    /** The admin left this place empty (it can be put back to being filled automatically). */
+    aOpenSet: Boolean = false,
+    bOpenSet: Boolean = false
 ):
   def entryIds: Set[Long] = (a.toList ++ b.toList).map(_.entryId).toSet
   def winnerSide: Option[SideView] = winner.flatMap(w => if w == "A" then a else b)
@@ -79,6 +85,10 @@ final case class FlightResult(
 /** Turns stored rows into the views the admin and the public pages use. Pure. */
 object Views:
 
+  /** The note on an empty place (real-wins routing); admin only, published blank like other undecided places.
+    */
+  val EmptyPlace = "Empty place"
+
   def side(e: EntryRow): SideView = SideView(e.id, e.names, e.clubs)
 
   private def stageLabel(stage: String) = stage match
@@ -97,7 +107,22 @@ object Views:
       else s"${stageLabel(s)} · Round ${m.round}"
 
   /** @param thirdPlaceRound the round of the Flight A final when there is a third-place match */
-  def routeNote(m: MatchRow, thirdPlaceRound: Option[Int] = None): String = (m.stage, m.round) match
+  def routeNote(
+      m: MatchRow,
+      thirdPlaceRound: Option[Int] = None,
+      realWins: Boolean = false,
+      lastRoundA: Option[Int] = None
+  ): String =
+    val fixed = fixedRouteNote(m, thirdPlaceRound)
+    (m.stage, m.round) match
+      case ("A", 2) if realWins =>
+        "Winner stays in A · Loser → Flight B (Flight C if it was their first real match)"
+      // A player who had a round-1 bye has only one real win here: they drop to Flight B instead of going out.
+      case ("A", 3) if realWins && fixed.isEmpty && !lastRoundA.contains(3) =>
+        "Loser is out (Flight B if it was only their second real match)"
+      case _ => fixed
+
+  private def fixedRouteNote(m: MatchRow, thirdPlaceRound: Option[Int]): String = (m.stage, m.round) match
     case ("R1", _) => "Winner → Flight A · Loser → Flight C"
     case ("A", r) if thirdPlaceRound.contains(r + 1) && m.code != FlightDraw.ThirdPlaceCode =>
       "Winner → Final · Loser → 3rd place match"
@@ -111,7 +136,7 @@ object Views:
     case _                             => ""
 
   def matches(event: EventRow, rows: List[MatchRow], entries: Map[Long, EntryRow]): List[MatchView] =
-    val resolved = Progression.resolve(rows.map(_.state))
+    val resolved = Progression.resolve(rows.map(_.state), event.realWins)
     val lastRound = rows.groupBy(_.stage).view.mapValues(_.map(_.round).max).toMap
     val thirdPlaceRound = rows.find(_.code == FlightDraw.ThirdPlaceCode).map(_.round)
     val fmt = FormatView.of(event.scoreFormat)
@@ -121,6 +146,7 @@ object Views:
       def note(s: Slot, src: Option[String]) = s match
         case Slot.Empty   => "Bye"
         case Slot.Unknown => sourceNote(src)
+        case Slot.Open    => EmptyPlace
         case _            => ""
       val withdrawn = m.stage == "RR" && (Progression.entryOf(r.a) ++ Progression.entryOf(r.b))
         .exists(id => entries.get(id).exists(_.withdrawn))
@@ -140,7 +166,7 @@ object Views:
         m.round,
         m.position,
         label(m, lastRound),
-        routeNote(m, thirdPlaceRound),
+        routeNote(m, thirdPlaceRound, event.realWins, lastRound.get("A")),
         sv(r.a),
         sv(r.b),
         note(r.a, m.sourceA),
@@ -160,7 +186,11 @@ object Views:
         m.manualA && m.sourceA.isDefined && r.a == Slot.Empty,
         m.manualB && m.sourceB.isDefined && r.b == Slot.Empty,
         m.replacedA.flatMap(entries.get).map(_.names),
-        m.replacedB.flatMap(entries.get).map(_.names)
+        m.replacedB.flatMap(entries.get).map(_.names),
+        r.a == Slot.Open,
+        r.b == Slot.Open,
+        m.manualA && m.openA && m.sourceA.isDefined,
+        m.manualB && m.openB && m.sourceB.isDefined
       )
     }
 
