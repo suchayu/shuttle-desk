@@ -41,6 +41,13 @@ describe('result routing text', () => {
     expect(resultText(match({ stage: 'RR' }), 'A')).toContain('standings update');
   });
 
+  it('real-wins routing: a round-1 bye does not count, so the loser may go to C (A round 2) or B (later)', () => {
+    const a2 = match({ stage: 'A', round: 2, label: 'Flight A · Round 2', routeNote: 'Winner stays in A · Loser → Flight B (Flight C if it was their first real match)' });
+    expect(resultText(a2, 'A')).toBe('Rahul Kim stays in Flight A. Paul Nair moves to Flight B (Flight C if this was their first real match).');
+    const a3 = match({ stage: 'A', round: 3, label: 'Flight A · Semifinal', routeNote: 'Loser is out (Flight B if it was only their second real match)' });
+    expect(resultText(a3, 'B')).toBe('Paul Nair goes through to the next round. Rahul Kim is out (moves to Flight B if they had a round-1 bye).');
+  });
+
   it('explains the Flight A semi-finals and the third-place match (more than 16 entries)', () => {
     const semi = match({ stage: 'A', round: 4, label: 'Flight A · Semifinal', routeNote: 'Winner → Final · Loser → 3rd place match' });
     expect(resultText(semi, 'A')).toBe('Rahul Kim goes to the Flight A final. Paul Nair plays for 3rd place.');
@@ -402,13 +409,13 @@ describe('card position', () => {
 
 describe('EditDrawPage', () => {
   /** The list-view tests pick matches from the list; the bracket tests open on the default view. */
-  async function open(matches: ReturnType<typeof match>[], view: 'list' | 'sheet' = 'list', planned = 'Flights') {
+  async function open(matches: ReturnType<typeof match>[], view: 'list' | 'sheet' = 'list', planned = 'Flights', extra: object = {}) {
     if (view === 'list') localStorage.setItem('editDrawView', 'list');
     else localStorage.removeItem('editDrawView');
     const ctx = await setup(EditDrawPage, { id: '1' });
     ctx.http.expectOne('/api/tournaments/1/draws').flush([
       { eventId: 10, code: 'MS', name: "Open Men's Singles", ageGroup: 'Open', discipline: 'Singles', entries: 12,
-        plannedFormat: planned, locked: true, played: 1, total: 20 },
+        plannedFormat: planned, locked: true, played: 1, total: 20, ...extra },
     ]);
     ctx.http.expectOne('/api/tournaments/1/matches').flush(matches);
     ctx.http.expectOne('/api/tournaments/1/entries').flush([]);
@@ -503,6 +510,72 @@ describe('EditDrawPage', () => {
     button(el, 'Apply change').click();
     const req = http.expectOne({ method: 'POST', url: '/api/matches/swap' });
     expect(req.request.body).toEqual({ matchA: 1, sideA: 'B', matchB: 2, sideB: 'B', reason: 'Give the top seed a match' });
+  });
+
+  describe('real-wins routing: empty places and moving players between flights', () => {
+    const wei = { entryId: 3, names: 'Wei Chen', clubs: 'COLUMBIA' };
+    const omar = { entryId: 4, names: 'Omar Tran', clubs: 'NVBC' };
+    // Flight B · Round 3 with both places empty (their players went to Flight C), and a full Flight C match.
+    const b31 = () => match({ id: 1, code: 'B3-1', stage: 'B', round: 3, label: 'Flight B · Round 3', status: 'Waiting',
+      a: null, b: null, aNote: 'Empty place', bNote: 'Empty place', aFrom: 'Loser of A2-1', bFrom: 'Loser of A2-2', aOpen: true, bOpen: true });
+    const c21 = () => match({ id: 2, code: 'C2-1', stage: 'C', round: 2, label: 'Flight C · Round 2', status: 'Ready', a: wei, b: omar });
+    const realWins = { realWins: true, alerts: ['Alex Morgan lost A3-1 and drops to Flight B, but no place is empty there. Put them in with Edit draw.'] };
+
+    it('shows who still needs a place, and fills an empty place from another flight only after confirming', async () => {
+      const { fixture, http, el } = await open([b31(), c21()], 'list', 'Flights', realWins);
+      expect(el.querySelector('.alerts')?.textContent).toContain('Alex Morgan lost A3-1 and drops to Flight B');
+      (el.querySelector('button.m') as HTMLButtonElement).click();
+      await fixture.whenStable();
+      expect(el.textContent).toContain('Fill an empty place');
+      el.querySelector<HTMLInputElement>('input[name=fs][value=B]')!.dispatchEvent(new Event('change'));
+      const select = el.querySelector<HTMLSelectElement>('#eput')!;
+      expect(Array.from(select.options).map((o) => o.text)).toContain('Omar Tran (C2-1 · Flight C)');
+      select.value = 'swap:2:B';
+      select.dispatchEvent(new Event('change'));
+      await fixture.whenStable();
+      expect(el.textContent).toContain('Omar Tran moves here from C2-1; their place there stays empty (no bye).');
+      type(el.querySelector<HTMLInputElement>('#why')!, 'Even out Flight B');
+      await fixture.whenStable();
+      button(el, 'Apply change').click();
+      await fixture.whenStable();
+      // Nothing is sent until the flight change is confirmed.
+      http.expectNone({ method: 'POST', url: '/api/matches/swap' });
+      const dialog = el.querySelector('[role=dialog]')!;
+      expect(dialog.textContent).toContain('Move this player to another flight?');
+      expect(dialog.textContent).toContain('Omar Tran: Flight C · C2-1 place 2 → Flight B · B3-1 place 2');
+      expect(dialog.textContent).toContain('C2-1 place 2 stays empty (no bye is given)');
+      button(el, 'Cancel').click();
+      await fixture.whenStable();
+      expect(el.querySelector('[role=dialog]')).toBeNull();
+      http.expectNone({ method: 'POST', url: '/api/matches/swap' });
+      button(el, 'Apply change').click();
+      await fixture.whenStable();
+      button(el, 'Yes, move player').click();
+      const req = http.expectOne({ method: 'POST', url: '/api/matches/swap' });
+      expect(req.request.body).toEqual({ matchA: 1, sideA: 'B', matchB: 2, sideB: 'B', reason: 'Even out Flight B' });
+    });
+
+    it('moves a player from a full match into an empty place in another flight (confirmed)', async () => {
+      const { fixture, http, el } = await open([b31(), c21()], 'list', 'Flights', realWins);
+      (el.querySelectorAll('button.m')[1] as HTMLButtonElement).click();
+      await fixture.whenStable();
+      const out = el.querySelector<HTMLSelectElement>('#out')!;
+      out.value = 'B';
+      out.dispatchEvent(new Event('change'));
+      const select = el.querySelector<HTMLSelectElement>('#in')!;
+      expect(Array.from(select.options).map((o) => o.text)).toContain('Empty place in B3-1 (Flight B)');
+      select.value = 'swap:1:A';
+      select.dispatchEvent(new Event('change'));
+      type(el.querySelector<HTMLInputElement>('#why')!, 'Belongs in Flight B');
+      await fixture.whenStable();
+      button(el, 'Apply change').click();
+      await fixture.whenStable();
+      const dialog = el.querySelector('[role=dialog]')!;
+      expect(dialog.textContent).toContain('Omar Tran: Flight C · C2-1 place 2 → Flight B · B3-1 place 1');
+      button(el, 'Yes, move player').click();
+      const req = http.expectOne({ method: 'POST', url: '/api/matches/swap' });
+      expect(req.request.body).toEqual({ matchA: 2, sideA: 'B', matchB: 1, sideB: 'A', reason: 'Belongs in Flight B' });
+    });
   });
 
   it('a walkover on an unplayed match needs a reason and gives the win to the other side', async () => {

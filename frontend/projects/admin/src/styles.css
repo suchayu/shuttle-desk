@@ -296,3 +296,23 @@ button.danger {
   color: var(--warn-ink);
   border-color: #f0c9a8;
 }
+
+/* A modal confirmation dialog (e.g. moving a player to another flight). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: #15201b73;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 50;
+}
+.dialog {
+  background: var(--surface);
+  border-radius: 16px;
+  max-width: 540px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

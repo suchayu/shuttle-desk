@@ -69,10 +69,19 @@ format; the one used depends on the entry count when the draw is locked. Default
     (cumulative score); ties broken by head-to-head result. The grid sheet lists players 1st to
     last once every match is played.
 - **8 or more entries → A/B/C/D flights:**
-  - Round 1: winners go to flight A, losers to flight C.
-  - Round 2: in A, winners stay in A, losers drop to B. In C, winners stay in C, losers drop to D.
-    A round-2 loser *always* drops, even if they had a bye in round 1.
-  - Round 3 onward: single elimination within each flight; each flight has its own champion.
+  - **Only real matches count** (as in the Excel generic brackets' macro): a bye is not a win. A winner stays
+    in their flight. A loser in Flight A (round 1 included) with **no real win drops to C**, with **one real win
+    to B**; a loser in **C with no real win drops to D**; everyone else is out. So round-1 losers go to C, A round-2
+    losers to B, C round-2 losers to D, a player with a round-1 bye who loses their first real match (A round 2)
+    goes to **C**, and one who wins A round 2 then loses A round 3 goes to **B**. Nobody reaches B without a real win.
+  - The dropping player takes their planned place if it is free (the place fed by the match they lost, or the C place
+    kept from their own bye), else the first empty place in that flight from the top, else the admin is alerted
+    ("No place in Flight B for …", Edit draw) and places them by hand. **No automatic byes in B, C or D:** a place
+    nobody comes to stays an **empty place** until the admin fills it or gives a bye by hand.
+  - Round 3 onward: otherwise single elimination within each flight; each flight has its own champion.
+  - A minimum of more than 3 matches (extra matches after a third loss) is not built yet.
+  - Draws locked before this rule (Dec 2026) keep the old fixed routing (`events.routing = 'fixed'`: a round-2 loser
+    always dropped to B, byes left byes); draws locked from then on use `'real_wins'`.
   - Bracket of 8, 16, 32 or 64 with seeds in the same positions as the Excel generic brackets
     (16 draw, top to bottom: 1 v 16, 9 v 8, 5 v 12, 13 v 4, 3 v 14, 11 v 6, 7 v 10, 15 v 2), so seeds 1
     and 2 can only meet in the final. Byes go to the top seeds by default.
@@ -82,6 +91,9 @@ format; the one used depends on the entry count when the draw is locked. Default
 
 **Admin can change the draw at any time**, even after it is locked and play has started:
 - Swap players/teams between unplayed matches, move byes, change courts.
+- Move a player to another flight (into an empty place, or swap with a player there) or add one from the wait list
+  into an empty place; a change of flight is confirmed in a dialog first. With real-wins routing the place a player
+  leaves stays empty (no bye); "Put back" returns it to being filled automatically.
 - Withdrawals: walkover (counts as a win, so routing still applies) or replace from the wait list.
   In a round robin, players are never swapped or replaced in one match: use a walkover for one
   match, or withdraw the player from the round robin (all their matches stop counting).
@@ -194,7 +206,10 @@ Key design points:
   public site, court screen or printouts.
 - Flight matches are all created at lock time with sources ("W:R1-3", "L:A2-1");
   `Progression.resolve` fills in players from results. A played match whose players change is
-  reset and marked "needs replay".
+  reset and marked "needs replay". With real-wins routing, "L:" places in another flight are drop places filled by
+  `Progression.run` (counts real wins, keeps a bye player's C place, first empty place, `Unplaced` → the
+  `DrawSummary.alerts` shown on Edit draw); an undecided-forever place is `Slot.Open` ("Empty place", admin only,
+  published and printed blank). A place the admin emptied is `matches.open_a/open_b` (with `manual_a/b`).
 - The backend writes the public snapshots (`SnapshotService`) after changes, batched
   (`PublishService`, default 60 s from the first unpublished change; later changes join that batch, so a busy
   desk never holds publishing back): one file per tournament switched on with "Show on website"

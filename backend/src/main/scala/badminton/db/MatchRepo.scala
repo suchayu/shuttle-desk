@@ -32,7 +32,10 @@ final case class MatchRow(
     needsReplay: Boolean,
     /** Who was in each place before a replacement from the wait list (to undo it). */
     replacedA: Option[Long],
-    replacedB: Option[Long]
+    replacedB: Option[Long],
+    /** The admin left the place empty (moved its player away), real-wins routing only. */
+    openA: Boolean = false,
+    openB: Boolean = false
 ) derives Read:
   def games: List[(Int, Int)] =
     gamesJson.flatMap(j => decode[List[List[Int]]](j).toOption).getOrElse(Nil).collect { case List(a, b) =>
@@ -41,7 +44,20 @@ final case class MatchRow(
   def winnerSide: Option[Side] = winner.map(Side.valueOf)
   def finished: Boolean = winner.isDefined
   def state: MatchState =
-    MatchState(code, round, position, sourceA, sourceB, sideA, sideB, manualA, manualB, winnerSide)
+    MatchState(
+      code,
+      round,
+      position,
+      sourceA,
+      sourceB,
+      sideA,
+      sideB,
+      manualA,
+      manualB,
+      winnerSide,
+      openA,
+      openB
+    )
 
 final case class EventRow(
     id: Long,
@@ -58,9 +74,12 @@ final case class EventRow(
     playDate: Option[java.time.LocalDate],
     flGames: Int,
     flPoints: Int,
-    flExtension: Boolean
+    flExtension: Boolean,
+    /** "fixed" or "real_wins" (see V14): how losers move between flights. */
+    routing: String = "fixed"
 ) derives Read:
   def locked: Boolean = lockedAt.isDefined
+  def realWins: Boolean = routing == "real_wins"
   def roundRobinFormat: ScoreFormat = ScoreFormat(rrGames, rrPoints, rrExtension)
   def flightFormat: ScoreFormat = ScoreFormat(flGames, flPoints, flExtension)
 
@@ -71,13 +90,14 @@ final case class EventRow(
 object MatchRepo:
   private val matchCols =
     fr"""id, event_id, code, stage, round, position, side_a, side_b, source_a, source_b, manual_a, manual_b,
-         games::text, winner, walkover, court, called_at, finished_at, needs_replay, replaced_a, replaced_b"""
+         games::text, winner, walkover, court, called_at, finished_at, needs_replay, replaced_a, replaced_b,
+         open_a, open_b"""
 
   def gamesJson(games: List[(Int, Int)]): String = games.map((a, b) => List(a, b)).asJson.noSpaces
 
   private val eventCols =
     fr"""id, tournament_id, code, name, max_entries, draw_locked_at, format, rr_games, rr_points, rr_extension,
-          play_date, fl_games, fl_points, fl_extension"""
+          play_date, fl_games, fl_points, fl_extension, routing"""
 
   def event(eventId: Long): ConnectionIO[Option[EventRow]] =
     (fr"SELECT" ++ eventCols ++ fr"FROM events WHERE id = $eventId").query[EventRow].option
@@ -117,8 +137,15 @@ object MatchRepo:
 
   def setManualSide(id: Long, side: Side, entry: Option[Long]): ConnectionIO[Unit] =
     (side match
-      case Side.A => sql"UPDATE matches SET side_a = $entry, manual_a = true WHERE id = $id"
-      case Side.B => sql"UPDATE matches SET side_b = $entry, manual_b = true WHERE id = $id"
+      case Side.A => sql"UPDATE matches SET side_a = $entry, manual_a = true, open_a = false WHERE id = $id"
+      case Side.B => sql"UPDATE matches SET side_b = $entry, manual_b = true, open_b = false WHERE id = $id"
+    ).update.run.void
+
+  /** The admin moved the player away and left the place empty (no bye; real-wins routing). */
+  def setOpenSide(id: Long, side: Side): ConnectionIO[Unit] =
+    (side match
+      case Side.A => sql"UPDATE matches SET side_a = NULL, manual_a = true, open_a = true WHERE id = $id"
+      case Side.B => sql"UPDATE matches SET side_b = NULL, manual_b = true, open_b = true WHERE id = $id"
     ).update.run.void
 
   /** A participant changed after the match was played: the result no longer applies. */
@@ -136,7 +163,8 @@ object MatchRepo:
     sql"UPDATE matches SET court = $court, called_at = $at WHERE id = $id".update.run.void
 
   def lock(eventId: Long, format: String): ConnectionIO[Unit] =
-    sql"UPDATE events SET draw_locked_at = now(), format = $format WHERE id = $eventId".update.run.void
+    sql"""UPDATE events SET draw_locked_at = now(), format = $format, routing = 'real_wins'
+          WHERE id = $eventId""".update.run.void
 
   def unlock(eventId: Long): ConnectionIO[Unit] =
     sql"UPDATE events SET draw_locked_at = NULL, format = NULL WHERE id = $eventId".update.run.void
@@ -171,8 +199,8 @@ object MatchRepo:
   /** Puts a place back to being filled automatically from its source ("Loser of R1-4"). */
   def restoreSide(id: Long, side: Side): ConnectionIO[Unit] =
     (side match
-      case Side.A => sql"UPDATE matches SET side_a = NULL, manual_a = false WHERE id = $id"
-      case Side.B => sql"UPDATE matches SET side_b = NULL, manual_b = false WHERE id = $id"
+      case Side.A => sql"UPDATE matches SET side_a = NULL, manual_a = false, open_a = false WHERE id = $id"
+      case Side.B => sql"UPDATE matches SET side_b = NULL, manual_b = false, open_b = false WHERE id = $id"
     ).update.run.void
 
   def setFlightFormat(eventId: Long, f: ScoreFormat): ConnectionIO[Unit] =

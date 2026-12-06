@@ -31,6 +31,15 @@
     }
   </div>
 
+  @if (alerts().length > 0) {
+    <div class="alerts" role="alert">
+      <strong>Needs a place</strong>
+      @for (a of alerts(); track $index) {
+        <span>{{ a }}</span>
+      }
+    </div>
+  }
+
   <div class="layout top" [class.sheet-mode]="view() === 'sheet'">
     @if (view() === 'sheet') {
       <section class="sheet-col" aria-label="Draw">
@@ -135,7 +144,7 @@
               }
             </div>
           </div>
-          <span class="small note">Swap with a player from another unplayed match, or bring in someone from the wait list.</span>
+          <span class="small note">Swap with a player from another unplayed match (any flight), move the player into an empty place, or bring in someone from the wait list.</span>
 
           @for (r of replacedSides(m); track r.side) {
             <h3>Or: put the original player back</h3>
@@ -178,7 +187,12 @@
             </button>
           }
         } @else if (waiting(); as w) {
-          <h3>{{ w.known.names }} is waiting for the {{ lowerFirst(w.from) }}</h3>
+          @if (w.empty) {
+            <h3>{{ w.known.names }} is waiting: the other place is empty</h3>
+            <p class="note">Nobody comes to this place automatically (the {{ lowerFirst(w.from) }} went to another flight, or was moved). Put a player in, or give a bye by hand.</p>
+          } @else {
+            <h3>{{ w.known.names }} is waiting for the {{ lowerFirst(w.from) }}</h3>
+          }
           <div class="choices" role="radiogroup" aria-label="What to change">
             <label class="choice">
               <input type="radio" name="wa" value="swapKnown" [checked]="waitAction() === 'swapKnown'" (change)="setWaitAction('swapKnown')" />
@@ -192,8 +206,14 @@
               <input type="radio" name="wa" value="bye" [checked]="waitAction() === 'bye'" (change)="setWaitAction('bye')" />
               Give {{ w.known.names }} a bye
             </label>
+            @if (w.openSet) {
+              <label class="choice">
+                <input type="radio" name="wa" value="restore" [checked]="waitAction() === 'restore'" (change)="setWaitAction('restore')" />
+                Put back the {{ lowerFirst(w.from) }} (filled automatically)
+              </label>
+            }
           </div>
-          @if (waitAction() !== 'bye') {
+          @if (waitAction() !== 'bye' && waitAction() !== 'restore') {
             <div class="field">
               <label for="wput">Put in</label>
               <select id="wput" class="wide" [ngModel]="putIn()" (ngModelChange)="setPutIn($event)">
@@ -210,11 +230,39 @@
             </div>
           }
           <span class="small note">{{ waitNote() }}</span>
+        } @else if (emptyMatch(); as e) {
+          <h3>Fill an empty place</h3>
+          <p class="note">Nobody comes to {{ e.sides.length > 1 ? 'these places' : 'this place' }} automatically. Add a player from the wait list, or move a player here from another flight.</p>
+          @if (e.sides.length > 1) {
+            <div class="choices" role="radiogroup" aria-label="Which place">
+              @for (s of e.sides; track s) {
+                <label class="choice">
+                  <input type="radio" name="fs" [value]="s" [checked]="fillSide() === s" (change)="fillSide.set(s)" />
+                  {{ place(m, s) }}
+                </label>
+              }
+            </div>
+          }
+          <div class="field">
+            <label for="eput">Put in</label>
+            <select id="eput" class="wide" [ngModel]="putIn()" (ngModelChange)="setPutIn($event)">
+              <option value="">Choose a player…</option>
+              @for (o of candidates(); track o.value) {
+                <option [value]="o.value">{{ o.label }}</option>
+              }
+            </select>
+            @if (canPickOnSheet()) {
+              <button type="button" class="btn-small pick-btn" [class.picked]="picking()" (click)="togglePicking()">
+                {{ picking() ? 'Click a player on the bracket…' : 'Pick on bracket' }}
+              </button>
+            }
+          </div>
+          <span class="small note">{{ fillNote() }}</span>
         } @else {
           <p class="muted">The players for this match are not known yet.</p>
         }
 
-        @if (m.status !== 'Void' && (m.status === 'Done' || (m.a && m.b) || byeSide() || waiting())) {
+        @if (m.status !== 'Void' && (m.status === 'Done' || (m.a && m.b) || byeSide() || waiting() || emptyMatch())) {
         <div class="reason">
           <label for="why">Reason for the change (required)</label>
           <input id="why" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)"
@@ -224,6 +272,25 @@
           <button type="button" class="btn-primary big" (click)="apply()" [disabled]="!canApply()">Apply change &amp; republish</button>
           <span class="muted small">{{ applyNote() }}</span>
         </div>
+        }
+        @if (confirmBox(); as c) {
+          <div class="backdrop">
+            <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cf-h">
+              <h2 id="cf-h">{{ c.title }}</h2>
+              @for (l of c.lines; track $index) {
+                <div class="cf-line">{{ l }}</div>
+              }
+              @if (c.warn) {
+                <div class="cf-warn">{{ c.warn }}</div>
+              }
+              <div class="small">Reason: <strong>{{ reason() }}</strong></div>
+              <div class="small muted">Written to the change log · website republished · match cards reprinted if a match is already on court.</div>
+              <div class="row end">
+                <button type="button" (click)="confirmBox.set(null)" [disabled]="busy()">Cancel</button>
+                <button type="button" class="btn-primary" (click)="confirmApply()" [disabled]="busy()">{{ c.ok }}</button>
+              </div>
+            </div>
+          </div>
         }
       } @else {
         <p class="muted">Pick a match on the left to change it.</p>
