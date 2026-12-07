@@ -104,3 +104,25 @@ class RealWinsSuite extends munit.FunSuite:
     val r = Progression.resolve(st, realWins = true)
     assertEquals(r("C2-2").b, Slot.Open)
     assert(!r("C2-2").isBye && !r("C2-2").playable)
+
+  test("a player moved by hand to another place in D still keeps their C matches (played results stay)"):
+    // Seed 1 (bye) loses A2-1 -> C2-1; loses C2-1 to 8 -> D3-1. The admin moves 1 into D3-2's empty place.
+    val w = r1 ++ Map("A2-1" -> Side.B, "C2-1" -> Side.B)
+    val st = state(w).map {
+      case m if m.code == "D3-1" => m.copy(manualA = true, openA = true)
+      case m if m.code == "D3-2" => m.copy(sideB = Some(1L), manualB = true)
+      case m                     => m
+    }
+    val res = Progression.run(st, realWins = true)
+    assertEquals(res.matches("C2-1").a, Slot.Filled(1))
+    assertEquals(res.matches("C2-1").winner, Slot.Filled(8))
+    assertEquals(res.matches("D3-1").a, Slot.Open)
+    assertEquals(res.matches("D3-2").b, Slot.Filled(1))
+    assertEquals(res.unplaced, Nil)
+
+  test("a player moved by hand into B after losing in A is not also dropped to C"):
+    val w = r1 + ("A2-1" -> Side.B) // seed 1 (bye) loses: would drop to C2-1
+    val st = state(w).map(m => if m.code == "B3-2" then m.copy(sideA = Some(1L), manualA = true) else m)
+    val r = Progression.run(st, realWins = true).matches
+    assertEquals(r("B3-2").a, Slot.Filled(1))
+    assertNotEquals(r("C2-1").a, Slot.Filled(1))

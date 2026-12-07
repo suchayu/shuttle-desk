@@ -104,22 +104,30 @@ object Progression:
 
     def placesFrom(code: String) = dropPlaces.filter(_._3 == code)
 
-    /** Matches where the admin put each entry by hand: a player already placed later isn't dropped again. */
-    val placedByHand: Map[Long, List[Int]] =
+    /** Matches (order, flight) where the admin put each entry by hand: a player already placed later isn't
+      * dropped again.
+      */
+    val placedByHand: Map[Long, List[(Int, String)]] =
       sorted
         .flatMap(m =>
           (Option.when(m.manualA)(m.sideA).flatten.toList ++ Option.when(m.manualB)(m.sideB).flatten.toList)
-            .map(_ -> order(m.code))
+            .map(_ -> (order(m.code), flightOf(m.code)))
         )
         .groupMap(_._1)(_._2)
+
+    /** A place set by hand in flight `f` takes the place of a drop to `t`, unless the player reaches `f`
+      * later from `t` (a hand place in D doesn't replace the drop from A to C: they play in C first).
+      */
+    def replacesDrop(t: String, f: String) = !(t == "C" && f == "D")
     def freeUp(k: Key): Unit =
       reserved -= k; if !claims.contains(k) then free += k
 
     /** The loser `e` of the played match `x` drops to a lower flight, or is out. */
     def drop(e: Long, x: MatchState): Unit =
       val natural = placesFrom(x.code)
-      val alreadyPlaced = placedByHand.getOrElse(e, Nil).exists(_ > order(x.code))
-      dropTarget(flightOf(x.code), wins(e)).filterNot(_ => alreadyPlaced).foreach { t =>
+      def alreadyPlaced(t: String) =
+        placedByHand.getOrElse(e, Nil).exists((o, f) => o > order(x.code) && replacesDrop(t, f))
+      dropTarget(flightOf(x.code), wins(e)).filterNot(alreadyPlaced).foreach { t =>
         def open(k: Key, m: MatchState) =
           m.code.startsWith(t) && order(m.code) > order(x.code) && !claims.contains(k)
         val planned = natural.find((k, m, _) => open(k, m))
